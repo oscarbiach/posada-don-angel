@@ -1,6 +1,7 @@
 // Mapa en relieve de los paseos. Al llegar, las sierras se levantan y se trazan los caminos; al elegir un lugar, un punto hace el viaje.
 import { crearCamara } from './camara.js';
-import { cargarGsap, liviano } from './escena.js';
+import { seMueve } from './animaciones.js';
+import { cargarGsap } from './escena.js';
 export const MAPA = { sierras: 1.3, escalon: 0.02, camino: 1.4, viaje: 1.8 };
 
 export function mapa(m) {
@@ -105,7 +106,7 @@ export function mapa(m) {
     if (!r.ok) throw new Error();
     const d = new DOMParser().parseFromString(await r.text(), 'image/svg+xml').documentElement;
     $('.mapa-dibujo').prepend(document.importNode(d, true));
-    if (!liviano())
+    if (seMueve())
       await cargarGsap()
         .then((g) => {
           gsap = g;
@@ -172,7 +173,7 @@ export function mapa(m) {
 // Habitaciones: la primera se abre como quien cruza un arco de la posada; las de al lado entran detrás.
 export function abrirHabitacion(raiz) {
   const pista = raiz?.querySelector('.cuartos');
-  if (!pista || liviano()) return;
+  if (!pista || !seMueve()) return;
   const o = new IntersectionObserver(
     async ([e]) => {
       if (!e.isIntersecting) return;

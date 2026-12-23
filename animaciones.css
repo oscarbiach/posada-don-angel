@@ -116,7 +116,7 @@
   }
 }
 /* Quien pidió menos movimiento en su dispositivo ve todo quieto */
-@media (prefers-reduced-motion: reduce) {
+.sin-movimiento {
   .portada-fotos > .activa img,
   [data-profundidad] img,
   .escena-titulo h1,
@@ -124,12 +124,12 @@
   .portada-consulta {
     animation: none !important;
   }
-  .con-js [data-aparece],
-  .con-js [data-aparece='grupo'] > * {
+  &.con-js [data-aparece],
+  &.con-js [data-aparece='grupo'] > * {
     opacity: 1 !important;
     transform: none !important;
   }
-  html {
+  & {
     scroll-behavior: auto;
   }
 }
@@ -229,6 +229,8 @@
   @view-transition {
     navigation: none;
   }
+}
+.sin-movimiento {
   .cuarto a,
   .cuarto-datos > *,
   .pasador-pista li {
@@ -247,7 +249,7 @@
 .mapa-dibujo {
   transition: translate var(--anim-larga) var(--anim-salida);
 }
-@media (prefers-reduced-motion: reduce) {
+.sin-movimiento {
   .mapa-dibujo {
     transition: none;
   }

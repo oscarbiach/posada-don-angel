@@ -1,6 +1,6 @@
 // Movimiento de la web. El aspecto de cada animación está en ../animaciones.css; acá solo se decide cuándo ocurre.
 export const TIEMPOS = { cambioPortada: 6500, margenAparicion: '0px 0px -8% 0px' };
-export const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+export const seMueve = () => document.documentElement.classList.contains('con-movimiento'); // lo decide movimiento.js
 
 // data-aparece: el elemento entra cuando se lo ve. data-aparece="grupo": entran sus hijos de a uno.
 export function aparecer(raiz = document) {
@@ -28,7 +28,7 @@ export function portada(p) {
     pausa = p.querySelector('.portada-pausa');
   let n = 0,
     reloj,
-    frenada = quieto.matches;
+    frenada = !seMueve();
   const ir = (i) => {
     const f = fotos();
     if (!f.length) return;
@@ -134,7 +134,7 @@ export function alCentro(pista, elementos, avisar) {
 
 // Reacomodo suave al filtrar (si el navegador no lo permite, cambia sin animar).
 export const conTransicion = (cambio) => {
-  if (document.startViewTransition && !quieto.matches) {
+  if (document.startViewTransition && seMueve()) {
     const t = document.startViewTransition(cambio);
     for (const p of [t.ready, t.finished]) p.catch(() => {});
   } else cambio();

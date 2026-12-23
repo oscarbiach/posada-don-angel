@@ -1,5 +1,6 @@
 // Portada: al deslizar cae la tarde. El título baja como el sol y se esconde detrás de las sierras.
-// Usa GSAP (recursos/gsap.min.js), que se descarga solo si el dispositivo puede con la escena. Sin GSAP queda la foto de día, quieta.
+// Usa GSAP (recursos/gsap.min.js), que se descarga solo si la web se anima (ver movimiento.js). Sin GSAP queda la foto de día, quieta.
+import { seMueve } from './animaciones.js';
 export const ESCENA = {
   titulo: [0, 0.5],
   cielo: [0.14, 0.5],
@@ -12,12 +13,6 @@ export const ESCENA = {
   seguirMouse: { fondo: 7, frente: 16 },
 };
 
-export const liviano = () =>
-  matchMedia('(prefers-reduced-motion: reduce)').matches ||
-  navigator.connection?.saveData ||
-  /2g/.test(navigator.connection?.effectiveType || '') ||
-  (navigator.deviceMemory || 8) <= 2 ||
-  (navigator.hardwareConcurrency || 8) <= 2;
 const guion = (nombre) =>
   new Promise((si, no) => {
     const s = document.createElement('script');
@@ -37,7 +32,7 @@ export const cargarGsap = () =>
     }));
 
 export async function escena(p) {
-  if (liviano()) {
+  if (!seMueve()) {
     p.classList.add('quieta');
     return;
   }

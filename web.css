@@ -439,6 +439,42 @@ form textarea {
   text-decoration: none;
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
 }
+.ver-movimiento {
+  position: fixed;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 8;
+  min-height: 2.75rem;
+  padding: 0 var(--e5);
+  border: 0;
+  border-radius: 99px;
+  background: #fff;
+  color: #17130f;
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+}
+/* En la portada va en el cielo, debajo del título, y se queda ahí al bajar. */
+.inicio .ver-movimiento {
+  position: absolute;
+  top: max(38svh, 17.6rem);
+  bottom: auto;
+  left: 50%;
+  translate: -50% 0;
+}
+.pie-movimiento {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
 .visor {
   width: 100vw;
   max-width: none;
@@ -744,10 +780,8 @@ main > .portada {
   overflow: clip;
   isolation: isolate;
 }
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .portada:not(.quieta, .con-fotos) {
-    height: 250svh;
-  }
+.con-movimiento .portada:not(.quieta, .con-fotos) {
+  height: 250svh;
 }
 .marco {
   position: absolute;
