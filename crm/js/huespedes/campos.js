@@ -1,8 +1,39 @@
 import { PAISES } from '../nucleo/interfaz.js';
 import { MESES } from '../numeros/calculos.js';
+import { VINCULOS } from './parentesco.js';
 const documentos = ['DNI', 'Pasaporte', 'Cédula', 'LE', 'LC', 'CUIT/CUIL', 'Otro'];
 const paises = PAISES.map(([c, n]) => [c, `${n} (${c})`]);
 const celular = { clave: 'celular', texto: 'Celular', tipo: 'tel', ayuda: 'Área y número, sin 0 ni 15' };
+
+export const camposGustos = [
+  {
+    clave: 'desayuno',
+    texto: 'Qué desayuna',
+    tipo: 'largo',
+    filas: 2,
+    ancho: 'completo',
+    ayuda: 'Café con leche, mate, sin gluten, a qué hora baja',
+  },
+  {
+    clave: 'asador',
+    texto: 'Usa el asador',
+    opciones: [['', 'Sin anotar'], 'Siempre', 'A veces', 'No'],
+  },
+  {
+    clave: 'comidas',
+    texto: 'Dónde come',
+    opciones: [['', 'Sin anotar'], 'Come en la posada', 'A veces come en la posada', 'Sale a comer', 'Pide comida'],
+  },
+  {
+    clave: 'preferencias',
+    texto: 'Qué más prefiere',
+    tipo: 'largo',
+    filas: 2,
+    ancho: 'completo',
+    ayuda: 'Habitación, camas, horarios',
+  },
+  { clave: 'observaciones', texto: 'Para tener en cuenta', tipo: 'largo', ancho: 'completo' },
+];
 
 export const gruposHuesped = [
   {
@@ -48,17 +79,9 @@ export const gruposHuesped = [
     ],
   },
   {
-    titulo: 'Para conocerlo mejor',
+    titulo: 'Gustos y costumbres',
     campos: [
-      {
-        clave: 'preferencias',
-        texto: 'Qué prefiere',
-        tipo: 'largo',
-        filas: 2,
-        ancho: 'completo',
-        ayuda: 'Habitación, camas, desayuno, horarios',
-      },
-      { clave: 'observaciones', texto: 'Para tener en cuenta', tipo: 'largo', ancho: 'completo' },
+      ...camposGustos,
       {
         clave: 'etiquetas',
         texto: 'Etiquetas',
@@ -87,7 +110,7 @@ export const gruposAcompanante = [
       {
         clave: 'vinculo',
         texto: 'Vínculo',
-        opciones: [['', 'Sin especificar'], 'Hijo/a', 'Pareja', 'Familiar', 'Amigo/a', 'Otro'],
+        opciones: [['', 'Sin especificar'], ...VINCULOS],
       },
       { clave: 'nacionalidad', texto: 'Nacionalidad' },
       { clave: 'fecha_nacimiento', texto: 'Nacimiento', tipo: 'date' },

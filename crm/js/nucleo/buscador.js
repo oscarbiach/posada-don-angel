@@ -2,6 +2,7 @@
 import { leer } from './api.js';
 import { filtroBusqueda, hoy, normalizar, nombreCompleto } from './formato.js';
 import { icono } from './iconos.js';
+import { familiaCorta } from '../huespedes/parentesco.js';
 import { el } from './interfaz.js';
 
 // «15/1» o «15/1/2027». Sin año, la próxima vez que llegue ese día. Se prueba en pruebas/buscador.prueba.js
@@ -99,13 +100,15 @@ export function abrirBuscador(destinos, alFecha) {
     }
     try {
       const l = await leer(
-        `huespedes_resumen?select=id,apellido,nombre,ciudad,estadias&archivado_en=is.null${filtroBusqueda(texto)}&order=ultima.desc.nullslast&limit=8`,
+        `huespedes_resumen?select=id,apellido,nombre,ciudad,estadias,pareja,hijos&archivado_en=is.null${filtroBusqueda(texto)}&order=ultima.desc.nullslast&limit=8`,
       );
       if (mio === turno)
         pintar([
           ...l.map((h) => ({
             texto: nombreCompleto(h),
-            detalle: [`${h.estadias} ${h.estadias === 1 ? 'estadía' : 'estadías'}`, h.ciudad].filter(Boolean).join(' · '),
+            detalle: [familiaCorta(h), `${h.estadias} ${h.estadias === 1 ? 'estadía' : 'estadías'}`, h.ciudad]
+              .filter(Boolean)
+              .join(' · '),
             icono: 'huespedes',
             ir: () => {
               location.hash = `#/huesped/${h.id}`;

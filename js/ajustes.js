@@ -134,6 +134,34 @@ function aplicar(nuevos) {
       .forEach((s) => s.remove());
     i.src = ruta(f);
   });
+  // Fotos de cada lugar, elegidas en el sistema: la primera es la tapa y las demás van al pie de su ficha. «ninguna» la deja sin foto.
+  $$('[data-foto-lugar]').forEach((marco) => {
+    const v = ajustes[`lugar_${marco.dataset.fotoLugar}_fotos`];
+    if (!v) return;
+    const f = renglones(v).filter(urlFoto),
+      nombre = marco.closest('.lugar').querySelector('.lugar-datos b').textContent,
+      ficha = document.querySelector(`[data-guia="lugar-${marco.dataset.fotoLugar}"]`);
+    const imagen = (x, i) =>
+      Object.assign(nodo('img'), { src: ruta(x), alt: `${nombre}${i ? `, foto ${i + 1}` : ''}`, loading: 'lazy' });
+    marco.replaceChildren(...f.slice(0, 1).map(imagen));
+    ficha?.querySelectorAll('.galeria').forEach((g) => g.remove());
+    if (f.length > 1) {
+      const u = nodo('ul');
+      u.className = `galeria en-texto de-${Math.min(f.length - 1, 3)}`;
+      u.dataset.galeria = '';
+      u.append(
+        ...f.slice(1).map((x, i) => {
+          const l = nodo('li'),
+            a = nodo('a');
+          a.href = ruta(x);
+          a.append(imagen(x, i + 1));
+          l.append(a);
+          return l;
+        }),
+      );
+      ficha?.append(u);
+    }
+  });
   {
     const p = document.querySelector('.portada'),
       fotos = v('portada_modo') === 'fotos';

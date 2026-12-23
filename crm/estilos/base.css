@@ -243,3 +243,31 @@ textarea {
   font-weight: 650;
   pointer-events: auto;
 }
+
+/* Cómo se usa */
+.ayuda {
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+  overflow: hidden;
+}
+.ayuda details + details {
+  border-top: 1px solid var(--borde);
+}
+.ayuda summary {
+  padding: var(--e3) var(--e4);
+  font-size: 1.1rem;
+}
+.ayuda details[open] {
+  padding-bottom: var(--e4);
+}
+.ayuda ol {
+  display: grid;
+  gap: var(--e2);
+  max-width: 44rem;
+  margin: 0 0 var(--e3);
+  padding: 0 var(--e4) 0 calc(var(--e4) + 1.4rem);
+}
+.ayuda .boton {
+  margin-left: var(--e4);
+}

@@ -1,5 +1,6 @@
 // Lista de huéspedes: buscador, filtros por temporada, orden, páginas, tarjetas o tabla, y ranking.
 import { leer, leerConTotal } from '../nucleo/api.js';
+import { familiaCorta } from './parentesco.js';
 import { enlaceWhatsApp, fecha, filtroBusqueda, hoy, nombreCompleto } from '../nucleo/formato.js';
 import { icono } from '../nucleo/iconos.js';
 import { el, poner } from '../nucleo/interfaz.js';
@@ -89,6 +90,7 @@ const tarjeta = (h) =>
         { clase: 'th-datos' },
         el('strong', {}, nombreCompleto(h)),
         el('span', { clase: 'suave' }, lugar(h)),
+        familiaCorta(h) && el('span', { clase: 'suave' }, familiaCorta(h)),
         insignias(h),
       ),
       el(
@@ -131,7 +133,18 @@ function enTabla(l, ordenar) {
       el(
         'th',
         { scope: 'row' },
-        el('a', { href: `#/huesped/${h.id}` }, avatar(h), el('span', {}, el('strong', {}, nombreCompleto(h)), insignias(h))),
+        el(
+          'a',
+          { href: `#/huesped/${h.id}` },
+          avatar(h),
+          el(
+            'span',
+            {},
+            el('strong', {}, nombreCompleto(h)),
+            familiaCorta(h) && el('small', { clase: 'suave' }, familiaCorta(h)),
+            insignias(h),
+          ),
+        ),
       ),
       ciudad && el('td', {}, h.ciudad || ''),
       el(

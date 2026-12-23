@@ -1,0 +1,382 @@
+/* Despensa: precios, planillas de cantidades y lista para imprimir */
+.despensa-cuerpo,
+.rubros {
+  display: grid;
+  gap: var(--e4);
+}
+.despensa-cuerpo > * {
+  min-width: 0;
+}
+.barra-despensa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e3);
+}
+.barra-despensa > input,
+.barra-despensa > p {
+  flex: 1 1 16rem;
+}
+.barra-despensa > select {
+  margin-right: auto;
+}
+.productos {
+  margin: 0 calc(var(--e4) * -1) calc(var(--e4) * -1);
+  padding: 0;
+  list-style: none;
+}
+.productos li + li {
+  border-top: 1px solid var(--borde);
+}
+.productos button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--e1) var(--e4);
+  align-items: center;
+  width: 100%;
+  padding: var(--e3) var(--e4);
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+.producto-nombre,
+.producto-precio {
+  display: grid;
+  min-width: 0;
+}
+.producto-precio {
+  justify-items: end;
+}
+.producto-precio strong {
+  font: 700 1.25rem/1.3 var(--fuente-titulo);
+  font-variant-numeric: tabular-nums;
+}
+.producto-extra {
+  display: flex;
+  gap: var(--e3);
+  justify-content: flex-end;
+}
+.producto-extra span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e1);
+}
+.producto-extra .icono {
+  width: 1rem;
+  height: 1rem;
+}
+.productos .bien {
+  color: var(--bien);
+  font-weight: 650;
+}
+.productos .baja,
+.productos .pierde {
+  color: var(--peligro);
+  font-weight: 650;
+}
+.no-se-vende {
+  background: var(--franja);
+}
+.no-se-vende strong {
+  color: var(--texto-suave);
+}
+@media (hover: hover) {
+  .productos button:hover {
+    background: var(--primario-suave);
+  }
+}
+@media (min-width: 900px) {
+  .productos button {
+    grid-template-columns: minmax(0, 1fr) 15rem 9rem 11rem;
+  }
+  .producto-precio {
+    order: 1;
+  }
+  .producto-extra {
+    order: 2;
+  }
+}
+.proveedores {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--e4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.proveedores li {
+  display: grid;
+  gap: var(--e3);
+  align-content: start;
+}
+.proveedores .encabezado h2 {
+  margin-right: auto;
+}
+/* Planilla de cantidades */
+.rubro-planilla h3 {
+  margin: var(--e5) 0 var(--e2);
+  color: var(--texto-suave);
+  font-size: 1.05rem;
+}
+.rubro-planilla ul,
+.costos {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+  list-style: none;
+  overflow: hidden;
+}
+.rubro-planilla li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+  padding: var(--e2) var(--e3);
+}
+.rubro-planilla li + li,
+.costos li + li {
+  border-top: 1px solid var(--borde);
+}
+.rubro-planilla li > span:first-child {
+  display: grid;
+  min-width: 0;
+}
+.con-cantidad {
+  background: var(--primario-suave);
+}
+.pasos {
+  display: flex;
+  flex: none;
+}
+.pasos button,
+.pasos input {
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--piedra-3);
+  border-radius: 0;
+  background: var(--superficie);
+  color: var(--texto);
+  font-weight: 700;
+  text-align: center;
+}
+.pasos button {
+  font-size: 1.3rem;
+}
+.pasos button:first-child {
+  border-right: 0;
+  border-radius: var(--radio) 0 0 var(--radio);
+}
+.pasos button:last-child {
+  border-left: 0;
+  border-radius: 0 var(--radio) var(--radio) 0;
+}
+.pasos input {
+  width: 3.4rem;
+  appearance: textfield;
+}
+.pasos input::-webkit-inner-spin-button {
+  display: none;
+}
+.planilla footer {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.total-planilla {
+  margin-right: auto;
+}
+.planilla form > .error {
+  margin-top: var(--e3);
+}
+.costos {
+  margin-bottom: var(--e4);
+}
+.costos li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--e2) var(--e3);
+  padding: var(--e3);
+}
+.costo-nombre {
+  display: grid;
+}
+.costo-nombre,
+.costos li > .suave {
+  grid-column: 1 / -1;
+}
+.costos label {
+  display: grid;
+  gap: var(--e1);
+  font-weight: 600;
+}
+.propuesto {
+  border-color: var(--bien);
+  background: var(--bien-suave);
+}
+@media (min-width: 700px) {
+  .costos li {
+    grid-template-columns: minmax(0, 1fr) 8rem 8rem;
+    align-items: end;
+  }
+  .costo-nombre {
+    grid-column: auto;
+  }
+}
+@media (max-width: 600px) {
+  .total-planilla {
+    flex: 1 0 100%;
+  }
+}
+/* Lista para imprimir */
+.cartel {
+  padding: var(--e5);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+  background: #fff;
+}
+.cartel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e4);
+  margin-bottom: var(--e4);
+}
+.cartel header img {
+  width: 9rem;
+}
+.cartel-rubros {
+  columns: 22rem 2;
+  column-gap: var(--e6);
+}
+.cartel section {
+  margin-bottom: var(--e4);
+  break-inside: avoid;
+}
+.cartel h3 {
+  padding-bottom: var(--e1);
+  border-bottom: 2px solid var(--noche);
+}
+.cartel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cartel li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--e3);
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--borde);
+}
+.cartel small {
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+.cartel b {
+  text-align: right;
+  white-space: nowrap;
+}
+.cartel b small {
+  display: block;
+}
+.cartel footer {
+  color: var(--texto-suave);
+}
+@media print {
+  body:has(.cartel) :is(.barra-superior, .encabezado, .segmentos, .barra-despensa, #avisos) {
+    display: none !important;
+  }
+  body:has(.cartel) :is(#app, main) {
+    display: block !important;
+    max-width: none;
+    padding: 0;
+    background: #fff;
+  }
+  .cartel {
+    padding: 0;
+    border: 0;
+    font-size: 10.5pt;
+  }
+}
+/* Familia y gustos en la ficha */
+.con-quien {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  font-weight: 650;
+}
+.con-quien .icono {
+  flex: none;
+}
+.pariente {
+  justify-content: flex-start;
+  align-items: center;
+}
+.familia .con-accion > .enlace {
+  flex: none;
+  padding-inline: var(--e3);
+}
+.familia > .enlace {
+  margin-top: var(--e3);
+}
+.pistas {
+  display: grid;
+  gap: var(--e2);
+  margin-top: var(--e3);
+  padding: var(--e3) var(--e4);
+  border-radius: var(--radio);
+  background: var(--atencion-suave);
+}
+.gustos {
+  display: grid;
+  gap: var(--e3);
+}
+.gustos-cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+}
+.gustos dl {
+  display: grid;
+  gap: var(--e3) var(--e5);
+  margin: 0;
+}
+@media (min-width: 760px) {
+  .gustos dl {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+}
+.gustos dt {
+  font-weight: 650;
+}
+@media (max-width: 600px) {
+  main > .segmentos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.familia .con-accion > a.enlace {
+  flex: none;
+  width: auto;
+  color: var(--primario);
+}
+.barra-despensa > select {
+  flex: none;
+  width: auto;
+}
+.movimiento {
+  justify-content: flex-start;
+}
+.movimiento .suave {
+  margin-left: auto;
+}
+@media (max-width: 899px) {
+  .producto-costo,
+  .producto-extra {
+    order: 1;
+  }
+}

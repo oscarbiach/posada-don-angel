@@ -86,7 +86,7 @@
     z-index: 10;
     inset: auto 0 0;
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(7, 1fr);
     gap: 2px;
     padding: var(--e1) var(--e1) calc(var(--e1) + env(safe-area-inset-bottom));
     background: var(--superficie);
@@ -98,7 +98,8 @@
     justify-content: center;
     gap: 2px;
     min-height: 3.6rem;
-    font-size: 0.72rem;
+    font-size: clamp(0.62rem, 2.75vw, 0.78rem);
+    letter-spacing: -0.01em;
   }
   .cuenta-alertas {
     position: absolute;

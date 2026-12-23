@@ -1,7 +1,7 @@
 import { crear, leer, modificar } from '../nucleo/api.js';
 import { nombreCompleto } from '../nucleo/formato.js';
 import { abrirFormulario } from '../nucleo/interfaz.js';
-import { gruposAcompanante, gruposHuesped } from './campos.js';
+import { camposGustos, gruposAcompanante, gruposHuesped } from './campos.js';
 
 export async function editarHuesped(h) {
   return abrirFormulario({
@@ -35,10 +35,21 @@ export async function editarHuesped(h) {
   });
 }
 
-export const editarAcompanante = (h, a) =>
+// inicial: datos ya sabidos de alguien nuevo (de una anotación o de otra ficha).
+export const editarAcompanante = (h, a, inicial = {}) =>
   abrirFormulario({
     titulo: a ? 'Editar acompañante' : 'Nuevo acompañante',
     grupos: gruposAcompanante,
-    valores: a || { apellido: h.apellido },
-    alGuardar: (d) => (a ? modificar('acompanantes', a, d) : crear('acompanantes', { ...d, huesped_id: h.id })),
+    valores: a || { apellido: h.apellido, ...inicial },
+    alGuardar: (d) =>
+      a ? modificar('acompanantes', a, d) : crear('acompanantes', { ...d, huesped_id: h.id, ficha_id: inicial.ficha_id ?? null }),
+  });
+
+// Solo los gustos, para anotarlos rápido mientras se atiende.
+export const editarGustos = (h) =>
+  abrirFormulario({
+    titulo: `Gustos de ${nombreCompleto(h)}`,
+    grupos: [{ campos: camposGustos }],
+    valores: h,
+    alGuardar: (d) => modificar('huespedes', h, d),
   });

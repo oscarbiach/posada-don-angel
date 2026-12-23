@@ -124,6 +124,9 @@ export async function vistaDatos(raiz) {
       'seguimientos',
       'cargas',
       'web_ajustes',
+      'proveedores',
+      'productos',
+      'movimientos_productos',
       'planilla_original',
     ])
       c[t] = await leerTodo(t);

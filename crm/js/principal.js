@@ -8,11 +8,13 @@ import { vistaHuespedes } from './huespedes/lista.js';
 import { vistaTablero } from './tablero/vistas.js';
 import { vistaVincular } from './numeros/vincular.js';
 import { vistaNumeros, vistaPlanilla } from './numeros/vistas.js';
+import { vistaDespensa } from './despensa/vistas.js';
 import { vistaWeb } from './web/vistas.js';
 import { vistaDatos } from './datos/vistas.js';
 import { vistaFechas } from './fechas/vistas.js';
 import { vistaRepetidas } from './huespedes/repetidas.js';
 import { nuevaReserva, verFecha, vistaCalendario } from './estadias/vistas.js';
+import { vistaAyuda } from './nucleo/ayuda.js';
 import { abrirBuscador } from './nucleo/buscador.js';
 import { vistaOrigenes } from './viaje/vistas.js';
 
@@ -30,12 +32,14 @@ parejo([
   ['.rejilla-filtros', 10],
   ['.tarjetas-huespedes', 20],
   ['.fotos', 8.5, true],
+  ['.fotos-lugares', innerWidth < 600 ? 9 : 11],
 ]);
 const SECCIONES = [
   ['#/', 'Inicio', 'inicio', vistaTablero],
   ['#/huespedes', 'Huéspedes', 'huespedes', vistaHuespedes],
   ['#/ocupacion', 'Ocupación', 'ocupacion', vistaCalendario],
   ['#/alertas', 'Alertas', 'alertas', vistaAlertas],
+  ['#/despensa', 'Despensa', 'despensa', vistaDespensa],
   ['#/numeros', 'Números', 'numeros', vistaNumeros],
   ['#/web', 'Web', 'web', vistaWeb],
 ];
@@ -43,6 +47,7 @@ const OTRAS = {
   '#/planilla': [vistaPlanilla, '#/numeros'],
   '#/cobros': [vistaVincular, '#/numeros'],
   '#/datos': [vistaDatos, '#/datos'],
+  '#/ayuda': [vistaAyuda, '#/ayuda'],
   '#/fechas': [vistaFechas, '#/ocupacion'],
   '#/repetidas': [vistaRepetidas, '#/huespedes'],
   '#/origenes': [vistaOrigenes, '#/huespedes'],
@@ -137,6 +142,7 @@ const DESTINOS = [
     ['#/repetidas', 'Fichas repetidas', 'huespedes'],
     ['#/cobros', 'Vincular cobros', 'numeros'],
     ['#/datos', 'Excel y copias', 'excel'],
+    ['#/ayuda', 'Cómo se usa', 'consulta'],
   ].map(([h, texto, icono]) => ({
     texto,
     detalle: 'Ir a la sección',
@@ -179,6 +185,7 @@ function marco(seccion) {
     el(
       'div',
       { clase: 'utilidades' },
+      enlace('#/ayuda', 'Cómo se usa', 'consulta'),
       enlace('#/datos', 'Excel y copias', 'excel'),
       el('button', { title: 'Salir', onclick: salir }, icono('salir'), el('span', {}, 'Salir')),
     ),

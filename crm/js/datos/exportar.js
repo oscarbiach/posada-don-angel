@@ -58,6 +58,9 @@ export function hojas(d) {
         Cobrado: n(r.cobrado),
         'Habitación más usada': r.habitacion,
         Etiquetas: (h.etiquetas || []).join(', '),
+        Desayuno: h.desayuno,
+        Asador: h.asador,
+        Comidas: h.comidas,
         Preferencias: h.preferencias,
         Observaciones: h.observaciones,
         'Nos conoció por': h.conocio,
@@ -70,6 +73,7 @@ export function hojas(d) {
       Apellido: a.apellido,
       Nombre: a.nombre,
       Vínculo: a.vinculo,
+      'N.º de su propia ficha': n(a.ficha_id),
       Nacimiento: dia(a.fecha_nacimiento),
       'Edad anotada': n(a.edad),
       'Anotada el': dia(a.edad_anotada_en),
@@ -149,6 +153,42 @@ export function hojas(d) {
       Hasta: dia(s.hasta),
       Nota: s.nota,
     })),
+    Despensa: activos(d.productos)
+      .sort((a, b) => a.orden - b.orden)
+      .map((p) => ({
+        Rubro: p.rubro,
+        Producto: p.nombre,
+        Detalle: p.detalle,
+        Proveedor: d.proveedores.find((x) => x.id === p.proveedor_id)?.nombre ?? null,
+        'Unidades por pack': n(p.unidades),
+        'Costo del pack': n(p.costo_pack),
+        'Recargo %': n(p.recargo),
+        'Ganancia %': n(p.ganancia),
+        'Precio de venta': n(p.precio),
+        Oferta: p.oferta_precio ? `${p.oferta_cantidad} x ${p.oferta_precio}` : null,
+        'Se vende': si(p.se_vende),
+        'En la web': si(p.en_web),
+        'Costo actualizado': dia(p.costo_fecha),
+        'Precio actualizado': dia(p.precio_fecha),
+        Observaciones: p.observaciones,
+      })),
+    'Compras y ventas': activos(d.movimientos_productos)
+      .sort((a, b) => a.fecha.localeCompare(b.fecha) || a.id - b.id)
+      .map((m) => ({
+        Fecha: dia(m.fecha),
+        Tipo: { compra: 'Compra', venta: 'Venta', consumo: 'Consumo nuestro', conteo: 'Conteo' }[m.tipo],
+        Producto: d.productos.find((p) => p.id === m.producto_id)?.nombre,
+        Cantidad: n(m.cantidad),
+        Importe: n(m.importe),
+        Huésped: quien(m.huesped_id),
+        Nota: m.nota,
+      })),
+    Proveedores: activos(d.proveedores).map((p) => ({
+      Proveedor: p.nombre,
+      Contacto: p.contacto,
+      Celular: tel(p.celular_pais, p.celular),
+      Observaciones: p.observaciones,
+    })),
     'Textos de la web': d.web_ajustes
       .filter((w) => w.valor)
       .map((w) => ({ Sección: w.clave, Contenido: String(w.valor).slice(0, 32000) })),
@@ -157,7 +197,19 @@ export function hojas(d) {
 
 export async function exportarExcel(avance) {
   avance('Reuniendo los datos…');
-  const tablas = ['huespedes', 'acompanantes', 'estadias', 'habitaciones', 'ingresos', 'gastos', 'seguimientos', 'web_ajustes'];
+  const tablas = [
+    'huespedes',
+    'acompanantes',
+    'estadias',
+    'habitaciones',
+    'ingresos',
+    'gastos',
+    'seguimientos',
+    'web_ajustes',
+    'proveedores',
+    'productos',
+    'movimientos_productos',
+  ];
   const [X, resumen, anual, ...l] = await Promise.all([
     import('../../recursos/xlsx.js'),
     resumenes(),

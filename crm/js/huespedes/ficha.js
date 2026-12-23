@@ -9,8 +9,11 @@ import { TIPOS, frecuencia } from '../alertas/textos.js';
 import { debe, otraTemporada, pagado, senal, temporada } from '../estadias/estados.js';
 import { editarEstadia } from '../estadias/formulario.js';
 import { etiqueta } from '../estadias/vistas.js';
-import { editarAcompanante, editarHuesped } from './editar.js';
-import { avatar, edadActual, insignias, lugar } from './insignias.js';
+import { editarGustos, editarHuesped } from './editar.js';
+import { leerParientes, panelFamilia } from './familia.js';
+import { gustos, resumenFamilia } from './parentesco.js';
+import { sueleComprar } from '../despensa/movimientos.js';
+import { avatar, insignias, lugar } from './insignias.js';
 import { tarjetaViaje } from '../viaje/vistas.js';
 import { cargarContacto, SIN_NOMBRE } from './contacto.js';
 import { elegirHuesped } from './selector.js';
@@ -49,13 +52,15 @@ function historia(estadias) {
 }
 
 export async function vistaFicha(raiz, id) {
-  const [[h], [r], alertas, seguimientos] = await Promise.all([
+  const [[h], [r], alertas, seguimientos, parientes, compra] = await Promise.all([
     leer(
       `huespedes?id=eq.${id}&select=*,acompanantes(*),estadias(*,habitaciones(nombre),ingresos(id,fecha,anio,mes,cobrado,vinculo,archivado_en))`,
     ),
     leer(`huespedes_resumen?select=*&id=eq.${id}`),
     leerAlertas(`?huesped_id=eq.${id}`),
     leer(`seguimientos?select=*&huesped_id=eq.${id}&tipo=neq.repetida&order=modificado_en.desc&limit=20`),
+    leerParientes(id),
+    sueleComprar(id),
   ]);
   if (!h) {
     poner(raiz, el('p', {}, 'No se encontró este huésped.'), el('a', { href: '#/huespedes' }, 'Volver a huéspedes'));
@@ -183,6 +188,7 @@ export async function vistaFicha(raiz, id) {
         {},
         el('h1', {}, nombreCompleto(h)),
         el('p', {}, [lugar(h), cumple(h) && `cumple el ${cumple(h)}`].filter(Boolean).join(' · ')),
+        resumenFamilia(acomp, dia) && el('p', { clase: 'con-quien' }, icono('familia'), resumenFamilia(acomp, dia)),
         r && insignias(r),
       ),
       el(
@@ -214,13 +220,24 @@ export async function vistaFicha(raiz, id) {
         ),
       ),
     ),
-    (h.observaciones || h.preferencias) &&
+    h.apellido !== SIN_NOMBRE &&
       el(
         'section',
-        { clase: 'nota' },
-        el('h2', {}, 'Para tener en cuenta'),
-        h.preferencias && el('p', {}, el('b', {}, 'Prefiere: '), h.preferencias),
-        h.observaciones && el('p', {}, h.observaciones),
+        { clase: 'nota gustos' },
+        el(
+          'div',
+          { clase: 'gustos-cabeza' },
+          el('h2', {}, 'Gustos y costumbres'),
+          el('button', { clase: 'boton chico', onclick: y(() => editarGustos(h)) }, 'Anotar'),
+        ),
+        gustos(h).length > 0 || compra
+          ? el(
+              'dl',
+              {},
+              gustos(h).map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v))),
+              compra && el('div', {}, el('dt', {}, 'Suele comprar'), el('dd', {}, compra)),
+            )
+          : el('p', { clase: 'suave' }, 'Todavía no hay nada anotado: qué desayuna, si hace asados, si come en la posada.'),
       ),
     el(
       'dl',
@@ -263,57 +280,7 @@ export async function vistaFicha(raiz, id) {
       el(
         'div',
         {},
-        el(
-          'section',
-          {},
-          el(
-            'div',
-            { clase: 'encabezado' },
-            el('h2', {}, `Con quién viaja (${acomp.length})`),
-            el('button', { clase: 'boton chico', onclick: y(() => editarAcompanante(h)) }, 'Agregar'),
-          ),
-          acomp.length
-            ? el(
-                'ul',
-                { clase: 'lista' },
-                acomp.map((a) => {
-                  const e = edadActual(a, dia);
-                  return el(
-                    'li',
-                    { clase: 'con-accion' },
-                    el(
-                      'button',
-                      { clase: 'fila', onclick: y(() => editarAcompanante(h, a)) },
-                      el('strong', {}, nombreCompleto(a)),
-                      el(
-                        'span',
-                        { clase: 'suave' },
-                        [
-                          a.vinculo,
-                          e &&
-                            (e.edad < 1
-                              ? 'menos de un año'
-                              : `${e.exacta ? '' : 'unos '}${e.edad} ${e.edad === 1 ? 'año' : 'años'}`),
-                          a.fecha_nacimiento && fecha(a.fecha_nacimiento),
-                          a.numero_documento && `${a.tipo_documento} ${a.numero_documento}`,
-                        ]
-                          .filter(Boolean)
-                          .join(' · ') || 'Sin más datos',
-                      ),
-                    ),
-                    el(
-                      'button',
-                      {
-                        clase: 'enlace',
-                        onclick: archivar('acompanantes', a, `¿Archivar a ${nombreCompleto(a)}? Los datos quedan guardados.`),
-                      },
-                      'Archivar',
-                    ),
-                  );
-                }),
-              )
-            : el('p', { clase: 'suave' }, 'Agregá pareja, hijos o amigos. Las edades se actualizan solas.'),
-        ),
+        panelFamilia(h, acomp, est, parientes, recargar),
         el(
           'section',
           {},

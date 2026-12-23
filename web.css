@@ -233,6 +233,24 @@ main > .dia {
   color: var(--noche);
   font-weight: 650;
 }
+/* En el celular se ve la foto entera, acostada, y los datos van debajo: parada se cortaba la cama. */
+@media (max-width: 759px) and (orientation: portrait) {
+  .cuarto a {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  .cuarto-foto {
+    height: auto;
+    aspect-ratio: 3/2;
+    overflow: hidden;
+  }
+  .cuarto-datos {
+    position: static;
+    padding: var(--e4) var(--e5) var(--e5);
+    background: none;
+  }
+}
 .cuartos-control {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -554,6 +572,38 @@ form textarea {
 }
 .prosa li + li {
   margin-top: var(--e2);
+}
+/* Precios de la despensa */
+.precios {
+  display: grid;
+  gap: var(--e6);
+  margin-top: var(--e6);
+}
+.precios ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.precios li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--e4);
+  padding: var(--e3) 0;
+  border-bottom: 1px solid var(--piedra-2);
+}
+.precios li > span {
+  display: grid;
+}
+.precios b {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.precios small {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 400;
 }
 .tabla {
   overflow-x: auto;
@@ -1437,6 +1487,16 @@ main > .hab {
   height: min(66svh, 42rem);
   object-fit: cover;
   border-radius: var(--radio);
+}
+@media (max-width: 759px) and (orientation: portrait) {
+  .pasador-pista {
+    align-items: center;
+  }
+  .pasador-pista img {
+    height: auto;
+    aspect-ratio: 3/2;
+    object-fit: contain;
+  }
 }
 .pasador-control {
   display: flex;

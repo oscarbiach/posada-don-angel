@@ -150,3 +150,40 @@ legend {
 .campo-fotos .enlace:disabled {
   opacity: 0.35;
 }
+
+/* Fotos de los lugares de la web */
+.fotos-lugares {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(46%, 11rem), 1fr));
+  gap: var(--e3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fotos-lugares button {
+  display: grid;
+  align-content: start;
+  gap: var(--e1);
+  width: 100%;
+  height: 100%;
+  padding: 0 0 var(--e2);
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+.fotos-lugares img,
+.sin-foto {
+  display: grid;
+  place-content: center;
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: var(--radio);
+  object-fit: cover;
+}
+.sin-foto {
+  border: 2px dashed var(--piedra-3);
+  background: var(--franja);
+  color: var(--texto-suave);
+  font-weight: 650;
+}

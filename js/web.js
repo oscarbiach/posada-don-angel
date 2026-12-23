@@ -7,6 +7,8 @@ import { explorador, habitaciones, pasador } from './recorridos.js';
 import { valorDe } from './contenidos-web.js';
 
 cargarAjustes();
+if (document.querySelector('[data-precios]'))
+  import('./precios.js').then((m) => m.precios(document.querySelector('[data-precios]')));
 const $ = (s, r = document) => r.querySelector(s),
   $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
