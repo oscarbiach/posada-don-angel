@@ -1,0 +1,208 @@
+/* Inicio: la posada como está ahora. El cielo y el sol siguen la hora real (js/tablero/sol.js) */
+.fachada {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: clamp(3.5rem, 7vw, 6.5rem);
+  padding: var(--e5) var(--e5) var(--e4);
+  border-radius: var(--radio-grande);
+  background: linear-gradient(var(--arriba), var(--abajo) 74%);
+  overflow: hidden;
+}
+.fachada-cabeza {
+  display: grid;
+  gap: var(--e1);
+  color: #fff;
+  text-shadow: 0 1px 12px #0b183359;
+}
+.fachada-cabeza .periodo {
+  color: #fff;
+  font-weight: 600;
+}
+.fachada-cabeza .boton {
+  text-shadow: none;
+  box-shadow: 0 4px 18px #0b183333;
+}
+.fachada-cabeza .boton.principal {
+  background: #fff;
+  border-color: #fff;
+  color: var(--primario-fuerte);
+}
+.fachada-hora {
+  font-size: 0.95rem;
+}
+.fachada-sol {
+  position: absolute;
+  z-index: -2;
+  left: var(--sol-x);
+  top: var(--sol-y);
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 50%;
+  background: #fff6d8;
+  box-shadow:
+    0 0 50px 22px #ffe9a899,
+    0 0 160px 80px #ffd98a4d;
+  translate: -50% 0;
+  animation: amanecer 1.4s var(--salida) backwards;
+}
+.fachada-estrellas {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 45%;
+  opacity: 0.85;
+  background:
+    radial-gradient(1px 1px at 12% 30%, #fff, transparent), radial-gradient(1.5px 1.5px at 27% 62%, #fff, transparent),
+    radial-gradient(1px 1px at 41% 18%, #fff, transparent), radial-gradient(1.5px 1.5px at 58% 44%, #fff, transparent),
+    radial-gradient(1px 1px at 69% 72%, #fff, transparent), radial-gradient(1.5px 1.5px at 83% 24%, #fff, transparent),
+    radial-gradient(1px 1px at 93% 58%, #fff, transparent);
+}
+.fachada-sierras {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  width: 100%;
+  height: 82%;
+}
+.fachada-sierras path {
+  fill: color-mix(in srgb, #2d5c74, var(--abajo) calc(70% - var(--n) * 15%));
+}
+.de-noche .fachada-sierras path {
+  fill: color-mix(in srgb, #0d1a33, var(--abajo) calc(50% - var(--n) * 11%));
+}
+.piezas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.4rem, 1fr));
+  gap: var(--e3);
+}
+.pieza {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 1px;
+  min-width: 0;
+  padding: 0 0 var(--e2);
+  border: 0;
+  border-radius: 5rem 5rem var(--radio) var(--radio);
+  background: #fff;
+  color: var(--texto);
+  text-align: center;
+  box-shadow: 0 6px 22px #0b183330;
+  transition:
+    translate var(--medio) var(--salida),
+    box-shadow var(--medio);
+  animation: levantar 0.55s var(--salida) backwards;
+}
+.pieza:nth-child(2) {
+  animation-delay: 50ms;
+}
+.pieza:nth-child(3) {
+  animation-delay: 100ms;
+}
+.pieza:nth-child(4) {
+  animation-delay: 150ms;
+}
+.pieza:nth-child(5) {
+  animation-delay: 200ms;
+}
+.pieza:nth-child(6) {
+  animation-delay: 250ms;
+}
+.pieza:nth-child(7) {
+  animation-delay: 300ms;
+}
+.pieza:nth-child(8) {
+  animation-delay: 350ms;
+}
+.arco {
+  display: grid;
+  place-items: end center;
+  height: 5.75rem;
+  margin: 6px 6px var(--e2);
+  padding-bottom: var(--e2);
+  border-radius: 5rem 5rem 0.3rem 0.3rem;
+  background: radial-gradient(90% 70% at 50% 100%, #fff3cd, #ffc65c 60%, #f0a23a);
+  box-shadow: inset 0 0 0 2px #ffffffb3;
+}
+.libre .arco {
+  background: linear-gradient(#b9cbe0, #dce7f3);
+}
+.de-noche .libre .arco {
+  background: linear-gradient(#22365f, #3d5685);
+}
+.pieza-numero {
+  display: grid;
+  place-items: center;
+  min-width: 2.6rem;
+  height: 2.1rem;
+  padding: 0 var(--e2);
+  border-radius: 99px;
+  background: var(--fondo-est);
+  color: var(--tinta-est);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.pieza strong,
+.pieza small {
+  padding: 0 var(--e2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pieza small {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+.libre strong {
+  color: var(--bien);
+}
+@media (hover: hover) {
+  .pieza:hover {
+    translate: 0 -5px;
+    box-shadow: 0 14px 30px #0b183347;
+  }
+}
+@media (max-width: 700px) {
+  .fachada {
+    margin: calc(var(--e5) * -1) calc(var(--e4) * -1) 0;
+    padding: var(--e5) var(--e4);
+    border-radius: 0;
+    gap: 4rem;
+  }
+  .fachada .piezas {
+    gap: var(--e2);
+  }
+  .pieza {
+    grid-template: auto auto / 3.25rem minmax(0, 1fr);
+    align-content: center;
+    padding: var(--e2);
+    border-radius: var(--radio-grande);
+    text-align: left;
+  }
+  .arco {
+    grid-row: 1 / 3;
+    height: 3.5rem;
+    margin: 0;
+    padding-bottom: 3px;
+  }
+  .pieza-numero {
+    min-width: 2.2rem;
+    height: 1.7rem;
+    padding: 0 var(--e1);
+    font-size: 0.95rem;
+  }
+  .pieza strong {
+    align-self: end;
+  }
+}
+@keyframes levantar {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+@keyframes amanecer {
+  from {
+    opacity: 0;
+    translate: -50% 60px;
+  }
+}

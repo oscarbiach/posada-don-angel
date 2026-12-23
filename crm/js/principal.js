@@ -1,0 +1,224 @@
+import { haySesion, ingresar, salir } from './nucleo/api.js';
+import { el, poner } from './nucleo/interfaz.js';
+import { icono } from './nucleo/iconos.js';
+import { parejo } from '../../compartido/parejo.js';
+import { leerAlertas, vistaAlertas } from './alertas/vistas.js';
+import { vistaFicha } from './huespedes/ficha.js';
+import { vistaHuespedes } from './huespedes/lista.js';
+import { vistaTablero } from './tablero/vistas.js';
+import { vistaVincular } from './numeros/vincular.js';
+import { vistaNumeros, vistaPlanilla } from './numeros/vistas.js';
+import { vistaWeb } from './web/vistas.js';
+import { vistaDatos } from './datos/vistas.js';
+import { vistaFechas } from './fechas/vistas.js';
+import { vistaRepetidas } from './huespedes/repetidas.js';
+import { nuevaReserva, verFecha, vistaCalendario } from './estadias/vistas.js';
+import { abrirBuscador } from './nucleo/buscador.js';
+import { vistaOrigenes } from './viaje/vistas.js';
+
+const app = document.getElementById('app');
+// Nadie puede mostrar el sistema dentro de otra página para robar toques o claves.
+if (window.top !== window.self) {
+  app.textContent = 'Abrí el sistema en su propia ventana.';
+  throw new Error('El sistema no funciona dentro de otra página');
+}
+// Grillas que siempre se ven en filas completas: [selector, ancho mínimo en rem, si una sola fila conserva su tamaño]
+parejo([
+  ['.cifras', 10.5],
+  ['.piezas', 7.4],
+  ['.tarjetas.tres', 9],
+  ['.rejilla-filtros', 10],
+  ['.tarjetas-huespedes', 20],
+  ['.fotos', 8.5, true],
+]);
+const SECCIONES = [
+  ['#/', 'Inicio', 'inicio', vistaTablero],
+  ['#/huespedes', 'Huéspedes', 'huespedes', vistaHuespedes],
+  ['#/ocupacion', 'Ocupación', 'ocupacion', vistaCalendario],
+  ['#/alertas', 'Alertas', 'alertas', vistaAlertas],
+  ['#/numeros', 'Números', 'numeros', vistaNumeros],
+  ['#/web', 'Web', 'web', vistaWeb],
+];
+const OTRAS = {
+  '#/planilla': [vistaPlanilla, '#/numeros'],
+  '#/cobros': [vistaVincular, '#/numeros'],
+  '#/datos': [vistaDatos, '#/datos'],
+  '#/fechas': [vistaFechas, '#/ocupacion'],
+  '#/repetidas': [vistaRepetidas, '#/huespedes'],
+  '#/origenes': [vistaOrigenes, '#/huespedes'],
+};
+
+function pantallaIngreso() {
+  const error = el('p', { clase: 'error', role: 'alert' });
+  const boton = el('button', { clase: 'boton principal' }, 'Ingresar');
+  const correo = el('input', { id: 'correo', type: 'email', autocomplete: 'username', required: true });
+  const clave = el('input', { id: 'clave', type: 'password', autocomplete: 'current-password', required: true });
+  app.replaceChildren(
+    el(
+      'main',
+      { clase: 'ingreso' },
+      el('img', { src: '../compartido/logo-color.svg', alt: 'Posada Don Angel' }),
+      el(
+        'form',
+        {
+          onsubmit: async (e) => {
+            e.preventDefault();
+            boton.disabled = true;
+            error.textContent = '';
+            try {
+              await ingresar(correo.value.trim(), clave.value);
+              mostrar();
+            } catch (x) {
+              error.textContent = x.message;
+              boton.disabled = false;
+            }
+          },
+        },
+        el('h1', {}, 'Libro de huéspedes'),
+        el('div', { clase: 'campo' }, el('label', { for: 'correo' }, 'Correo'), correo),
+        el('div', { clase: 'campo' }, el('label', { for: 'clave' }, 'Contraseña'), clave),
+        error,
+        boton,
+      ),
+    ),
+  );
+}
+
+async function contarAlertas() {
+  try {
+    const n = (await leerAlertas('?tipo=neq.completar&select=clave')).length,
+      m = document.querySelector('.cuenta-alertas');
+    if (m) {
+      m.hidden = !n;
+      m.textContent = n > 99 ? '99+' : String(n);
+      m.setAttribute('aria-label', `${n} alertas`);
+    }
+  } catch {
+    /* la cuenta es solo una ayuda */
+  }
+}
+
+// Barra lateral: se achica a una franja de iconos y recuerda la elección en esta computadora. También con Ctrl + B.
+const LLAVE_BARRA = 'posada.barra';
+const barraAngosta = () => localStorage.getItem(LLAVE_BARRA) === 'angosta';
+function cambiarBarra() {
+  localStorage.setItem(LLAVE_BARRA, barraAngosta() ? 'ancha' : 'angosta');
+  pintarBarra();
+}
+function pintarBarra() {
+  const angosta = barraAngosta(),
+    boton = app.querySelector('.boton-barra');
+  app.classList.toggle('barra-angosta', angosta);
+  boton?.setAttribute('aria-expanded', String(!angosta));
+  boton?.setAttribute('aria-label', angosta ? 'Mostrar la barra lateral' : 'Achicar la barra lateral');
+  boton?.setAttribute('title', `${angosta ? 'Mostrar' : 'Achicar'} la barra (Ctrl + B)`);
+}
+
+const DESTINOS = [
+  {
+    texto: 'Nueva reserva',
+    detalle: 'Cargar una estadía',
+    icono: 'mas',
+    ir: async () => {
+      if (await nuevaReserva({ estado: 'reservada' })) mostrar();
+    },
+  },
+  ...SECCIONES.map(([h, texto, icono]) => ({
+    texto,
+    detalle: 'Ir a la sección',
+    icono,
+    ir: () => {
+      location.hash = h;
+    },
+  })),
+  ...[
+    ['#/origenes', 'De dónde vienen', 'ruta'],
+    ['#/fechas', 'Fechas flojas', 'ocupacion'],
+    ['#/repetidas', 'Fichas repetidas', 'huespedes'],
+    ['#/cobros', 'Vincular cobros', 'numeros'],
+    ['#/datos', 'Excel y copias', 'excel'],
+  ].map(([h, texto, icono]) => ({
+    texto,
+    detalle: 'Ir a la sección',
+    icono,
+    ir: () => {
+      location.hash = h;
+    },
+  })),
+];
+const buscar = () => abrirBuscador(DESTINOS, verFecha);
+
+function marco(seccion) {
+  const enlace = (h, texto, dibujo, extra) =>
+    el('a', { href: h, title: texto, 'aria-current': seccion === h && 'page' }, icono(dibujo), el('span', {}, texto), extra);
+  return el(
+    'header',
+    { clase: 'barra-superior' },
+    el(
+      'div',
+      { clase: 'barra-cabeza' },
+      el(
+        'a',
+        { href: '#/', 'aria-label': 'Inicio' },
+        el('img', { src: '../compartido/logo-color.svg', alt: 'Posada Don Angel' }),
+      ),
+      el('button', { clase: 'boton-barra', onclick: cambiarBarra }, icono('barra')),
+    ),
+    el(
+      'button',
+      { clase: 'boton-buscar', onclick: buscar, 'aria-label': 'Buscar en todo el sistema', title: 'Buscar (Ctrl + K)' },
+      icono('lupa'),
+      el('span', {}, 'Buscar'),
+      el('kbd', {}, 'Ctrl K'),
+    ),
+    el(
+      'nav',
+      { 'aria-label': 'Secciones' },
+      SECCIONES.map(([h, t, i]) => enlace(h, t, i, i === 'alertas' && el('b', { clase: 'cuenta-alertas', hidden: true }))),
+    ),
+    el(
+      'div',
+      { clase: 'utilidades' },
+      enlace('#/datos', 'Excel y copias', 'excel'),
+      el('button', { title: 'Salir', onclick: salir }, icono('salir'), el('span', {}, 'Salir')),
+    ),
+  );
+}
+
+let vez = 0;
+async function mostrar() {
+  if (!haySesion()) {
+    app.classList.remove('barra-angosta');
+    pantallaIngreso();
+    return;
+  }
+  const mia = ++vez,
+    ruta = location.hash || '#/',
+    ficha = ruta.match(/^#\/huesped\/(\d+)$/);
+  const seccion = ficha ? '#/huespedes' : (OTRAS[ruta]?.[1] ?? (SECCIONES.some(([h]) => h === ruta) ? ruta : '#/'));
+  const vista = ficha ? (r) => vistaFicha(r, ficha[1]) : (OTRAS[ruta]?.[0] ?? SECCIONES.find(([h]) => h === seccion)[3]);
+  const raiz = el('main', { tabindex: '-1' }, el('p', { clase: 'cargando' }, 'Cargando…'));
+  app.replaceChildren(marco(seccion), raiz);
+  pintarBarra();
+  contarAlertas();
+  scrollTo(0, 0);
+  try {
+    await vista(raiz);
+  } catch (e) {
+    if (mia === vez && haySesion())
+      poner(raiz, el('p', { clase: 'error' }, e.message), el('button', { clase: 'boton', onclick: mostrar }, 'Reintentar'));
+  }
+}
+
+addEventListener('keydown', (e) => {
+  if (!haySesion() || !(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
+  const accion = { k: buscar, b: cambiarBarra }[e.key.toLowerCase()];
+  if (accion && !(e.key.toLowerCase() === 'b' && document.querySelector('dialog[open]'))) {
+    e.preventDefault();
+    accion();
+  }
+});
+addEventListener('hashchange', mostrar);
+addEventListener('sesion-cerrada', mostrar);
+addEventListener('alertas-cambiaron', contarAlertas);
+mostrar();

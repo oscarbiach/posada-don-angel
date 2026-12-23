@@ -1,0 +1,110 @@
+/* Sistema de diseño de Posada Don Angel. Los colores salen del logo y del lugar. */
+:root {
+  --noche: #17130f;
+  --vino: #8a0f0f;
+  --vino-fuerte: #6d0a0a;
+  --rio: #14678a;
+  --pino: #2f5d43;
+  --sol: #d98a1f;
+  --papel: #ffffff;
+  --piedra-1: #f5f5f2;
+  --piedra-2: #e6e5df;
+  --piedra-3: #c9c7be;
+  --piedra-4: #67635a;
+  --est-consulta: #f4c93a;
+  --est-reservada: #9bd4ec;
+  --est-senada: #14678a;
+  --est-alojada: #2c7548;
+  --est-finalizada: #6d6a62;
+  --est-cancelada: #f0b9b4;
+  --est-familia: #ef9a2e;
+  --texto: var(--noche);
+  --texto-suave: var(--piedra-4);
+  --fondo: var(--piedra-1);
+  --superficie: var(--papel);
+  --borde: var(--piedra-2);
+  --fuente-titulo: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --fuente-texto: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --t-chico: 0.875rem;
+  --t-base: 1rem;
+  --t-medio: 1.2rem;
+  --t-grande: clamp(1.5rem, 1.2rem + 1.4vw, 2.2rem);
+  --t-portada: clamp(2.5rem, 1.6rem + 4.6vw, 5rem);
+  --e1: 0.25rem;
+  --e2: 0.5rem;
+  --e3: 0.75rem;
+  --e4: 1rem;
+  --e5: 1.5rem;
+  --e6: 2.5rem;
+  --e7: 4rem;
+  --e8: 6.5rem;
+  --radio: 0.6rem;
+  --radio-grande: 1rem;
+  --sombra: 0 12px 40px rgb(23 19 15 / 0.18);
+  --salida: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --rapido: 160ms;
+  --medio: 280ms;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: var(--t-base) / 1.55 var(--fuente-texto);
+  color: var(--texto);
+  background: var(--fondo);
+  -webkit-text-size-adjust: 100%;
+}
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulo);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: var(--vino);
+}
+:focus-visible {
+  outline: 3px solid var(--rio);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

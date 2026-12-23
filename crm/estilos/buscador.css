@@ -1,0 +1,69 @@
+/* Buscador general (Ctrl + K) */
+.buscador-panel {
+  width: min(40rem, 100% - 2rem);
+  max-height: min(34rem, 80dvh);
+  margin: 12vh auto auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+.buscador-panel[open] {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  animation: aparecer var(--medio) var(--salida);
+}
+.buscador-panel::backdrop {
+  background: rgb(22 35 59 / 0.5);
+}
+.buscador-entrada {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  padding: var(--e2) var(--e3) var(--e2) var(--e4);
+  border-bottom: 1px solid var(--borde);
+}
+.buscador-entrada .icono {
+  color: var(--primario);
+}
+.buscador-entrada input {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 0;
+  border: 0;
+  outline: 0;
+  font-size: 1.15rem;
+}
+.buscador-lista {
+  overflow-y: auto;
+  padding: var(--e2);
+}
+.buscador-lista li {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: var(--e3);
+  min-height: 3rem;
+  padding: 0 var(--e3);
+  border-radius: var(--radio);
+  cursor: pointer;
+}
+.buscador-lista .icono {
+  color: var(--texto-suave);
+}
+.buscador-lista .suave {
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.buscador-lista [aria-selected='true'] {
+  background: var(--primario-suave);
+}
+.buscador-lista .sin-resultados {
+  display: block;
+  padding: var(--e4);
+  text-align: left;
+  cursor: default;
+}

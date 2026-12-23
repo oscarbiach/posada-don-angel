@@ -1,0 +1,76 @@
+/* Tablas */
+.tabla {
+  overflow-x: auto;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+td,
+th {
+  padding: var(--e2) var(--e3);
+  text-align: left;
+  font-weight: 400;
+  vertical-align: middle;
+}
+tr + tr > *,
+tbody tr:first-child > * {
+  border-top: 1px solid var(--borde);
+}
+thead th {
+  font-weight: 650;
+  color: var(--texto-suave);
+}
+.monto {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.negativo {
+  color: var(--peligro);
+}
+.elegida {
+  background: var(--piedra-1);
+}
+th .enlace {
+  padding: 0;
+  color: var(--texto);
+  text-align: left;
+}
+.medida {
+  display: block;
+  height: 0.4rem;
+  width: var(--parte);
+  min-width: 2px;
+  margin-top: var(--e1);
+  border-radius: 99px;
+  background: var(--primario);
+}
+.original td,
+.original th {
+  padding: var(--e1) var(--e2);
+  font-size: 0.95rem;
+  white-space: nowrap;
+  max-width: 18rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.original th {
+  color: var(--texto-suave);
+}
+@media (max-width: 600px) {
+  .tabla td,
+  .tabla th {
+    padding-inline: var(--e2);
+    font-size: 0.95rem;
+  }
+  .grupo-barras {
+    height: 9rem;
+  }
+  .etiqueta {
+    font-size: 0.75rem;
+  }
+}

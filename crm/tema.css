@@ -1,0 +1,58 @@
+/* Tema del CRM. Cambiar los colores acá cambia toda la aplicación; la web pública usa compartido/tokens.css y no se ve afectada.
+   Azul: acciones y selección. Los otros colores solo aparecen cuando significan algo. */
+:root {
+  --noche: #16233b;
+  --papel: #ffffff;
+  --piedra-1: #e9eef5;
+  --piedra-2: #d9e1ec;
+  --piedra-3: #b9c5d6;
+  --piedra-4: #465670;
+  --franja: #f4f7fb;
+  --primario: #0b69b7;
+  --primario-fuerte: #08518f;
+  --primario-suave: #e4f0fb;
+  --peligro: #c02638;
+  --peligro-suave: #fdeaec;
+  --bien: #0d8059;
+  --bien-suave: #e1f5ed;
+  --atencion: #a45a00;
+  --atencion-suave: #fff2dc;
+  --texto: var(--noche);
+  --texto-suave: var(--piedra-4);
+  --fondo: var(--piedra-1);
+  --superficie: var(--papel);
+  --borde: var(--piedra-2);
+  /* Estados de una estadía: fuerte para el calendario, suave para las etiquetas */
+  --est-consulta: #ffd55c;
+  --est-reservada: #8fcbf5;
+  --est-senada: #0b69b7;
+  --est-alojada: #0d8059;
+  --est-finalizada: #cdd7e4;
+  --est-cancelada: #f7b8c0;
+  --est-familia: #ffab57;
+  --fuente-titulo: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --fuente-texto: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --radio: 0.5rem;
+  --radio-grande: 0.75rem;
+  --sombra: 0 16px 40px rgb(22 35 59 / 0.18);
+  --sombra-panel: 0 1px 3px rgb(22 35 59 / 0.09);
+  --rapido: 150ms;
+  --medio: 220ms;
+  accent-color: var(--primario);
+  scrollbar-color: var(--piedra-3) transparent;
+}
+::selection {
+  background: #bfdcf6;
+}
+:focus-visible {
+  outline: 3px solid #5aa9e6;
+  outline-offset: 2px;
+}
+a {
+  color: var(--primario);
+  text-underline-offset: 0.2em;
+}
+input,
+textarea {
+  caret-color: var(--primario);
+}

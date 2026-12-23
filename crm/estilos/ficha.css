@@ -1,0 +1,266 @@
+/* Ficha */
+.volver {
+  justify-self: start;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+}
+.ficha-cabeza {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--e4);
+  align-items: center;
+  padding: var(--e5);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+  box-shadow: var(--sombra-panel);
+}
+.ficha-cabeza > div:nth-child(2) {
+  display: grid;
+  gap: var(--e2);
+}
+.ficha-cabeza .acciones {
+  grid-column: 1 / -1;
+}
+.ficha-cuerpo {
+  display: grid;
+  gap: var(--e6);
+}
+.ficha-cuerpo > div {
+  display: grid;
+  gap: var(--e6);
+  align-content: start;
+}
+.ficha-cuerpo > * {
+  min-width: 0;
+}
+@media (min-width: 1200px) {
+  .ficha-cuerpo {
+    grid-template-columns: 1.35fr 1fr;
+  }
+}
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(46%, 10.5rem), 1fr));
+  gap: 1px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+  overflow: hidden;
+  background: var(--borde);
+}
+.cifras > div {
+  padding: var(--e3) var(--e4);
+  background: var(--superficie);
+}
+.cifras dd {
+  font: 700 1.25rem/1.3 var(--fuente-titulo);
+}
+.cifras small {
+  display: block;
+  line-height: 1.3;
+}
+.cifras .debe {
+  background: var(--peligro-suave);
+  color: #97172a;
+}
+.debe dt {
+  color: #97172a;
+}
+.temporada {
+  display: grid;
+  gap: var(--e2);
+}
+.linea-tiempo {
+  display: grid;
+  gap: var(--e3);
+  margin: 0;
+  padding: 0 0 var(--e4) var(--e5);
+  list-style: none;
+}
+.hito {
+  position: relative;
+}
+.hito::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--e5) * -1);
+  top: 1.35rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: var(--fondo-est);
+  box-shadow: 0 0 0 3px var(--piedra-1);
+  z-index: 1;
+}
+.hito::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--e5) * -1 + 0.42rem);
+  top: 1.6rem;
+  bottom: calc(var(--e3) * -1 - 1.4rem);
+  width: 2px;
+  background: var(--piedra-3);
+}
+.hito:last-child::after {
+  display: none;
+}
+.hito button {
+  display: grid;
+  gap: var(--e1);
+  width: 100%;
+  padding: var(--e3) var(--e4);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+  text-align: left;
+}
+.hito-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e2) var(--e3);
+}
+.hito-cabeza strong {
+  font-size: 1.15rem;
+}
+.hito-plata {
+  font-weight: 650;
+}
+.nota {
+  padding: var(--e4);
+  border-radius: var(--radio-grande);
+  background: var(--atencion-suave);
+}
+.nota p,
+dd {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(46%, 11rem), 1fr));
+  gap: var(--e4);
+}
+.lista {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+  overflow: hidden;
+}
+.lista li + li {
+  border-top: 1px solid var(--borde);
+}
+.lista a:not(.cobro a),
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e1) var(--e4);
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--e3) var(--e4);
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.con-accion {
+  display: flex;
+  align-items: center;
+}
+.detalle {
+  flex-basis: 100%;
+  white-space: pre-wrap;
+}
+.corto {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.cobro {
+  display: grid;
+  gap: var(--e2);
+  padding: var(--e3) var(--e4);
+}
+.cobro > div:first-child {
+  display: grid;
+}
+.cobro > .boton {
+  justify-self: start;
+}
+.candidatos {
+  display: grid;
+  gap: var(--e2);
+}
+.candidatos:empty {
+  display: none;
+}
+.candidatos .boton {
+  height: auto;
+  min-height: 2.75rem;
+  padding-block: var(--e2);
+  justify-content: flex-start;
+  text-align: left;
+}
+summary {
+  min-height: 2.75rem;
+  padding: var(--e2) 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Temporadas en las que vino */
+.historia {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding-bottom: var(--e3);
+  border-bottom: 1px solid var(--borde);
+}
+.historia span {
+  display: grid;
+  flex: 1 1 0;
+  max-width: 3rem;
+  justify-items: center;
+  align-content: end;
+  gap: var(--e1);
+  height: 5rem;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+}
+.historia i {
+  width: 100%;
+  height: 3px;
+  min-height: 3px;
+  border-radius: 0.25rem 0.25rem 0 0;
+  background: var(--piedra-2);
+}
+.historia .vino {
+  height: calc(3.4rem * var(--parte));
+  background: var(--primario);
+}
+.mas-temporadas > summary {
+  color: var(--primario-fuerte);
+}
+.ficha-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--e2);
+  padding-top: var(--e4);
+  border-top: 1px solid var(--piedra-3);
+}
+.hito button {
+  background: var(--franja);
+}
+.hito::before {
+  box-shadow: 0 0 0 3px var(--superficie);
+}
+.ficha-cuerpo,
+.ficha-cuerpo > div {
+  gap: var(--e4);
+}

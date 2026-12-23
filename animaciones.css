@@ -1,0 +1,254 @@
+/* TODAS las animaciones de la web están en este archivo y en js/animaciones.js.
+   Para cambiar el ritmo general, tocá solo estas variables. */
+:root {
+  --anim-corta: 200ms;
+  --anim-media: 450ms;
+  --anim-larga: 900ms;
+  --anim-portada: 1600ms;
+  --anim-acercar: 9s;
+  --anim-salida: cubic-bezier(0.16, 1, 0.3, 1);
+  --anim-suave: cubic-bezier(0.45, 0, 0.2, 1);
+  --anim-distancia: 28px;
+  --anim-escalon: 90ms;
+}
+/* 1. Portada: el paso del día al atardecer está en js/escena.js (ESCENA). Acá, cómo entra el título: asoma desde atrás de los árboles.
+   Si en el panel se eligen fotos, se funden y se acercan despacio */
+.escena-titulo h1 {
+  animation: asomar 1.5s var(--anim-salida) both;
+}
+@keyframes asomar {
+  from {
+    opacity: 0;
+    transform: translateY(38%);
+  }
+}
+.portada-fotos > * {
+  opacity: 0;
+  transition: opacity var(--anim-portada) var(--anim-suave);
+}
+.portada-fotos > .activa {
+  opacity: 1;
+}
+.portada-fotos > .activa img {
+  animation: acercar var(--anim-acercar) linear both;
+}
+.portada.en-pausa .activa img {
+  animation-play-state: paused;
+}
+@keyframes acercar {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+/* 2. Portada: entrada del texto, un elemento después del otro */
+.portada-texto > *,
+.portada-consulta {
+  animation: subir var(--anim-larga) var(--anim-salida) backwards;
+}
+.portada-texto > * {
+  animation-delay: calc(var(--anim-escalon) * 4);
+}
+.portada-texto > :nth-child(2) {
+  animation-delay: calc(var(--anim-escalon) * 5);
+}
+.portada-consulta {
+  animation-delay: calc(var(--anim-escalon) * 7);
+}
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(var(--anim-distancia));
+  }
+}
+/* 3. Aparición al desplazarse: agregá data-aparece a cualquier elemento. data-aparece="grupo" escalona a sus hijos */
+.con-js [data-aparece]:not([data-aparece='grupo']),
+.con-js [data-aparece='grupo'] > * {
+  opacity: 0;
+  transform: translateY(var(--anim-distancia));
+  transition:
+    opacity var(--anim-larga) var(--anim-salida),
+    transform var(--anim-larga) var(--anim-salida);
+  transition-delay: calc(var(--orden, 0) * var(--anim-escalon));
+}
+.con-js [data-aparece].visto:not([data-aparece='grupo']),
+.con-js [data-aparece='grupo'].visto > * {
+  opacity: 1;
+  transform: none;
+}
+/* 4. Desplegables «Leer más» */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height var(--anim-media) var(--anim-salida),
+      content-visibility var(--anim-media) allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+}
+/* 5. Cabecera: transparente sobre la portada y sólida al bajar */
+.cabecera {
+  transition:
+    background-color var(--anim-media) var(--anim-suave),
+    box-shadow var(--anim-media) var(--anim-suave);
+}
+/* 6. Fotos con profundidad al desplazarse (solo navegadores que lo permiten) */
+@supports (animation-timeline: view()) {
+  [data-profundidad] img {
+    animation: profundidad linear both;
+    animation-timeline: view();
+  }
+  @keyframes profundidad {
+    from {
+      transform: scale(1.14) translateY(-3%);
+    }
+    to {
+      transform: scale(1.14) translateY(3%);
+    }
+  }
+}
+/* Quien pidió menos movimiento en su dispositivo ve todo quieto */
+@media (prefers-reduced-motion: reduce) {
+  .portada-fotos > .activa img,
+  [data-profundidad] img,
+  .escena-titulo h1,
+  .portada-texto > *,
+  .portada-consulta {
+    animation: none !important;
+  }
+  .con-js [data-aparece],
+  .con-js [data-aparece='grupo'] > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+/* 7. Logo de la cabecera y botón flotante: cambian junto con la cabecera */
+.cabecera img,
+.flotante {
+  transition:
+    opacity var(--anim-media) var(--anim-suave),
+    visibility var(--anim-media);
+}
+/* 8. Habitaciones: la del centro crece y las otras se apagan */
+.cuarto a {
+  transition:
+    transform var(--anim-larga) var(--anim-salida),
+    opacity var(--anim-media) var(--anim-suave);
+  transform: scale(0.93);
+  opacity: 0.72;
+}
+.cuarto.al-centro a {
+  transform: none;
+  opacity: 1;
+}
+.cuarto.no-alcanza a {
+  opacity: 0.28;
+  filter: saturate(0.2);
+}
+.cuarto-foto img {
+  transition: transform var(--anim-portada) var(--anim-salida);
+}
+.cuarto-datos > * {
+  transition:
+    transform var(--anim-larga) var(--anim-salida),
+    opacity var(--anim-media);
+}
+.cuarto:not(.al-centro) .cuarto-datos > :not(b) {
+  transform: translateY(12px);
+  opacity: 0;
+}
+.cuartos-avance span {
+  transition: transform var(--anim-media) var(--anim-salida);
+}
+/* 9. Al entrar a una habitación, su foto viaja de la portada a la página nueva */
+@view-transition {
+  navigation: auto;
+}
+.cuarto-foto {
+  view-transition-name: var(--foto-cuarto, none);
+}
+::view-transition-group(*) {
+  animation-duration: var(--anim-media);
+  animation-timing-function: var(--anim-salida);
+}
+/* 10. Fotos de la habitación */
+.pasador-pista li {
+  transition: opacity var(--anim-media) var(--anim-suave);
+  opacity: 0.45;
+}
+.pasador-pista .al-centro {
+  opacity: 1;
+}
+/* 11. Lugares: acercamiento de la foto y ficha que sube */
+.lugar-foto img,
+.tapas img {
+  transition: transform var(--anim-larga) var(--anim-salida);
+}
+@media (hover: hover) {
+  .lugar-abrir:hover img,
+  .tapas a:hover img,
+  .cuarto a:hover .cuarto-foto img {
+    transform: scale(1.05);
+  }
+}
+.ficha-lugar[open] {
+  animation: ficha var(--anim-media) var(--anim-salida);
+}
+.ficha-lugar::backdrop {
+  animation: velo var(--anim-media);
+}
+@keyframes ficha {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+}
+@keyframes velo {
+  from {
+    opacity: 0;
+  }
+}
+.recta li a::before {
+  transform-origin: left;
+}
+.con-js .recta li a::before {
+  transition: transform var(--anim-larga) var(--anim-salida) calc(var(--orden, 0) * 60ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  .cuarto a,
+  .cuarto-datos > *,
+  .pasador-pista li {
+    transition: none;
+  }
+  .cuarto:not(.al-centro) .cuarto-datos > :not(b) {
+    transform: none;
+    opacity: 1;
+  }
+  .ficha-lugar[open],
+  .ficha-lugar::backdrop {
+    animation: none;
+  }
+}
+/* 12. Mapa de paseos: en el celular se corre hacia el lugar elegido. El trazado está en js/mapa.js (MAPA) */
+.mapa-dibujo {
+  transition: translate var(--anim-larga) var(--anim-salida);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mapa-dibujo {
+    transition: none;
+  }
+}

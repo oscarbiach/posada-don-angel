@@ -1,0 +1,67 @@
+/* Divisiones: cada tema en su panel, con el título en una franja propia. Lo de adentro no repite la caja. */
+main > section:not(.fachada, .ficha-cabeza, .nota, .viaje, .invitar),
+.ficha-cuerpo section,
+.panel-blanco {
+  padding: 0 var(--e4) var(--e4);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+  box-shadow: var(--sombra-panel);
+  overflow: hidden;
+}
+main > section:not(.fachada, .ficha-cabeza, .nota, .viaje, .invitar) > :is(h2, h3, .encabezado):first-child,
+.ficha-cuerpo section > :is(h2, .encabezado):first-child,
+.panel-blanco > :is(h2, h3, .encabezado):first-child {
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  margin: 0 calc(var(--e4) * -1);
+  padding: var(--e2) var(--e4);
+  border-bottom: 1px solid var(--borde);
+  background: var(--franja);
+  font-size: 1.125rem;
+}
+.encabezado h2 {
+  font-size: 1.125rem;
+}
+section > .lista {
+  margin-inline: calc(var(--e4) * -1);
+  border-width: 1px 0 0;
+  border-radius: 0;
+}
+section > :is(h2, .encabezado):first-child + .lista {
+  margin-top: calc(var(--e3) * -1);
+  border-top: 0;
+}
+section > .lista:last-child {
+  margin-bottom: calc(var(--e4) * -1);
+}
+main > section > .alertas {
+  gap: 0;
+  margin: calc(var(--e3) * -1) calc(var(--e4) * -1) calc(var(--e4) * -1);
+}
+main > section > .alertas .alerta {
+  border-width: 0 0 1px;
+  border-radius: 0;
+}
+main > section > .alertas:last-child .alerta:last-child {
+  border-bottom: 0;
+}
+main > section > .alertas:not(:last-child) {
+  margin-bottom: 0;
+}
+main > .encabezado:has(h2) {
+  margin-top: var(--e4);
+  padding-top: var(--e5);
+  border-top: 2px solid var(--piedra-3);
+}
+main > .encabezado:has(h2) h2 {
+  font-size: 1.45rem;
+}
+@media (min-width: 760px) {
+  main > section:not(.fachada, .ficha-cabeza, .nota, .viaje, .invitar),
+  .ficha-cuerpo section,
+  .panel-blanco {
+    padding-inline: var(--e4);
+  }
+}

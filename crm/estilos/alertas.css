@@ -1,0 +1,125 @@
+/* Alertas */
+.alertas {
+  display: grid;
+  gap: var(--e3);
+}
+.alerta {
+  --tono-a: var(--primario);
+  --suave-a: var(--primario-suave);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--e2) var(--e3);
+  padding: var(--e4);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+}
+.urgente {
+  --tono-a: var(--peligro);
+  --suave-a: var(--peligro-suave);
+}
+.atencion {
+  --tono-a: var(--atencion);
+  --suave-a: var(--atencion-suave);
+}
+.oportunidad {
+  --tono-a: var(--bien);
+  --suave-a: var(--bien-suave);
+}
+.tarea {
+  --tono-a: var(--piedra-4);
+  --suave-a: var(--piedra-2);
+}
+.alerta-icono {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  background: var(--suave-a);
+  color: var(--tono-a);
+}
+.alerta-texto {
+  display: grid;
+}
+.alerta-texto a {
+  color: var(--texto);
+  font: 700 1.15rem var(--fuente-titulo);
+}
+.alerta-acciones {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
+.ficha-filtro {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  min-height: 2.85rem;
+  padding: 0 var(--e4);
+  border: 1px solid var(--piedra-3);
+  border-radius: 99px;
+  background: var(--superficie);
+  font-weight: 600;
+}
+.ficha-filtro .icono {
+  color: var(--tono-a, currentColor);
+}
+.ficha-filtro[aria-pressed='true'] {
+  background: var(--primario);
+  border-color: var(--primario);
+  color: #fff;
+}
+.ficha-filtro[aria-pressed='true'] .icono {
+  color: #fff;
+}
+.vacio {
+  display: grid;
+  justify-items: center;
+  gap: var(--e2);
+  padding: var(--e7) var(--e4);
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+  text-align: center;
+}
+.vacio > .icono {
+  width: 3rem;
+  height: 3rem;
+  color: var(--primario);
+}
+@media (min-width: 1200px) {
+  .alerta {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
+  .alerta-acciones {
+    grid-column: auto;
+  }
+}
+
+/* Avisos dentro de la ficha */
+.avisos-ficha {
+  display: grid;
+  gap: var(--e2);
+}
+.avisos-ficha li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e2) var(--e3);
+  padding: var(--e2) var(--e4);
+  border-radius: var(--radio-grande);
+  background: var(--suave-a, var(--primario-suave));
+}
+.avisos-ficha li > .icono {
+  color: var(--tono-a, var(--primario));
+}
+.avisos-ficha div {
+  flex: 1 1 14rem;
+}

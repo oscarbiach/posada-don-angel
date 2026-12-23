@@ -1,0 +1,283 @@
+/* Ocupación */
+.cal-marco {
+  overflow-x: auto;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+}
+.calendario {
+  min-width: calc(5.5rem + var(--dias) * 1.95rem);
+}
+.cal-fila {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+}
+.cal-fila + .cal-fila {
+  border-top: 1px solid var(--borde);
+}
+.cal-hab {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  display: grid;
+  align-content: center;
+  padding: var(--e2) var(--e3);
+  border-right: 1px solid var(--borde);
+  background: var(--superficie);
+}
+.cal-hab span {
+  font-size: 0.9rem;
+}
+.cal-hab strong {
+  white-space: nowrap;
+}
+.cal-dias {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--dias), minmax(0, 1fr));
+  gap: 4px 0;
+  min-height: 3.6rem;
+  align-items: center;
+  padding: 4px 0;
+  cursor: copy;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(100% / var(--dias) - 1px),
+    var(--borde) calc(100% / var(--dias) - 1px) calc(100% / var(--dias))
+  );
+}
+.cal-dias > i {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #16233b0a;
+}
+.cal-dias > .col-hoy {
+  background: #0b69b71f;
+}
+.cal-cabeza .cal-dias {
+  min-height: 0;
+  cursor: auto;
+}
+.cal-cabeza span {
+  display: grid;
+  text-align: center;
+  font-size: 0.85rem;
+}
+.cal-cabeza b {
+  font-size: 1rem;
+}
+.es-hoy {
+  color: var(--primario);
+}
+.barra {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--e1);
+  min-width: 0;
+  min-height: 2.9rem;
+  margin: 0 2px;
+  padding: 0 var(--e2);
+  border: 0;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 650;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.barra span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.barra.de-grupo {
+  box-shadow: inset 0 0 0 3px var(--grupo);
+}
+.barra.excel {
+  background: var(--piedra-3);
+  color: var(--noche);
+}
+.barra .punto-debe {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+}
+
+/* Ocupación: el calendario manda */
+.cal-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e3);
+}
+.cal-cabecera h1 {
+  margin-right: auto;
+}
+.cal-periodo {
+  display: flex;
+  align-items: center;
+  gap: var(--e1);
+}
+.cal-periodo strong {
+  min-width: 10.5rem;
+  font-size: 1.15rem;
+  text-align: center;
+}
+.cal-periodo strong::first-letter {
+  text-transform: uppercase;
+}
+.cal-periodo .boton {
+  min-width: 2.9rem;
+  padding: 0 var(--e2);
+}
+.cal-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+}
+.cal-pie .acciones input {
+  width: auto;
+}
+@media (max-width: 700px) {
+  .cal-periodo {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .cal-cabecera .segmentos {
+    order: 4;
+    width: 100%;
+  }
+}
+
+/* Qué significa cada color: cerrado al entrar y todo en una misma fila */
+.leyenda {
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+}
+.leyenda summary {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  padding: var(--e2) var(--e4);
+  list-style: none;
+}
+.leyenda summary::-webkit-details-marker {
+  display: none;
+}
+.leyenda summary::after {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: -0.2rem 0.2rem 0 auto;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  transition: rotate var(--rapido);
+}
+.leyenda[open] summary::after {
+  rotate: 225deg;
+  margin-top: 0.2rem;
+}
+.leyenda ul {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+  padding: var(--e3) var(--e4);
+  border-top: 1px solid var(--borde);
+  overflow-x: auto;
+}
+.leyenda li {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--e2);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.leyenda .estado {
+  background: var(--fondo-est);
+  color: var(--tinta-est);
+  font-size: 0.9rem;
+}
+.leyenda .cancelada {
+  background: repeating-linear-gradient(135deg, var(--est-cancelada) 0 7px, #fff 7px 12px);
+}
+
+/* El año de un vistazo */
+.anio {
+  display: grid;
+  gap: var(--e3);
+}
+.anio i {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 22%;
+  background: color-mix(in srgb, #08518f calc(var(--lleno) * 100%), #dfe8f2);
+}
+.anio-escala {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--e1);
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+.anio-escala i {
+  width: 1.1rem;
+}
+.anio-meses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e3);
+}
+.anio-mes {
+  display: grid;
+  gap: var(--e3);
+  align-content: start;
+  padding: var(--e3);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+  text-align: left;
+  transition: border-color var(--rapido);
+}
+.anio-mes:hover {
+  border-color: var(--primario);
+}
+.anio-nombre {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--e2);
+}
+.anio-nombre span {
+  color: var(--texto-suave);
+}
+.anio-dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+.anio-dias i:first-child {
+  grid-column-start: var(--primero);
+}
+.anio-dias .es-hoy {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px var(--peligro);
+}
+@media (min-width: 760px) {
+  .anio-meses {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .anio-mes {
+    padding: var(--e4);
+  }
+}

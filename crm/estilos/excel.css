@@ -1,0 +1,101 @@
+/* Cargar desde Excel */
+.zona-excel {
+  display: grid;
+  justify-items: center;
+  gap: var(--e3);
+  padding: var(--e6) var(--e4);
+  border: 2px dashed var(--piedra-4);
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+  text-align: center;
+}
+.zona-excel.encima {
+  border-color: var(--primario);
+  background: var(--primario-suave);
+}
+.zona-excel .icono {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--primario);
+}
+.zona-excel label {
+  font: 700 1.3rem var(--fuente-titulo);
+}
+.zona-excel input {
+  width: auto;
+  max-width: 100%;
+}
+.importar-resultado {
+  display: grid;
+  gap: var(--e5);
+}
+.importar-resultado:empty {
+  display: none;
+}
+.reserva-excel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--e2) var(--e3);
+  align-items: center;
+  padding: var(--e3) var(--e4);
+}
+.reserva-excel input {
+  width: 1.6rem;
+  min-height: 1.6rem;
+}
+.reserva-excel > div {
+  display: grid;
+  justify-items: start;
+}
+.reserva-excel > .estado {
+  grid-column: 2;
+  justify-self: start;
+}
+.reserva-excel > select {
+  grid-column: 2;
+}
+.barra-guardar {
+  position: sticky;
+  bottom: 5rem;
+  display: flex;
+  justify-content: flex-end;
+}
+.barra-guardar .boton {
+  box-shadow: var(--sombra);
+}
+@media (min-width: 1000px) {
+  .reserva-excel {
+    grid-template-columns: auto minmax(0, 1fr) auto 17rem;
+  }
+  .reserva-excel > .estado,
+  .reserva-excel > select {
+    grid-column: auto;
+  }
+  .barra-guardar {
+    bottom: var(--e4);
+  }
+}
+.grupo-excel > summary {
+  font: 700 1.25rem var(--fuente-titulo);
+}
+.grupo-excel > .lista {
+  margin-top: var(--e2);
+}
+.reserva-excel.simple {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+}
+.opcion input {
+  width: 1.6rem;
+  min-height: 1.6rem;
+  flex: none;
+}
+@media (min-width: 760px) {
+  .tarjetas.tres {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

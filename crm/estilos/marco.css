@@ -1,0 +1,214 @@
+/* Navegación: abajo en el celular, al costado y achicable en la computadora */
+.barra-superior {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  padding: var(--e2) max(var(--e4), env(safe-area-inset-left));
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+}
+.barra-cabeza {
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+}
+.barra-cabeza img {
+  width: 8rem;
+}
+.boton-barra {
+  display: none;
+}
+.barra-superior nav a,
+.utilidades a,
+.utilidades button,
+.boton-buscar {
+  display: flex;
+  align-items: center;
+  border: 0;
+  border-radius: var(--radio);
+  background: none;
+  color: var(--texto-suave);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background var(--rapido),
+    color var(--rapido);
+}
+.barra-superior nav a {
+  position: relative;
+}
+.barra-superior [aria-current] {
+  background: var(--primario);
+  color: #fff;
+}
+.utilidades {
+  display: flex;
+}
+.utilidades a,
+.utilidades button,
+.boton-buscar {
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+.cuenta-alertas {
+  min-width: 1.5rem;
+  padding: 0 0.35rem;
+  border-radius: 99px;
+  background: var(--peligro);
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+  text-align: center;
+}
+.cuenta-alertas[hidden] {
+  display: none;
+}
+@media (hover: hover) {
+  .barra-superior nav a:not([aria-current]):hover,
+  .utilidades a:not([aria-current]):hover,
+  .utilidades button:hover,
+  .boton-buscar:hover,
+  .boton-barra:hover {
+    background: var(--piedra-2);
+    color: var(--texto);
+  }
+}
+
+@media (max-width: 999px) {
+  .utilidades span,
+  .boton-buscar span,
+  .boton-buscar kbd {
+    display: none;
+  }
+  .barra-superior nav {
+    position: fixed;
+    z-index: 10;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 2px;
+    padding: var(--e1) var(--e1) calc(var(--e1) + env(safe-area-inset-bottom));
+    background: var(--superficie);
+    border-top: 1px solid var(--borde);
+    box-shadow: 0 -4px 16px rgb(22 35 59 / 0.08);
+  }
+  .barra-superior nav a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-height: 3.6rem;
+    font-size: 0.72rem;
+  }
+  .cuenta-alertas {
+    position: absolute;
+    top: 0.15rem;
+    left: 55%;
+  }
+}
+
+@media (min-width: 1000px) {
+  #app:has(.barra-superior) {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    transition: grid-template-columns var(--medio) var(--salida);
+  }
+  #app.barra-angosta:has(.barra-superior) {
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+  }
+  .barra-superior {
+    position: sticky;
+    top: 0;
+    flex-direction: column;
+    align-items: stretch;
+    height: 100dvh;
+    padding: var(--e4) var(--e3);
+    overflow: hidden auto;
+    border: 0;
+    border-right: 1px solid var(--borde);
+  }
+  .barra-cabeza {
+    justify-content: space-between;
+    gap: var(--e2);
+    margin: 0 0 var(--e2);
+  }
+  .barra-cabeza a {
+    padding-left: var(--e2);
+  }
+  .barra-cabeza img {
+    width: 9rem;
+  }
+  .boton-barra {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radio);
+    background: none;
+    color: var(--texto-suave);
+  }
+  .barra-superior nav {
+    display: grid;
+    gap: var(--e1);
+  }
+  .barra-superior nav a,
+  .utilidades a,
+  .utilidades button,
+  .boton-buscar {
+    justify-content: flex-start;
+    gap: var(--e3);
+    width: 100%;
+    min-height: 3rem;
+    padding: 0 0.85rem;
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
+  .boton-buscar {
+    border: 1px solid var(--piedra-3);
+    background: var(--fondo);
+  }
+  .boton-buscar kbd {
+    margin-left: auto;
+    padding: 0 0.4rem;
+    border: 1px solid var(--piedra-3);
+    border-radius: 0.3rem;
+    background: var(--superficie);
+    font: 600 0.75rem/1.5rem var(--fuente-texto);
+  }
+  .cuenta-alertas {
+    margin-left: auto;
+  }
+  .utilidades {
+    flex-direction: column;
+    gap: var(--e1);
+    margin-top: auto;
+    padding-top: var(--e3);
+    border-top: 1px solid var(--borde);
+  }
+  main {
+    padding: var(--e5) var(--e6) var(--e7);
+  }
+  .barra-angosta .barra-cabeza {
+    justify-content: center;
+  }
+  .barra-angosta .barra-cabeza a,
+  .barra-angosta .barra-superior span,
+  .barra-angosta kbd {
+    display: none;
+  }
+  .barra-angosta .cuenta-alertas {
+    position: absolute;
+    top: 0.1rem;
+    right: 0.1rem;
+    min-width: 1.25rem;
+    padding: 0 0.25rem;
+    font-size: 0.7rem;
+    line-height: 1.25rem;
+  }
+  .barra-angosta main {
+    max-width: 96rem;
+  }
+}

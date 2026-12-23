@@ -1,0 +1,70 @@
+/* Estados: el mismo color en todo el sistema */
+.estado,
+.leyenda .estado {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e1);
+  padding: 0.2rem 0.6rem;
+  border-radius: 99px;
+  font-size: 0.95rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.consulta {
+  --fondo-est: var(--est-consulta);
+  --tinta-est: var(--noche);
+}
+.reservada {
+  --fondo-est: var(--est-reservada);
+  --tinta-est: var(--noche);
+}
+.senada {
+  --fondo-est: var(--est-senada);
+  --tinta-est: #fff;
+}
+.alojada {
+  --fondo-est: var(--est-alojada);
+  --tinta-est: #fff;
+}
+.finalizada {
+  --fondo-est: var(--est-finalizada);
+  --tinta-est: var(--noche);
+}
+.cancelada {
+  --fondo-est: var(--est-cancelada);
+  --tinta-est: #8d1526;
+}
+.familia {
+  --fondo-est: var(--est-familia);
+  --tinta-est: var(--noche);
+}
+.libre {
+  --fondo-est: var(--superficie);
+  --tinta-est: var(--texto);
+}
+.barra {
+  background: var(--fondo-est, var(--piedra-3));
+  color: var(--tinta-est, var(--noche));
+}
+.estado {
+  background: color-mix(in srgb, var(--fondo-est), #fff 80%);
+  color: color-mix(in srgb, var(--fondo-est), var(--noche) 68%);
+}
+.barra.cancelada {
+  background: repeating-linear-gradient(135deg, var(--est-cancelada) 0 7px, #fff 7px 12px);
+}
+.muestra-grupo {
+  padding: 0.1rem 0.6rem;
+  border: 3px solid #a3247c;
+  border-radius: 0.4rem;
+}
+.punto-debe {
+  flex: none;
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--peligro);
+  box-shadow: 0 0 0 1px #0003;
+}

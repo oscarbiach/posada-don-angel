@@ -1,0 +1,139 @@
+/* De dónde viene cada uno: panel oscuro con el relieve real y el camino encendido */
+.viaje,
+.origenes-mapa {
+  border-radius: var(--radio-grande);
+  background: #13233f;
+  color: #fff;
+  overflow: hidden;
+}
+.viaje {
+  display: grid;
+  align-items: center;
+}
+.viaje-datos {
+  display: grid;
+  gap: var(--e3);
+  padding: var(--e5);
+}
+.viaje dl {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: var(--e3);
+  justify-content: space-between;
+}
+.viaje dt {
+  color: #b8c8e0;
+}
+.viaje dd {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.viaje-nota {
+  color: #b8c8e0;
+  font-size: 0.95rem;
+}
+.viaje-pista {
+  display: grid;
+  gap: var(--e2);
+  padding-top: var(--e3);
+  border-top: 1px solid #ffffff2e;
+}
+.viaje select {
+  width: auto;
+  max-width: 100%;
+  border-color: #ffffff80;
+  background: #1d3258;
+  color: #fff;
+}
+.viaje .mapa-origen {
+  -webkit-mask: linear-gradient(90deg, transparent, #000 22%);
+  mask: linear-gradient(90deg, transparent, #000 22%);
+}
+.mapa-origen {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mo-relieve path {
+  fill: color-mix(in srgb, #2a4a7c, #13233f calc(var(--n) * 85%));
+  stroke: #9fc0ea;
+  stroke-opacity: 0.28;
+  stroke-width: 1;
+  transform-origin: 0 560px;
+  animation: sierra 0.8s var(--salida) backwards;
+  animation-delay: calc(var(--i) * 14ms);
+}
+.mo-ruta {
+  fill: none;
+  stroke: #ffc65c;
+  stroke-width: var(--grosor);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: trazar 1.5s 0.5s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+}
+.origenes-mapa .mo-ruta {
+  stroke-opacity: 0.7;
+}
+.mo-ciudad circle {
+  fill: #ffc65c;
+  fill-opacity: 0.92;
+  stroke: #13233f;
+  stroke-width: 2;
+}
+.mapa-origen text {
+  fill: #fff;
+  font: 650 19px var(--fuente-texto);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #13233f;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.origenes-mapa .mo-ciudad {
+  cursor: pointer;
+}
+.mo-posada circle {
+  fill: #c02638;
+  stroke: #fff;
+  stroke-width: 4;
+}
+.credito {
+  font-size: 0.9rem;
+}
+@media (min-width: 900px) {
+  .viaje:not(.sin-origen) {
+    grid-template-columns: minmax(22rem, 2fr) 3fr;
+  }
+  .viaje.sin-origen .viaje-datos {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    padding: var(--e4) var(--e5);
+  }
+}
+@media (max-width: 600px) {
+  .viaje dl {
+    grid-template-columns: 1fr 1fr;
+  }
+  .viaje dl > :last-child {
+    grid-column: 1 / -1;
+  }
+  .mapa-origen text {
+    font-size: 30px;
+  }
+}
+@keyframes trazar {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sierra {
+  from {
+    transform: scaleY(0.55);
+    opacity: 0;
+  }
+}
