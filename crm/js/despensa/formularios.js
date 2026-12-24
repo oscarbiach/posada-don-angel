@@ -1,6 +1,7 @@
 import { crear, modificar } from '../nucleo/api.js';
-import { avisar, abrirFormulario, el, PAISES } from '../nucleo/interfaz.js';
+import { ErrorDeCampo, avisar, abrirFormulario, el, PAISES } from '../nucleo/interfaz.js';
 import { escribirMonto, leerMonto, pesos } from '../numeros/calculos.js';
+import { errorCelular } from '../nucleo/validaciones.js';
 import { costoUnidad, sugerido } from './calculos.js';
 
 const monto = (d, k, nombre) => {
@@ -64,10 +65,10 @@ export const editarProducto = (p, { proveedores, rubros, orden }) =>
       {
         titulo: 'Cuánto cuesta',
         campos: [
-          { clave: 'costo_pack', texto: 'Precio del pack', teclado: 'decimal' },
-          { clave: 'unidades', texto: 'Unidades por pack', teclado: 'decimal', requerido: true },
-          { clave: 'recargo', texto: 'Recargo de la factura, %', teclado: 'decimal' },
-          { clave: 'ganancia', texto: 'Ganancia buscada, %', teclado: 'decimal' },
+          { clave: 'costo_pack', texto: 'Precio del pack', tipo: 'monto' },
+          { clave: 'unidades', texto: 'Unidades por pack', tipo: 'monto', requerido: true },
+          { clave: 'recargo', texto: 'Recargo de la factura, %', tipo: 'monto' },
+          { clave: 'ganancia', texto: 'Ganancia buscada, %', tipo: 'monto' },
         ],
       },
       {
@@ -76,12 +77,12 @@ export const editarProducto = (p, { proveedores, rubros, orden }) =>
           {
             clave: 'precio',
             texto: 'Precio de venta',
-            teclado: 'decimal',
+            tipo: 'monto',
             ancho: 'completo',
             ayuda: sugerido(p || {}) ? `Sugerido con el costo cargado: ${pesos(sugerido(p))}` : 'Vacío: se ve como «Consultar»',
           },
           { clave: 'oferta_cantidad', texto: 'Oferta: llevando', tipo: 'number', min: 2, max: 99 },
-          { clave: 'oferta_precio', texto: 'pagan en total', teclado: 'decimal' },
+          { clave: 'oferta_precio', texto: 'pagan en total', tipo: 'monto' },
           { clave: 'se_vende', texto: 'Se vende esta temporada', opciones: SI_NO },
           { clave: 'en_web', texto: 'Mostrar en la página web', opciones: SI_NO },
           { clave: 'observaciones', texto: 'Observaciones', tipo: 'largo', filas: 2, ancho: 'completo' },
@@ -111,7 +112,10 @@ export const editarProducto = (p, { proveedores, rubros, orden }) =>
         en_web: d.en_web === 'true',
       };
       if ((datos.oferta_cantidad == null) !== (datos.oferta_precio == null))
-        throw new Error('Para la oferta hacen falta la cantidad y el total.');
+        throw new ErrorDeCampo(
+          datos.oferta_cantidad == null ? 'oferta_cantidad' : 'oferta_precio',
+          'Para la oferta hacen falta la cantidad y el total.',
+        );
       return p ? modificar('productos', p, datos) : crear('productos', { ...datos, orden });
     },
   });
@@ -126,7 +130,13 @@ export const editarProveedor = (p) =>
           { clave: 'nombre', texto: 'Nombre', requerido: true, ancho: 'completo' },
           { clave: 'contacto', texto: 'Con quién se habla', ancho: 'completo' },
           { clave: 'celular_pais', texto: 'País del celular', opciones: PAISES.map(([c, n]) => [c, `${n} (${c})`]) },
-          { clave: 'celular', texto: 'Celular', tipo: 'tel', ayuda: 'Área y número, sin 0 ni 15' },
+          {
+            clave: 'celular',
+            texto: 'Celular',
+            tipo: 'tel',
+            ayuda: 'Área y número, sin 0 ni 15',
+            validar: (v, d) => errorCelular(v, d.celular_pais),
+          },
           {
             clave: 'observaciones',
             texto: 'Observaciones',

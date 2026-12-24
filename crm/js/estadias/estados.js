@@ -36,6 +36,12 @@ export function tinta(color) {
     .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.19 ? '#17130f' : '#ffffff';
 }
+// Dos colores que en el calendario se confundirían.
+export const seParecen = (a, b) => {
+  const c = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)),
+    [p, q] = [c(a), c(b)];
+  return Math.hypot(...p.map((v, i) => v - q[i])) < 30;
+};
 // La temporada va de julio a junio: 2025/26.
 export const temporada = (iso) => {
   const i = +iso.slice(5, 7) >= 7 ? +iso.slice(0, 4) : +iso.slice(0, 4) - 1;

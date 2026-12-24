@@ -14,6 +14,7 @@ import { vistaDatos } from './datos/vistas.js';
 import { vistaFechas } from './fechas/vistas.js';
 import { vistaRepetidas } from './huespedes/repetidas.js';
 import { nuevaReserva, verFecha, vistaCalendario } from './estadias/vistas.js';
+import { cargarColores } from './estadias/colores.js';
 import { vistaAyuda } from './nucleo/ayuda.js';
 import { abrirBuscador } from './nucleo/buscador.js';
 import { vistaOrigenes } from './viaje/vistas.js';
@@ -192,12 +193,17 @@ function marco(seccion) {
   );
 }
 
-let vez = 0;
+let vez = 0,
+  coloresAlDia = false;
 async function mostrar() {
   if (!haySesion()) {
     app.classList.remove('barra-angosta');
     pantallaIngreso();
     return;
+  }
+  if (!coloresAlDia) {
+    coloresAlDia = true;
+    cargarColores();
   }
   const mia = ++vez,
     ruta = location.hash || '#/',

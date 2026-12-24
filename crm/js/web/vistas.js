@@ -1,5 +1,5 @@
 import { crear, leer, modificar } from '../nucleo/api.js';
-import { abrirFormulario, el, poner } from '../nucleo/interfaz.js';
+import { ErrorDeCampo, abrirFormulario, el, poner } from '../nucleo/interfaz.js';
 import { GRUPOS, leerPreguntas, renglones, urlFoto } from '../../../compartido/contenidos-web.js';
 import { campoFotos } from './campos.js';
 
@@ -29,9 +29,10 @@ export async function vistaWeb(raiz) {
       grupos: [{ campos }],
       extra: () => el('p', { clase: 'suave' }, 'Si dejás un dato vacío, vuelve el original.'),
       alGuardar: async (d) => {
-        for (const [k, v] of Object.entries(d)) if (v && revisar[k] && !revisar[k][0].test(v)) throw new Error(revisar[k][1]);
+        for (const [k, v] of Object.entries(d))
+          if (v && revisar[k] && !revisar[k][0].test(v)) throw new ErrorDeCampo(k, revisar[k][1]);
         if (d.preguntas && !leerPreguntas(d.preguntas).length)
-          throw new Error('Escribí cada pregunta en un renglón y su respuesta en el siguiente.');
+          throw new ErrorDeCampo('preguntas', 'Escribí cada pregunta en un renglón y su respuesta en el siguiente.');
         for (const c of g.campos) {
           const v = d[c.clave] || '',
             valor = v === c.original.trim() ? '' : v,

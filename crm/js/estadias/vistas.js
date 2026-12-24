@@ -2,28 +2,19 @@
 import { leer } from '../nucleo/api.js';
 import { fecha, hoy, nombreCompleto, sumarDias } from '../nucleo/formato.js';
 import { icono } from '../nucleo/iconos.js';
-import { el, poner } from '../nucleo/interfaz.js';
+import { avisar, el, poner } from '../nucleo/interfaz.js';
 import { pesos } from '../numeros/calculos.js';
-import { editarHuesped } from '../huespedes/editar.js';
-import { elegirHuesped } from '../huespedes/selector.js';
 import { mapaDelAnio } from './anio.js';
+import { cambiarColores } from './colores.js';
+import { verEliminadas } from './eliminadas.js';
 import { SENALES, debe, senal, tinta } from './estados.js';
 import { editarEstadia, leerHabitaciones } from './formulario.js';
 
 export const CAMPOS =
   'select=*,huespedes!inner(id,apellido,nombre,celular,celular_pais,ciudad,provincia,pais),habitaciones(nombre),ingresos(cobrado,archivado_en)&archivado_en=is.null';
 
-// Pide el huésped (existente o nuevo) y después los datos de la estadía.
-export async function nuevaReserva(inicial = {}) {
-  let h = await elegirHuesped({
-    titulo: 'Nueva reserva',
-    texto: 'Buscá si ya vino antes. Si es la primera vez, creá su ficha.',
-    excluir: 0,
-    permitirNuevo: true,
-  });
-  if (h === 'nuevo') h = await editarHuesped();
-  return h ? editarEstadia(null, h, { ...inicial, canal: h.estadias?.[0]?.count ? 'Ya vino antes' : '' }) : null;
-}
+// Todo en una ventana: el huésped se busca o se crea ahí mismo.
+export const nuevaReserva = (inicial = {}) => editarEstadia(null, null, inicial);
 
 export const etiqueta = (e) => {
   const s = senal(e);
@@ -180,11 +171,18 @@ export async function vistaCalendario(raiz) {
     ev.stopPropagation();
     if (await editarEstadia(e, e.huespedes)) repintar();
   };
+  const con = (abrirPanel, refresca) => async () => {
+    try {
+      if ((await abrirPanel()) && refresca) repintar();
+    } catch (x) {
+      avisar(x.message, true);
+    }
+  };
   const barra = (e, piso) => {
     const s = senal(e),
       falta = debe(e),
       nombre = nombreCompleto(e.huespedes),
-      color = excel && e.color_planilla;
+      color = excel ? e.color_planilla : e.color;
     const texto = [
       `${nombre}: ${fecha(e.ingreso)} al ${fecha(e.egreso)}`,
       SENALES[s].nombre,
@@ -198,7 +196,7 @@ export async function vistaCalendario(raiz) {
       'button',
       {
         clase: `barra ${excel ? 'excel' : s}${e.grupo ? ' de-grupo' : ''}`,
-        style: `grid-column:${col(e.ingreso) + 1}/${Math.max(col(e.egreso), col(e.ingreso) + 1) + 1};grid-row:${piso}${e.grupo ? `;--grupo:hsl(${(e.grupo * 137) % 360} 70% 42%)` : ''}${color ? `;background:${color};color:${tinta(color)}` : ''}`,
+        style: `grid-column:${col(e.ingreso) + 1}/${Math.max(col(e.egreso), col(e.ingreso) + 1) + 1};grid-row:${piso}${e.grupo ? `;--grupo:hsl(${(e.grupo * 137) % 360} 70% 42%)` : ''}${color ? `;--fondo-est:${color};--tinta-est:${tinta(color)}` : ''}`,
         title: texto,
         'aria-label': texto,
         onclick: abrir(e),
@@ -349,6 +347,8 @@ export async function vistaCalendario(raiz) {
           },
           excel ? 'Ver por estado' : 'Ver colores del Excel',
         ),
+        el('button', { clase: 'boton', onclick: con(cambiarColores, true) }, icono('paleta'), 'Cambiar colores'),
+        el('button', { clase: 'boton', onclick: con(verEliminadas) }, icono('archivar'), 'Reservas eliminadas'),
       ),
     ),
     cifras,

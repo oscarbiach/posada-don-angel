@@ -1,9 +1,38 @@
+// Qué se pide de cada persona. Lo de todos los días a la vista; el resto, plegado.
 import { PAISES } from '../nucleo/interfaz.js';
-import { MESES } from '../numeros/calculos.js';
+import { errorCelular, errorCorreo, errorDocumento, errorNacimientoCompleto } from '../nucleo/validaciones.js';
 import { VINCULOS } from './parentesco.js';
 const documentos = ['DNI', 'Pasaporte', 'Cédula', 'LE', 'LC', 'CUIT/CUIL', 'Otro'];
 const paises = PAISES.map(([c, n]) => [c, `${n} (${c})`]);
-const celular = { clave: 'celular', texto: 'Celular', tipo: 'tel', ayuda: 'Área y número, sin 0 ni 15' };
+
+export const celular = {
+  clave: 'celular',
+  texto: 'Celular',
+  tipo: 'tel',
+  ayuda: 'Área y número, sin 0 ni 15',
+  validar: (v, d) => errorCelular(v, d.celular_pais || '+54'),
+};
+export const celularPais = { clave: 'celular_pais', texto: 'País del celular', opciones: paises };
+export const correo = { clave: 'correo', texto: 'Correo', tipo: 'email', ancho: 'completo', validar: errorCorreo };
+export const cumple = {
+  clave: 'cumple',
+  texto: 'Cumpleaños',
+  tipo: 'nacimiento',
+  ayuda: 'Escribí solo los números. El año es opcional.',
+};
+export const documento = [
+  { clave: 'tipo_documento', texto: 'Documento', opciones: documentos },
+  {
+    clave: 'numero_documento',
+    texto: 'Número',
+    teclado: 'numeric',
+    validar: (v, d) => errorDocumento(v, d.tipo_documento),
+  },
+];
+const telefono = [
+  { clave: 'telefono_pais', texto: 'País del teléfono', opciones: paises },
+  { clave: 'telefono', texto: 'Teléfono fijo', tipo: 'tel' },
+];
 
 export const camposGustos = [
   {
@@ -37,49 +66,48 @@ export const camposGustos = [
 
 export const gruposHuesped = [
   {
-    titulo: 'Datos personales',
     campos: [
-      { clave: 'apellido', texto: 'Apellido', requerido: true, vacio: '' },
+      { clave: 'apellido', texto: 'Apellido', requerido: true, vacio: '', falta: 'Falta el apellido.' },
       { clave: 'nombre', texto: 'Nombre', vacio: '' },
-      { clave: 'tipo_documento', texto: 'Documento', opciones: documentos },
-      { clave: 'numero_documento', texto: 'Número' },
-      { clave: 'cumple_dia', texto: 'Cumpleaños: día', tipo: 'number', max: 31, teclado: 'numeric' },
-      { clave: 'cumple_mes', texto: 'Cumpleaños: mes', opciones: [['', 'Sin cargar'], ...MESES.map((m, i) => [i + 1, m])] },
-      { clave: 'fecha_nacimiento', texto: 'Nacimiento, si sabés el año', tipo: 'date' },
+      celular,
+      celularPais,
+      cumple,
+      { clave: 'ciudad', texto: 'Ciudad' },
+    ],
+  },
+  {
+    titulo: 'Documento y datos personales',
+    plegado: true,
+    campos: [
+      ...documento,
       { clave: 'nacionalidad', texto: 'Nacionalidad' },
       { clave: 'estado_civil', texto: 'Estado civil' },
       { clave: 'profesion', texto: 'Profesión' },
     ],
   },
   {
-    titulo: 'Contacto',
+    titulo: 'Correo y domicilio',
+    plegado: true,
     campos: [
-      { clave: 'celular_pais', texto: 'País del celular', opciones: paises },
-      celular,
-      { clave: 'telefono_pais', texto: 'País del teléfono', opciones: paises },
-      { clave: 'telefono', texto: 'Teléfono', tipo: 'tel' },
-      { clave: 'correo', texto: 'Correo', tipo: 'email', ancho: 'completo' },
-    ],
-  },
-  {
-    titulo: 'Domicilio',
-    campos: [
+      correo,
       { clave: 'domicilio', texto: 'Dirección', ancho: 'completo' },
-      { clave: 'ciudad', texto: 'Ciudad' },
       { clave: 'codigo_postal', texto: 'Código postal' },
       { clave: 'provincia', texto: 'Provincia' },
-      { clave: 'pais', texto: 'País' },
+      { clave: 'pais', texto: 'País', habitual: 'Argentina', ancho: 'completo' },
+      ...telefono,
     ],
   },
   {
     titulo: 'Vehículo',
+    plegado: true,
     campos: [
       { clave: 'vehiculo', texto: 'Marca y modelo' },
-      { clave: 'patente', texto: 'Patente' },
+      { clave: 'patente', texto: 'Patente', ordenar: (v) => v.toUpperCase() },
     ],
   },
   {
     titulo: 'Gustos y costumbres',
+    plegado: true,
     campos: [
       ...camposGustos,
       {
@@ -103,37 +131,30 @@ export const gruposHuesped = [
 
 export const gruposAcompanante = [
   {
-    titulo: 'Datos personales',
     campos: [
+      { clave: 'nombre', texto: 'Nombre', requerido: true, vacio: '', falta: 'Falta el nombre.' },
       { clave: 'apellido', texto: 'Apellido', vacio: '' },
-      { clave: 'nombre', texto: 'Nombre', requerido: true, vacio: '' },
+      { clave: 'vinculo', texto: 'Vínculo', opciones: [['', 'Sin especificar'], ...VINCULOS], ancho: 'completo' },
       {
-        clave: 'vinculo',
-        texto: 'Vínculo',
-        opciones: [['', 'Sin especificar'], ...VINCULOS],
+        clave: 'nacimiento',
+        texto: 'Nacimiento',
+        tipo: 'nacimiento',
+        marca: '15/3/1980',
+        ayuda: 'Escribí solo los números',
+        validar: errorNacimientoCompleto,
       },
-      { clave: 'nacionalidad', texto: 'Nacionalidad' },
-      { clave: 'fecha_nacimiento', texto: 'Nacimiento', tipo: 'date' },
       { clave: 'edad', texto: 'Edad', tipo: 'number', teclado: 'numeric', min: 0, max: 120, ayuda: 'Si no sabés la fecha' },
-      { clave: 'tipo_documento', texto: 'Documento', opciones: documentos },
-      { clave: 'numero_documento', texto: 'Número' },
-      { clave: 'estado_civil', texto: 'Estado civil' },
-      { clave: 'profesion', texto: 'Profesión' },
     ],
   },
+  { titulo: 'Documento y datos personales', plegado: true, campos: gruposHuesped[1].campos },
   {
-    titulo: 'Contacto',
+    titulo: 'Contacto y domicilio',
+    plegado: true,
     campos: [
-      { clave: 'celular_pais', texto: 'País del celular', opciones: paises },
       celular,
-      { clave: 'telefono_pais', texto: 'País del teléfono', opciones: paises },
-      { clave: 'telefono', texto: 'Teléfono', tipo: 'tel' },
-      { clave: 'correo', texto: 'Correo', tipo: 'email', ancho: 'completo' },
-    ],
-  },
-  {
-    titulo: 'Domicilio',
-    campos: [
+      celularPais,
+      ...telefono,
+      correo,
       { clave: 'domicilio', texto: 'Dirección', ancho: 'completo' },
       { clave: 'ciudad', texto: 'Ciudad' },
       { clave: 'codigo_postal', texto: 'Código postal' },
@@ -141,7 +162,8 @@ export const gruposAcompanante = [
     ],
   },
   {
-    titulo: 'Observaciones',
-    campos: [{ clave: 'observaciones', texto: 'Para tener en cuenta', tipo: 'largo', ancho: 'completo' }],
+    titulo: 'Para tener en cuenta',
+    plegado: true,
+    campos: [{ clave: 'observaciones', texto: 'Observaciones', tipo: 'largo', ancho: 'completo' }],
   },
 ];

@@ -124,6 +124,7 @@ export async function vistaDatos(raiz) {
       'seguimientos',
       'cargas',
       'web_ajustes',
+      'ajustes_crm',
       'proveedores',
       'productos',
       'movimientos_productos',

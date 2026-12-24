@@ -12,6 +12,16 @@ const TEMAS = [
     ['#/huespedes', 'Ir a Huéspedes'],
   ],
   [
+    'Cargar, cambiar o eliminar una reserva',
+    [
+      'En «Nueva reserva» escribí quién viene. Si ya vino, tocá su nombre; si no, tocá «Es alguien nuevo» y se crea la ficha en la misma ventana.',
+      'Alcanza con el apellido y las fechas. Lo demás está en «Más datos» y se puede completar cualquier otro día.',
+      'La casilla en rojo te dice qué corregir. Lo que aparece en naranja es solo un aviso: podés guardar igual.',
+      'Para eliminarla, abrila y tocá «Eliminar reserva». Si fue sin querer, está en Ocupación, en «Reservas eliminadas».',
+    ],
+    ['#/ocupacion', 'Ir a Ocupación'],
+  ],
+  [
     'Anotar la familia',
     [
       'En la ficha, en «Familia y con quién viaja», tocá «Agregar» y elegí el vínculo: esposa, hijo, hermano.',
@@ -58,6 +68,7 @@ const TEMAS = [
     [
       'Cada color es el estado de la reserva. Tocá «Qué significa cada color» para verlos.',
       'Tocá un lugar vacío para cargar una reserva ahí, o una barra para verla y cambiarla.',
+      'Con «Cambiar colores», abajo del calendario, elegís los tuyos. Para una sola reserva, abrila y buscá el color en «Más datos de la reserva».',
     ],
     ['#/ocupacion', 'Ir a Ocupación'],
   ],

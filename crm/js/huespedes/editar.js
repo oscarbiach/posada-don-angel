@@ -1,16 +1,37 @@
 import { crear, leer, modificar } from '../nucleo/api.js';
 import { nombreCompleto } from '../nucleo/formato.js';
 import { abrirFormulario } from '../nucleo/interfaz.js';
+import { deIso, escribirNacimiento, isoNacimiento, leerNacimiento } from '../nucleo/validaciones.js';
 import { camposGustos, gruposAcompanante, gruposHuesped } from './campos.js';
+
+// El cumpleaños se escribe en una sola casilla y se guarda en las tres columnas de siempre.
+const cumpleDe = (h) =>
+  h.fecha_nacimiento
+    ? deIso(h.fecha_nacimiento)
+    : h.cumple_dia && h.cumple_mes
+      ? escribirNacimiento({ dia: h.cumple_dia, mes: h.cumple_mes })
+      : '';
+export function separarCumple({ cumple, ...d }) {
+  const n = leerNacimiento(cumple);
+  return { ...d, cumple_dia: n?.dia ?? null, cumple_mes: n?.mes ?? null, fecha_nacimiento: isoNacimiento(n) };
+}
+// true si se puede guardar: avisa cuando el documento ya está en otra ficha.
+export async function documentoLibre(numero, propio) {
+  if (!numero) return true;
+  const [otro] = await leer(
+    `huespedes?select=id,apellido,nombre&numero_documento=eq.${encodeURIComponent(numero)}&archivado_en=is.null&limit=1`,
+  );
+  return !otro || otro.id === propio || confirm(`Ya existe ${nombreCompleto(otro)} con ese documento. ¿Guardar igual?`);
+}
 
 export async function editarHuesped(h) {
   return abrirFormulario({
     titulo: h ? 'Editar huésped' : 'Nuevo huésped',
     grupos: gruposHuesped,
-    valores: h ? { ...h, etiquetas: (h.etiquetas || []).join(', ') } : { pais: 'Argentina' },
+    valores: h ? { ...h, cumple: cumpleDe(h), etiquetas: (h.etiquetas || []).join(', ') } : { pais: 'Argentina' },
     alGuardar: async (datos) => {
       const d = {
-        ...datos,
+        ...separarCumple(datos),
         etiquetas: [
           ...new Set(
             (datos.etiquetas || '')
@@ -20,16 +41,7 @@ export async function editarHuesped(h) {
           ),
         ],
       };
-      if (Boolean(d.cumple_dia) !== Boolean(d.cumple_mes)) throw new Error('Para el cumpleaños hacen falta el día y el mes.');
-      if (d.cumple_dia && +d.cumple_dia > new Date(2024, +d.cumple_mes, 0).getDate())
-        throw new Error('Ese día no existe en el mes elegido.');
-      if (d.numero_documento && d.numero_documento !== h?.numero_documento) {
-        const [otro] = await leer(
-          `huespedes?select=id,apellido,nombre&numero_documento=eq.${encodeURIComponent(d.numero_documento)}&limit=1`,
-        );
-        if (otro && otro.id !== h?.id && !confirm(`Ya existe ${nombreCompleto(otro)} con ese documento. ¿Guardar igual?`))
-          return null;
-      }
+      if (d.numero_documento !== h?.numero_documento && !(await documentoLibre(d.numero_documento, h?.id))) return null;
       return h ? modificar('huespedes', h, d) : crear('huespedes', d);
     },
   });
@@ -40,9 +52,13 @@ export const editarAcompanante = (h, a, inicial = {}) =>
   abrirFormulario({
     titulo: a ? 'Editar acompañante' : 'Nuevo acompañante',
     grupos: gruposAcompanante,
-    valores: a || { apellido: h.apellido, ...inicial },
-    alGuardar: (d) =>
-      a ? modificar('acompanantes', a, d) : crear('acompanantes', { ...d, huesped_id: h.id, ficha_id: inicial.ficha_id ?? null }),
+    valores: a ? { ...a, nacimiento: deIso(a.fecha_nacimiento) } : { apellido: h.apellido, ...inicial },
+    alGuardar: ({ nacimiento, ...resto }) => {
+      const d = { ...resto, fecha_nacimiento: isoNacimiento(leerNacimiento(nacimiento)) };
+      return a
+        ? modificar('acompanantes', a, d)
+        : crear('acompanantes', { ...d, huesped_id: h.id, ficha_id: inicial.ficha_id ?? null });
+    },
   });
 
 // Solo los gustos, para anotarlos rápido mientras se atiende.

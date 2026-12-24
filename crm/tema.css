@@ -30,6 +30,15 @@
   --est-finalizada: #cdd7e4;
   --est-cancelada: #f7b8c0;
   --est-familia: #ffab57;
+  /* Para marcar una reserva puntual */
+  --reserva-1: #d64550;
+  --reserva-2: #ee8434;
+  --reserva-3: #f2c230;
+  --reserva-4: #3f9d5a;
+  --reserva-5: #4cc3d9;
+  --reserva-6: #3b5bdb;
+  --reserva-7: #8450c4;
+  --reserva-8: #e26aa8;
   --fuente-titulo: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
   --fuente-texto: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
   --radio: 0.5rem;

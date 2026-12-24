@@ -1,9 +1,10 @@
 // Carga rápida al llegar: solo lo necesario para volver a encontrar al huésped.
 import { leer, modificar } from '../nucleo/api.js';
-import { abrirFormulario, PAISES } from '../nucleo/interfaz.js';
+import { abrirFormulario } from '../nucleo/interfaz.js';
 import { nombreCompleto } from '../nucleo/formato.js';
 import { contactos } from '../datos/comparar.js';
 import { CANALES } from '../estadias/estados.js';
+import { celular, celularPais, correo } from './campos.js';
 
 export const SIN_NOMBRE = 'Sin nombre en la planilla';
 
@@ -24,17 +25,12 @@ export async function cargarContacto(id, estadia) {
       {
         campos: [
           {
-            clave: 'celular',
-            texto: 'Celular',
-            tipo: 'tel',
+            ...celular,
             ayuda: leido('celular') ? 'Leído de una nota del Excel. Revisalo antes de guardar.' : 'Área y número, sin 0 ni 15',
           },
-          { clave: 'celular_pais', texto: 'País del celular', opciones: PAISES.map(([c, n]) => [c, `${n} (${c})`]) },
+          celularPais,
           {
-            clave: 'correo',
-            texto: 'Correo',
-            tipo: 'email',
-            ancho: 'completo',
+            ...correo,
             ayuda: leido('correo') && 'Leído de una nota del Excel. Revisalo antes de guardar.',
           },
           { clave: 'ciudad', texto: 'Ciudad' },

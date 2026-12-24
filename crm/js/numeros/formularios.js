@@ -1,13 +1,9 @@
 import { crear, modificar } from '../nucleo/api.js';
 import { hoy } from '../nucleo/formato.js';
-import { abrirFormulario, avisar, el } from '../nucleo/interfaz.js';
+import { ErrorDeCampo, abrirFormulario, avisar, el } from '../nucleo/interfaz.js';
 import { MESES, escribirMonto, leerMonto } from './calculos.js';
 
-const monto = (d, clave, nombre) => {
-  const n = leerMonto(d[clave]);
-  if (Number.isNaN(n)) throw new Error(`No se entiende el importe de «${nombre}». Escribilo así: 80.000 o 80.000,50.`);
-  return n ?? 0;
-};
+const monto = (d, clave) => leerMonto(d[clave]) ?? 0;
 const archivar = (tabla, m) => (cerrar) =>
   m &&
   el(
@@ -29,7 +25,7 @@ const archivar = (tabla, m) => (cerrar) =>
     'Archivar movimiento',
   );
 const periodo = (d) => {
-  if (!d.fecha) throw new Error('Falta la fecha.');
+  if (!d.fecha) throw new ErrorDeCampo('fecha', 'Falta la fecha.');
   return { anio: +d.fecha.slice(0, 4), mes: +d.fecha.slice(5, 7) };
 };
 const fechaDe = (m) => m.fecha || `${m.anio}-${String(m.mes || 12).padStart(2, '0')}-01`;
@@ -45,8 +41,8 @@ export const editarIngreso = (m, inicial = {}) =>
         campos: [
           { clave: 'fecha', texto: 'Fecha', tipo: 'date' },
           { clave: 'comprobante', texto: 'Factura o comprobante' },
-          { clave: 'cobrado', texto: 'Cobrado', teclado: 'decimal', requerido: true },
-          { clave: 'facturado', texto: 'Facturado', teclado: 'decimal' },
+          { clave: 'cobrado', texto: 'Cobrado', tipo: 'monto', requerido: true },
+          { clave: 'facturado', texto: 'Facturado', tipo: 'monto' },
           { clave: 'concepto', texto: 'De quién o por qué', ancho: 'completo' },
           { clave: 'nota', texto: 'Nota', tipo: 'largo', ancho: 'completo' },
         ],
@@ -56,8 +52,8 @@ export const editarIngreso = (m, inicial = {}) =>
     alGuardar: (d) => {
       const datos = {
         ...d,
-        cobrado: monto(d, 'cobrado', 'Cobrado'),
-        facturado: monto(d, 'facturado', 'Facturado'),
+        cobrado: monto(d, 'cobrado'),
+        facturado: monto(d, 'facturado'),
         ...periodo(d),
       };
       return m
@@ -80,7 +76,7 @@ export const editarGasto = (m, conceptos = []) =>
       {
         campos: [
           { clave: 'concepto', texto: 'Concepto', lista: 'conceptos', requerido: true, ancho: 'completo' },
-          { clave: 'importe', texto: 'Importe', teclado: 'decimal', requerido: true },
+          { clave: 'importe', texto: 'Importe', tipo: 'monto', requerido: true },
           { clave: 'kwh', texto: 'kWh, si es luz', tipo: 'number', min: 0 },
           { clave: 'mes', texto: 'Mes', opciones: [...MESES.map((n, i) => [i + 1, n]), ['', 'Todo el año']] },
           { clave: 'anio', texto: 'Año', tipo: 'number', min: 2000, max: 2100, requerido: true },
@@ -97,7 +93,7 @@ export const editarGasto = (m, conceptos = []) =>
       archivar('gastos', m)(cerrar),
     ],
     alGuardar: (d) => {
-      const datos = { ...d, anio: +d.anio, mes: d.mes ? +d.mes : null, importe: monto(d, 'importe', 'Importe') };
+      const datos = { ...d, anio: +d.anio, mes: d.mes ? +d.mes : null, importe: monto(d, 'importe') };
       return m ? modificar('gastos', m, datos) : crear('gastos', datos);
     },
   });

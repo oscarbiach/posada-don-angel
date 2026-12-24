@@ -2,6 +2,109 @@ import { leer } from '../nucleo/api.js';
 import { filtroBusqueda, nombreCompleto } from '../nucleo/formato.js';
 import { el } from '../nucleo/interfaz.js';
 
+const alcanza = (texto) => texto.trim().length >= 2 && Boolean(filtroBusqueda(texto));
+const buscarFichas = (texto, cuantas, excluir = 0) =>
+  leer(
+    `huespedes?select=id,apellido,nombre,ciudad,celular,estadias(count)&estadias.archivado_en=is.null&archivado_en=is.null&id=neq.${excluir}${filtroBusqueda(texto)}&order=apellido,nombre,id&limit=${cuantas}`,
+  );
+const vecesQueVino = (h) => h.estadias?.[0]?.count ?? 0;
+const resumenFicha = (h) => [h.ciudad, h.celular, `Estadías: ${vecesQueVino(h)}`].filter(Boolean).join(' · ');
+
+// Casilla del formulario de reserva: busca mientras se escribe y deja elegir una ficha o anotar a alguien nuevo.
+// Su valor es el id de la ficha, «nuevo» o vacío. alElegir recibe la ficha, o null y el texto escrito si es alguien nuevo.
+export function campoHuesped(comunes, alElegir) {
+  let turno = 0,
+    espera;
+  const valor = el('input', { type: 'hidden', name: comunes.name }),
+    lista = el('ul', { clase: 'lista' }),
+    estado = el('small', { role: 'status' }),
+    elegido = el('div', { clase: 'huesped-elegido', hidden: true });
+  const buscador = el('input', {
+    id: comunes.id,
+    type: 'search',
+    autocomplete: 'off',
+    'aria-required': 'true',
+    placeholder: 'Nombre, documento o celular',
+  });
+  const nuevo = el('button', { clase: 'boton chico', type: 'button', onclick: () => elegir(null) }, 'Es alguien nuevo');
+  const busqueda = el('div', { clase: 'huesped-busqueda' }, buscador, estado, lista, nuevo);
+  const avisarCambio = () => valor.dispatchEvent(new Event('input', { bubbles: true }));
+  function elegir(h) {
+    clearTimeout(espera);
+    turno++;
+    valor.value = h ? h.id : 'nuevo';
+    busqueda.hidden = true;
+    elegido.hidden = false;
+    elegido.replaceChildren(
+      el(
+        'span',
+        {},
+        el('strong', {}, h ? nombreCompleto(h) : 'Alguien nuevo'),
+        el('small', {}, h ? resumenFicha(h) : 'La ficha se crea al guardar la reserva'),
+      ),
+      el(
+        'button',
+        {
+          clase: 'boton chico',
+          type: 'button',
+          onclick: () => {
+            valor.value = '';
+            elegido.hidden = true;
+            busqueda.hidden = false;
+            avisarCambio();
+            buscador.focus();
+          },
+        },
+        'Cambiar',
+      ),
+    );
+    alElegir(h, buscador.value.trim());
+    avisarCambio();
+  }
+  async function buscar() {
+    const mio = ++turno;
+    if (!alcanza(buscador.value)) {
+      lista.replaceChildren();
+      estado.textContent = '';
+      return;
+    }
+    try {
+      const filas = await buscarFichas(buscador.value, 6);
+      if (mio !== turno) return;
+      lista.replaceChildren(
+        ...filas.map((h) =>
+          el(
+            'li',
+            {},
+            el(
+              'button',
+              { clase: 'fila', type: 'button', onclick: () => elegir(h) },
+              el('strong', {}, nombreCompleto(h)),
+              el('span', { clase: 'suave' }, resumenFicha(h)),
+            ),
+          ),
+        ),
+      );
+      estado.textContent = !filas.length
+        ? 'No está en el libro.'
+        : filas.length === 6
+          ? 'Hay más: seguí escribiendo para acotar.'
+          : 'Tocá la ficha si es esa persona.';
+    } catch (e) {
+      if (mio === turno) estado.textContent = e.message;
+    }
+  }
+  buscador.addEventListener('input', () => {
+    clearTimeout(espera);
+    espera = setTimeout(buscar, 250);
+  });
+  // Enter busca; no intenta guardar una reserva a medio cargar.
+  buscador.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') e.preventDefault();
+  });
+  return el('div', { clase: 'elegir-huesped' }, valor, busqueda, elegido);
+}
+
 // Abre un buscador y devuelve la ficha elegida, o null si se cancela.
 export function elegirHuesped({ titulo, texto, excluir, permitirNuevo }) {
   return new Promise((listo) => {
@@ -45,16 +148,13 @@ export function elegirHuesped({ titulo, texto, excluir, permitirNuevo }) {
     );
     async function buscar() {
       const mio = ++turno;
-      const filtro = buscador.value.trim().length >= 2 && filtroBusqueda(buscador.value);
-      if (!filtro) {
+      if (!alcanza(buscador.value)) {
         lista.replaceChildren();
         estado.textContent = 'Escribí al menos 2 letras.';
         return;
       }
       try {
-        const filas = await leer(
-          `huespedes?select=id,apellido,nombre,ciudad,celular,estadias(count)&archivado_en=is.null&id=neq.${excluir}${filtro}&order=apellido,nombre,id&limit=30`,
-        );
+        const filas = await buscarFichas(buscador.value, 30, excluir);
         if (mio !== turno) return;
         lista.replaceChildren(
           ...filas.map((h) =>
@@ -72,11 +172,7 @@ export function elegirHuesped({ titulo, texto, excluir, permitirNuevo }) {
                   },
                 },
                 el('strong', {}, nombreCompleto(h)),
-                el(
-                  'span',
-                  { clase: 'suave' },
-                  [h.ciudad, h.celular, `Estadías: ${h.estadias?.[0]?.count ?? 0}`].filter(Boolean).join(' · '),
-                ),
+                el('span', { clase: 'suave' }, resumenFicha(h)),
               ),
             ),
           ),

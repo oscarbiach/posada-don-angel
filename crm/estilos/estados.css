@@ -12,31 +12,31 @@
 }
 .consulta {
   --fondo-est: var(--est-consulta);
-  --tinta-est: var(--noche);
+  --tinta-est: var(--tin-consulta, var(--noche));
 }
 .reservada {
   --fondo-est: var(--est-reservada);
-  --tinta-est: var(--noche);
+  --tinta-est: var(--tin-reservada, var(--noche));
 }
 .senada {
   --fondo-est: var(--est-senada);
-  --tinta-est: #fff;
+  --tinta-est: var(--tin-senada, #fff);
 }
 .alojada {
   --fondo-est: var(--est-alojada);
-  --tinta-est: #fff;
+  --tinta-est: var(--tin-alojada, #fff);
 }
 .finalizada {
   --fondo-est: var(--est-finalizada);
-  --tinta-est: var(--noche);
+  --tinta-est: var(--tin-finalizada, var(--noche));
 }
 .cancelada {
   --fondo-est: var(--est-cancelada);
-  --tinta-est: #8d1526;
+  --tinta-est: var(--tin-cancelada, #8d1526);
 }
 .familia {
   --fondo-est: var(--est-familia);
-  --tinta-est: var(--noche);
+  --tinta-est: var(--tin-familia, var(--noche));
 }
 .libre {
   --fondo-est: var(--superficie);
