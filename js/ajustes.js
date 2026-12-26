@@ -2,6 +2,7 @@
 import { CLAVE_PUBLICABLE, URL_BASE } from './configuracion.js';
 import {
   completar,
+  leerComidas,
   leerBloques,
   leerPreguntas,
   mostrarTelefono,
@@ -109,6 +110,9 @@ function enlaces() {
     instagram: ['https://www.instagram.com/' + encodeURIComponent(v('instagram')) + '/'],
     facebook: ['https://www.facebook.com/' + encodeURIComponent(v('facebook'))],
     mapa: [v('mapa')],
+    resenas: [v('resenas')],
+    resena_nueva: [v('resena_nueva')],
+    agenda: [v('agenda')],
   };
   for (const a of $$('[data-enlace]')) {
     const [h, t] = casos[a.dataset.enlace];
@@ -244,6 +248,47 @@ function aplicar(nuevos) {
     );
     u.dispatchEvent(new Event('fotos-cambiadas'));
   });
+  // Fotos que se suman a una página cuando los dueños las suben.
+  $$('[data-fotos-nuevas]').forEach((u) => {
+    const f = renglones(v(u.dataset.fotosNuevas)).filter(urlFoto);
+    u.hidden = !f.length;
+    u.replaceChildren(
+      ...f.map((x, i) => {
+        const l = nodo('li'),
+          a = nodo('a');
+        a.href = ruta(x);
+        a.append(Object.assign(nodo('img'), { src: ruta(x), alt: `Asadores, foto ${i + 1}`, loading: 'lazy' }));
+        l.append(a);
+        return l;
+      }),
+    );
+  });
+  if (ajustes.comidas)
+    $$('[data-comidas]').forEach((u) =>
+      u.replaceChildren(
+        ...leerComidas(v('comidas')).map((c) => {
+          const l = nodo('li');
+          l.append(nodo('b', c.nombre), nodo('span', c.direccion));
+          for (const t of c.telefonos) {
+            const p = nodo('p'),
+              n = nodo('span', t.texto);
+            n.className = 'numero';
+            p.append(n);
+            for (const [texto, href, clase] of [
+              t.celular && ['WhatsApp', `https://wa.me/${t.numero}`, 'boton lleno'],
+              ['Llamar', `tel:+${t.numero}`, 'boton borde'],
+            ].filter(Boolean)) {
+              const a = Object.assign(nodo('a', texto), { href, className: clase });
+              a.setAttribute('aria-label', `${texto === 'Llamar' ? 'Llamar' : 'WhatsApp'} a ${c.nombre}`);
+              if (href.startsWith('http')) Object.assign(a, { target: '_blank', rel: 'noopener' });
+              p.append(a);
+            }
+            l.append(p);
+          }
+          return l;
+        }),
+      ),
+    );
   const aviso = document.querySelector('.aviso-web');
   aviso.hidden = v('aviso_activo') !== 'si' || !v('aviso_texto');
   aviso.textContent = textoDe(ajustes, 'aviso_texto');

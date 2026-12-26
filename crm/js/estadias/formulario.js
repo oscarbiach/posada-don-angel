@@ -58,8 +58,16 @@ export async function editarEstadia(e, huesped, inicial = {}) {
     ayudasForm;
   // Aprovecha lo que ya se escribió al buscar.
   function alElegir(h, escrito) {
-    if (h) return ayudasForm.poner('canal', h.estadias?.[0]?.count ? 'Ya vino antes' : '');
-    ayudasForm.poner('canal', '');
+    if (h) return ayudasForm.poner('canal', h.estadias?.[0]?.count ? 'Ya vino antes' : (inicial.canal ?? ''));
+    ayudasForm.poner('canal', inicial.canal ?? '');
+    // Lo que la persona escribió en la web: el último nombre es el apellido; se puede corregir.
+    if (inicial.persona && escrito === inicial.persona.nombre) {
+      const p = escrito.trim().split(/\s+/);
+      ayudasForm.poner('apellido', p.length > 1 ? p.pop() : p[0]);
+      ayudasForm.poner('nombre', p.length > 1 || escrito.trim().includes(' ') ? p.join(' ') : '');
+      for (const k of ['celular', 'correo', 'ciudad']) ayudasForm.poner(k, inicial.persona[k]);
+      return;
+    }
     if (/^[\d\s+().-]{6,}$/.test(escrito)) ayudasForm.poner('celular', escrito);
     else {
       const [apellido, ...nombre] = escrito.includes(',') ? escrito.split(',') : escrito.split(/\s+/);
@@ -85,7 +93,7 @@ export async function editarEstadia(e, huesped, inicial = {}) {
                   ancho: 'completo',
                   requerido: true,
                   falta: 'Buscá al huésped o tocá «Es alguien nuevo».',
-                  crear: (comunes) => campoHuesped(comunes, alElegir),
+                  crear: (comunes) => campoHuesped(comunes, alElegir, inicial.persona?.nombre),
                 },
               ],
             },

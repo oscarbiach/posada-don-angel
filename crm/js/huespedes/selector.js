@@ -12,7 +12,8 @@ const resumenFicha = (h) => [h.ciudad, h.celular, `Estadías: ${vecesQueVino(h)}
 
 // Casilla del formulario de reserva: busca mientras se escribe y deja elegir una ficha o anotar a alguien nuevo.
 // Su valor es el id de la ficha, «nuevo» o vacío. alElegir recibe la ficha, o null y el texto escrito si es alguien nuevo.
-export function campoHuesped(comunes, alElegir) {
+// inicial: texto con el que arranca la búsqueda, por ejemplo el nombre que vino en una consulta.
+export function campoHuesped(comunes, alElegir, inicial = '') {
   let turno = 0,
     espera;
   const valor = el('input', { type: 'hidden', name: comunes.name }),
@@ -102,6 +103,10 @@ export function campoHuesped(comunes, alElegir) {
   buscador.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') e.preventDefault();
   });
+  if (inicial) {
+    buscador.value = inicial;
+    buscar();
+  }
   return el('div', { clase: 'elegir-huesped' }, valor, busqueda, elegido);
 }
 

@@ -23,23 +23,18 @@ export function habitaciones(raiz) {
   });
   $('.cuartos-ant', raiz).addEventListener('click', () => ir(actual - 1));
   $('.cuartos-sig', raiz).addEventListener('click', () => ir(actual + 1));
-  $$('[data-somos]', raiz).forEach((b) =>
-    b.addEventListener('click', () => {
-      const quitar = b.getAttribute('aria-pressed') === 'true',
-        n = quitar ? 0 : +b.dataset.somos;
-      $$('[data-somos]', raiz).forEach((x) => x.setAttribute('aria-pressed', x === b && !quitar));
-      const l = todas();
-      const sirven = l.filter((x) => +x.dataset.capacidad >= n);
-      l.forEach((x) => x.classList.toggle('no-alcanza', n > 0 && +x.dataset.capacidad < n));
-      estado.textContent = n
-        ? `${sirven.length === 1 ? 'Hay una habitación' : `Hay ${sirven.length} habitaciones`} para ${n === 1 ? 'una persona' : `${n} personas`}. También se pueden combinar.`
-        : '';
-      if (n) {
-        const justa = sirven.toSorted((x, y) => x.dataset.capacidad - y.dataset.capacidad)[0];
-        if (justa) ir(l.indexOf(justa));
-      }
-    }),
-  );
+  $('#somos', raiz).addEventListener('change', (e) => {
+    const n = +e.target.value,
+      l = todas(),
+      sirven = l.filter((x) => +x.dataset.capacidad >= n);
+    l.forEach((x) => x.classList.toggle('no-alcanza', n > 0 && +x.dataset.capacidad < n));
+    const nombres = sirven.map((x) => $('.cuarto-datos b', x).textContent.replace('Habitación ', ''));
+    estado.textContent = n
+      ? `Para ${n === 1 ? 'una persona' : `${n} personas`} ${nombres.length === 1 ? 'sirve la habitación' : 'sirven las habitaciones'} ${new Intl.ListFormat('es').format(nombres)}. También se pueden combinar.`
+      : '';
+    const justa = n && sirven.toSorted((x, y) => x.dataset.capacidad - y.dataset.capacidad)[0];
+    if (justa) ir(l.indexOf(justa));
+  });
 }
 
 export function pasador(p, ampliar) {

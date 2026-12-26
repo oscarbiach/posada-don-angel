@@ -12,6 +12,16 @@ const TEMAS = [
     ['#/huespedes', 'Ir a Huéspedes'],
   ],
   [
+    'Responder una consulta de la web',
+    [
+      'Lo que completan en la página web aparece en «Consultas», con las habitaciones que hay libres en esas fechas. Si no pueden usar escalera, solo ofrece la 6, 7, 8 y 9.',
+      'Tocá «Armar propuesta»: hace las cuentas con la tarifa de cada noche y escribe tu mail tipo. Revisalo, cambiá lo que quieras y copialo.',
+      'Nada se manda solo. Cuando acepten, tocá «Pasar a reserva» y se completa con los datos de la consulta.',
+      'Las tarifas se cambian en la solapa «Tarifas». No se ven en la página web.',
+    ],
+    ['#/consultas', 'Ir a Consultas'],
+  ],
+  [
     'Cargar, cambiar o eliminar una reserva',
     [
       'En «Nueva reserva» escribí quién viene. Si ya vino, tocá su nombre; si no, tocá «Es alguien nuevo» y se crea la ficha en la misma ventana.',

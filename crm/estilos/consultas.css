@@ -1,0 +1,126 @@
+/* Consultas, propuestas y tarifas */
+.consultas {
+  display: grid;
+  gap: var(--e4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.consulta {
+  display: grid;
+  gap: var(--e2);
+  padding: var(--e4);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+  box-shadow: var(--sombra-panel);
+}
+.consulta p {
+  margin: 0;
+}
+.consulta-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--e1) var(--e3);
+}
+.consulta-cabeza h3 {
+  font-size: 1.3rem;
+}
+.consulta-fechas strong {
+  font-size: 1.1rem;
+}
+.consulta-texto {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.consulta-contacto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--e5);
+}
+.consulta-contacto a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+}
+.consulta-lugar {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  padding: var(--e3) var(--e4);
+  border-radius: var(--radio);
+  background: var(--bien-suave);
+}
+.consulta-lugar.sin-lugar {
+  background: var(--peligro-suave);
+}
+.consulta pre {
+  max-height: 22rem;
+  margin: var(--e2) 0 0;
+  padding: var(--e4);
+  overflow: auto;
+  border-radius: var(--radio);
+  background: var(--franja);
+  font: inherit;
+  white-space: pre-wrap;
+}
+.tarifa {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 var(--e4);
+  width: 100%;
+}
+.tarifa b {
+  font-variant-numeric: tabular-nums;
+}
+.propuesta {
+  justify-items: stretch;
+}
+.propuesta textarea {
+  font-size: 1rem;
+}
+.cuentas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--e2);
+}
+.cuentas div {
+  display: grid;
+  padding: var(--e3);
+  border-radius: var(--radio);
+  background: var(--primario-suave);
+}
+.cuentas strong {
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+.cuentas p {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: var(--e3) var(--e4);
+  border-radius: var(--radio);
+  background: var(--atencion-suave);
+}
+@media (max-width: 600px) {
+  .cuentas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.aviso-consultas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e2) var(--e3);
+  min-height: 3.25rem;
+  padding: var(--e3) var(--e4);
+  border-radius: var(--radio-grande);
+  background: var(--primario);
+  color: #fff;
+  text-decoration: none;
+}
+.aviso-consultas span {
+  margin-left: auto;
+  text-decoration: underline;
+}

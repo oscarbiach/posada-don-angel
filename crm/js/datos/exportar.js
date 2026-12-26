@@ -189,6 +189,33 @@ export function hojas(d) {
       Celular: tel(p.celular_pais, p.celular),
       Observaciones: p.observaciones,
     })),
+    Consultas: activos(d.consultas || []).map((c) => ({
+      Fecha: dia(c.creado_en),
+      Tipo: c.tipo === 'sugerencia' ? 'Sugerencia' : 'Consulta',
+      Estado: { nueva: 'Sin responder', respondida: 'Respondida', cerrada: 'Con reserva' }[c.estado],
+      Nombre: c.nombre,
+      Correo: c.correo,
+      Celular: c.celular,
+      Teléfono: c.telefono,
+      Procedencia: c.procedencia,
+      Ingreso: dia(c.ingreso),
+      Egreso: dia(c.egreso),
+      Huéspedes: n(c.total),
+      Mayores: n(c.mayores),
+      'Hasta 2 años': n(c.menores_2),
+      'De 2 a 5': n(c.menores_5),
+      'Desde 6': n(c.menores_6),
+      Opciones: (c.opciones || []).join(', '),
+      Aclaraciones: c.aclaraciones,
+      Propuesta: c.propuesta,
+      'N.º de reserva': c.estadia_id,
+    })),
+    Tarifas: activos(d.tarifas || []).map((t) => ({
+      Tarifa: t.nombre,
+      Desde: dia(t.desde),
+      Hasta: dia(t.hasta),
+      'Por huésped y noche': n(t.precio),
+    })),
     'Textos de la web': d.web_ajustes
       .filter((w) => w.valor)
       .map((w) => ({ Sección: w.clave, Contenido: String(w.valor).slice(0, 32000) })),
@@ -209,6 +236,8 @@ export async function exportarExcel(avance) {
     'proveedores',
     'productos',
     'movimientos_productos',
+    'consultas',
+    'tarifas',
   ];
   const [X, resumen, anual, ...l] = await Promise.all([
     import('../../recursos/xlsx.js'),

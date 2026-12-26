@@ -14,6 +14,7 @@ import { abrirSemana, leerSemanas } from '../fechas/vistas.js';
 import { esFloja, tramo } from '../fechas/calculos.js';
 import { cargarContacto, SIN_NOMBRE } from '../huespedes/contacto.js';
 import { resumenViaje } from '../viaje/vistas.js';
+import { contarNuevas } from '../consultas/vistas.js';
 import { fachada } from './fachada.js';
 import { pesos } from '../numeros/calculos.js';
 
@@ -31,13 +32,14 @@ let elegida;
 export async function vistaTablero(raiz) {
   const d = hoy(),
     actual = temporada(d);
-  const [hab, est, mensual, alertas, mesActual, semanas] = await Promise.all([
+  const [hab, est, mensual, alertas, mesActual, semanas, consultas] = await Promise.all([
     leerHabitaciones(),
     leer(`estadias?${CAMPOS}&estado=in.(reservada,alojada)&egreso=gte.${d}&order=ingreso&limit=500`),
     ejecutar('ocupacion_mensual', {}),
     leerAlertas(),
     leer(`ingresos?select=cobrado&archivado_en=is.null&anio=eq.${+d.slice(0, 4)}&mes=eq.${+d.slice(5, 7)}&limit=1000`),
     leerSemanas(),
+    contarNuevas().catch(() => 0),
   ]);
   const temporadas = [...new Set([actual, ...mensual.map((f) => temporada(`${f.anio}-${String(f.mes).padStart(2, '0')}-01`))])]
     .sort()
@@ -194,6 +196,18 @@ export async function vistaTablero(raiz) {
         ),
       ),
     }),
+    consultas > 0 &&
+      el(
+        'a',
+        { clase: 'aviso-consultas', href: '#/consultas' },
+        icono('mensaje'),
+        el(
+          'strong',
+          {},
+          consultas === 1 ? 'Hay una consulta de la web sin responder' : `Hay ${consultas} consultas de la web sin responder`,
+        ),
+        el('span', {}, 'Ver'),
+      ),
     !est.length &&
       el(
         'p',

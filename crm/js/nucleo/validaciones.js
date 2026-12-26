@@ -88,7 +88,9 @@ export function errorDocumento(numero, tipo = 'DNI') {
   return numero.replace(/\W/g, '').length < 4 ? 'Revisá el número: es muy corto.' : null;
 }
 export const errorCorreo = (t) =>
-  !t || /^[^\s@,;]+@[^\s@,;]+\.[a-z]{2,}$/i.test(t) ? null : 'Revisá el correo: falta la arroba o lo que va después, como gmail.com.';
+  !t || /^[^\s@,;]+@[^\s@,;]+\.[a-z]{2,}$/i.test(t)
+    ? null
+    : 'Revisá el correo: falta la arroba o lo que va después, como gmail.com.';
 
 // Fechas de una estadía. nueva: exige las fechas; al editar algo viejo no obliga a completarlas.
 export function erroresEstadia(d, nueva) {

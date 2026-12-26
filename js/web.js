@@ -4,7 +4,8 @@ import { escena } from './escena.js';
 import { abrirHabitacion, mapa } from './mapa.js';
 import { parejo } from './parejo.js';
 import { explorador, habitaciones, pasador } from './recorridos.js';
-import { valorDe } from './contenidos-web.js';
+import { consultas } from './consulta.js';
+import { renglones, urlFoto } from './contenidos-web.js';
 
 cargarAjustes();
 if (document.querySelector('[data-precios]'))
@@ -20,11 +21,19 @@ const abrirMenu = (si) => {
   nav.classList.toggle('abierto', si);
 };
 menu.addEventListener('click', () => abrirMenu(menu.getAttribute('aria-expanded') !== 'true'));
+const cuartos = $('.nav-cuartos', nav);
 nav.addEventListener('click', (e) => {
-  if (e.target.closest('a')) abrirMenu(false);
+  if (!e.target.closest('a')) return;
+  abrirMenu(false);
+  cuartos.open = false;
+});
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.nav-cuartos')) cuartos.open = false;
 });
 addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') abrirMenu(false);
+  if (e.key !== 'Escape') return;
+  abrirMenu(false);
+  cuartos.open = false;
 });
 
 // Movimiento: ver animaciones.js
@@ -77,11 +86,23 @@ document.addEventListener('click', (e) => {
     l.indexOf(a),
   );
 });
+// «Lo que vas a encontrar»: cada foto abre la galería de ese lugar.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.abrir-album');
+  if (!b) return;
+  const propias = renglones(ajustes[b.dataset.album] || '').filter(urlFoto),
+    fotos = propias.length ? propias : b.dataset.fotos.split(' ');
+  abrir(
+    fotos.map((x) => new URL(x, document.baseURI).href),
+    $('figcaption b', b.parentElement).textContent,
+  );
+});
 parejo([
   ['.lugares', innerWidth < 900 ? 9.5 : 14],
   ['.tapas', innerWidth < 600 ? 9 : 13, true],
   ['.galeria:not(.planos)', 9.5, true],
   ['.origenes', 9],
+  ['.comidas', 17],
 ]);
 habitaciones($('[data-habitaciones]'));
 pasador($('[data-pasador]'), abrir);
@@ -138,28 +159,4 @@ foto.addEventListener('touchend', (e) => {
   if (Math.abs(d) > 45) mostrar(n + (d < 0 ? 1 : -1));
 });
 
-// Consulta: arma el mensaje, no guarda ni envía datos por su cuenta.
-for (const f of $$('[data-consulta]')) {
-  const d = new Date(),
-    iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
-    c = f.elements;
-  c.llegada.min = c.salida.min = iso;
-  c.llegada.addEventListener('change', () => {
-    c.salida.min = c.llegada.value || iso;
-  });
-  f.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const er = $('.error', f);
-    er.textContent = '';
-    if (c.salida.value <= c.llegada.value) {
-      er.textContent = 'La salida tiene que ser posterior a la llegada.';
-      c.salida.focus();
-      return;
-    }
-    const fecha = (v) => v.split('-').reverse().join('/'),
-      men = +c.menores.value,
-      ad = +c.adultos.value;
-    const m = `Hola, quería consultar disponibilidad${f.dataset.habitacion ? ` de la habitación ${f.dataset.habitacion}` : ''} del ${fecha(c.llegada.value)} al ${fecha(c.salida.value)} para ${ad} ${ad === 1 ? 'adulto' : 'adultos'}${men ? ` y ${men} ${men === 1 ? 'menor' : 'menores'}` : ''}.${c.nota?.value.trim() ? ' ' + c.nota.value.trim() : ''}`;
-    open(`https://wa.me/${valorDe(ajustes, 'whatsapp').replace(/\D/g, '')}?text=` + encodeURIComponent(m), '_blank', 'noopener');
-  });
-}
+consultas();

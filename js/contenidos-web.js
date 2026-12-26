@@ -8,7 +8,9 @@ const SI_NO = [
   ['si', 'Sí'],
   ['no', 'No'],
 ];
-const habitacion = (n, titulo, personas, detalle) => {
+const ESCALERA = 'Acceso por escalera',
+  PLANTA_BAJA = 'En planta baja';
+const habitacion = (n, titulo, personas, detalle, acceso) => {
   const k = 'hab' + n.replace('/', '');
   return {
     id: k,
@@ -17,6 +19,7 @@ const habitacion = (n, titulo, personas, detalle) => {
       t(k + '_visible', 'Mostrar en la web', 'si', { opciones: SI_NO }),
       t(k + '_personas', 'Personas', personas),
       t(k + '_titulo', 'Tipo', titulo, entero),
+      t(k + '_acceso', 'Acceso', acceso, entero),
       t(k + '_detalle', 'Descripción', detalle, largo),
       {
         clave: k + '_fotos',
@@ -36,10 +39,17 @@ const paso = (n, hora, titulo, texto, img) => [
   foto(`dia${n}_foto`, 'Foto', img),
 ];
 const dato = (n, valor, texto) => [t(`dato${n}_valor`, `Dato ${n}`, valor), t(`dato${n}_texto`, 'Detalle', texto)];
-const servicio = (n, titulo, texto, img) => [
+const servicio = (n, titulo, texto, img, fotos) => [
   t(`servicio${n}_titulo`, `Servicio ${n}`, titulo),
   t(`servicio${n}_texto`, 'Detalle', texto),
   foto(`servicio${n}_foto`, 'Foto', img),
+  {
+    clave: `servicio${n}_fotos`,
+    texto: 'Galería que se abre al tocarla',
+    original: fotos.map((x) => `imagenes/${x}.webp`).join('\n'),
+    tipo: 'fotos',
+    ancho: 'completo',
+  },
 ];
 
 export const GRUPOS = [
@@ -62,6 +72,13 @@ export const GRUPOS = [
       t('bar_desde', 'Bar, desde las', '10'),
       t('bar_hasta', 'Bar, hasta las', '22'),
       t('hora_reserva', 'La reserva se guarda hasta las', '19'),
+      t('horarios_titulo', 'Título del recuadro destacado', 'Llegá antes o quedate después, sin costo', entero),
+      t(
+        'horarios_texto',
+        'Texto del recuadro destacado',
+        'El horario de ingreso es a las {hora_ingreso} hs y el de egreso a las {hora_salida} hs. Si llegan antes pueden esperar en nuestro parque ({parque} m²), sin ningún problema ni costo adicional, hasta que la habitación esté lista. Lo mismo si por horario de viaje deben quedarse más tiempo el día que se retiran, incluso por la tarde. Lo importante para nosotros es que la habitación se ocupe y/o libere en los horarios indicados para poder prepararla. El resto de la posada está a vuestra disposición durante ambos días.',
+        largo,
+      ),
     ],
   },
   {
@@ -76,6 +93,22 @@ export const GRUPOS = [
       t('facebook', 'Usuario de Facebook', 'posada.don.angel'),
       t('direccion', 'Dirección', 'Bv. Maestro Tomás Hernán Cortés 1875', entero),
       t('mapa', 'Enlace de Google Maps', 'https://maps.app.goo.gl/QmVCSHBfhXVkMywy6', { tipo: 'url', ancho: 'completo' }),
+      t(
+        'resenas',
+        'Enlace para leer las opiniones de Google',
+        'https://search.google.com/local/reviews?placeid=ChIJm5W3Z9clLZQRed3QqUysnjE',
+        { tipo: 'url', ancho: 'completo' },
+      ),
+      t(
+        'resena_nueva',
+        'Enlace para dejar una reseña en Google',
+        'https://search.google.com/local/writereview?placeid=ChIJm5W3Z9clLZQRed3QqUysnjE',
+        { tipo: 'url', ancho: 'completo' },
+      ),
+      t('agenda', 'Enlace a la agenda oficial de espectáculos', 'https://cordobaturismo.gov.ar/eventos/', {
+        tipo: 'url',
+        ancho: 'completo',
+      }),
     ],
   },
   {
@@ -197,31 +230,89 @@ export const GRUPOS = [
       ),
     ],
   },
-  habitacion('1', 'Doble', '2', 'Cama matrimonial.'),
-  habitacion(
-    '2/3',
-    'Familiar en dos niveles',
-    '5',
-    'Abajo, dos camas simples y el baño. Arriba, matrimonial y una simple opcional.',
-  ),
-  habitacion('4', 'Dos ambientes', '4', 'Uno con matrimonial y otro con dos camas simples.'),
-  habitacion('5', 'Triple', '3', 'Matrimonial y simple, o tres simples.'),
-  habitacion('6', 'Individual', '1', 'Para quien viaja por su cuenta.'),
-  habitacion('7', 'Dos ambientes', '3', 'Matrimonial y simple, o tres simples.'),
-  habitacion('8', 'Dos ambientes', '4', 'Matrimonial y simple. La simple puede ser cucheta.'),
-  habitacion('9', 'Familiar grande', '7', 'Matrimonial con sillón cama y otro ambiente con tres simples.'),
+  habitacion('1', 'Doble', '2', 'Cama matrimonial.', ESCALERA),
+  habitacion('2/3', 'Familiar en dos niveles', '5', '', ESCALERA),
+  habitacion('4', 'Dos ambientes', '4', 'Uno con matrimonial y otro con dos camas simples.', ESCALERA),
+  habitacion('5', 'Triple', '3', 'Matrimonial y simple, o tres simples.', ESCALERA),
+  habitacion('6', 'Individual', '1', 'Para quien viaja por su cuenta.', PLANTA_BAJA),
+  habitacion('7', 'Dos ambientes', '3', '', PLANTA_BAJA),
+  habitacion('8', 'Dos ambientes', '4', '', PLANTA_BAJA),
+  habitacion('9', 'Familiar grande', '7', 'Matrimonial con sillón cama y otro ambiente con tres simples.', PLANTA_BAJA),
   {
     id: 'servicios',
     titulo: 'Servicios',
     campos: [
-      ...servicio(1, 'Living y biblioteca', 'Libros para llevarte a la reposera.', 'imagenes/s-living.webp'),
-      ...servicio(2, 'Galería con asador', 'Con anafe, ollas y vajilla para usar.', 'imagenes/s-asador.webp'),
-      ...servicio(3, 'Parque', 'Con juegos para chicos y vista a las sierras.', 'imagenes/s-parque.webp'),
-      ...servicio(4, 'Cochera cubierta', 'Con media sombra y tejido antigranizo.', 'imagenes/s-frente.webp'),
+      ...servicio(1, 'Living y biblioteca', 'Libros para llevarte a la reposera.', 'imagenes/s-living.webp', [
+        ...['200033473', '200033469', '200033471', '200033475', '200033477'],
+        ...['200047853', '200047854', '200047856', '200047857'],
+      ]),
+      ...servicio(2, 'Galería con asador', 'Con anafe, ollas y vajilla para usar.', 'imagenes/s-asador.webp', [
+        ...['200035530', '200035527', '200035528', '200035529', '200035531'],
+        ...['200072976', '200072977', '200076949', '200076950', '200076959', '200076960'],
+      ]),
+      ...servicio(3, 'Parque', 'Con juegos para chicos y vista a las sierras.', 'imagenes/s-parque.webp', [
+        ...['200035489', '200035490', '200035492', '200052257', '200052258', '200052273'],
+        ...['200035516', '200035517', '200035518', '200035519', '200035525', '200035526'],
+      ]),
+      ...servicio(4, 'Cochera cubierta', 'Con media sombra y tejido antigranizo.', 'imagenes/s-frente.webp', [
+        ...['200052933', '200052935', '200052936', '200052937', '200052938', '200052939'],
+      ]),
       t(
         'servicios_nota',
         'También hay',
         'También hay heladeras compartidas, lavandería y agua caliente. Dentro del edificio no se aceptan mascotas.',
+        largo,
+      ),
+    ],
+  },
+  {
+    id: 'comidas',
+    titulo: 'Lugares para comer o pedir comida',
+    ayuda: 'Se ven en «Almuerzos y cenas», con botones para llamar o escribir.',
+    campos: [
+      {
+        clave: 'comidas',
+        texto: 'Listado',
+        ...largo,
+        filas: 14,
+        ayuda: 'Uno por renglón: nombre | dirección | teléfono. Si tiene dos teléfonos, separalos con una barra: /',
+        original: `Gloria (Pizzas y Empanadas) | Cortes 1864 (frente Posada) | +54 9 11 3410-3888
+Comidas "La Caserita" | Av. Mitre 1767 | +54 9 3544 627346
+Don Jorge | Mitre 1930 (frente Terminal) | +54 9 3544 437023
+Manjar Serrano (Delivery) | Mitre esq. Urquiza | +54 9 3544 662920
+Sazón (Marcela Benayas) | Av. Mitre 1767 | +54 9 3544 300297
+La cocina de Don Vittorio | Los Pinos esq. Libertad | +54 9 3544 466657
+Pizza Matías (Delivery) | San Martín 946 | +54 9 3544 442277
+Delivery Todo Casero | Delivery | +54 9 3544 437604
+La Mamita (Rest. y p/llevar) | San Martín y Recalde | +54 3544 444405 / +54 3544 471063
+Los Duttos (Pizzería p/llevar) | P. Lugones 150 m San Martín | +54 3544 471010 / +54 9 3544 612624`,
+      },
+    ],
+  },
+  {
+    id: 'asadores',
+    titulo: 'Asadores: fotos nuevas',
+    campos: [
+      {
+        clave: 'asadores_fotos',
+        texto: 'Alguien en la parrilla, a la estaca y con el asador nuevo',
+        original: '',
+        tipo: 'fotos',
+        ancho: 'completo',
+        ayuda: 'Aparecen en la página de Asadores apenas las subas.',
+      },
+    ],
+  },
+  {
+    id: 'ambiente',
+    titulo: 'Posada amiga del medio ambiente',
+    ayuda: 'El bloque de la página de inicio. El texto completo se cambia más abajo, en Guía: La posada.',
+    campos: [
+      t('ambiente_titulo', 'Título', 'Posada amiga del medio ambiente', entero),
+      t(
+        'ambiente_texto',
+        'Texto',
+        'Generamos parte de la energía con paneles solares, calentamos casi toda el agua con el sol y reutilizamos las aguas grises para regar el parque.',
         largo,
       ),
     ],
@@ -267,7 +358,7 @@ export const GRUPOS = [
         filas: 18,
         ayuda: 'La pregunta en un renglón y la respuesta en el siguiente. Dejá un renglón vacío entre una y otra.',
         original: `¿A qué hora se entra y se sale?
-La habitación está lista desde las {hora_ingreso} y se entrega hasta las {hora_salida}. Si llegás antes o te vas más tarde, podés quedarte en el parque sin costo.
+La habitación está lista desde las {hora_ingreso} y se entrega hasta las {hora_salida}. Si llegás antes o te vas más tarde, podés quedarte en el parque ({parque} m²) sin costo.
 
 ¿Puedo desayunar más temprano?
 Sí. Avisanos el día anterior y lo preparamos desde las {desayuno_temprano}.
@@ -276,7 +367,7 @@ Sí. Avisanos el día anterior y lo preparamos desde las {desayuno_temprano}.
 No tenemos restaurante, pero podés cocinar en los asadores o pedir comida. Te prestamos la vajilla y te pasamos una lista de lugares.
 
 ¿Cómo reservo?
-Escribinos por WhatsApp con las fechas y la cantidad de personas. Te confirmamos si hay lugar y cómo señar.
+Consultanos primero por mail o WhatsApp la disponibilidad y la tarifa. Si hay lugar, acordamos un pago a cuenta por transferencia. No transfieras nada antes de esa confirmación.
 
 ¿Qué formas de pago aceptan?
 Efectivo, transferencia, débito y crédito. Los pagos que no son en efectivo se coordinan con 72 horas hábiles de anticipación.`,
@@ -297,7 +388,7 @@ Efectivo, transferencia, débito y crédito. Los pagos que no son en efectivo se
       t(
         'consulta_texto',
         'Texto de la consulta',
-        'Contanos las fechas y cuántos son. Se abre WhatsApp con el mensaje escrito para que lo revises y lo mandes.',
+        'Su consulta no nos molesta. En lo posible, completar todos los campos.',
         largo,
       ),
     ],
@@ -319,6 +410,25 @@ export const leerPreguntas = (texto) =>
     .map(renglones)
     .filter((x) => x.length > 1)
     .map(([pregunta, ...r]) => ({ pregunta, respuesta: r.join(' ') }));
+// Lugares para comer: nombre | dirección | teléfono / teléfono. Un celular (+54 9) lleva botón de WhatsApp.
+export const leerComidas = (texto) =>
+  renglones(texto)
+    .map((x) => x.split('|').map((y) => y.trim()))
+    .filter((x) => x[0])
+    .map(([nombre, direccion = '', telefonos = '']) => ({
+      nombre,
+      direccion,
+      telefonos: telefonos
+        .split('/')
+        .map((x) => x.trim())
+        .filter((x) => x.replace(/\D/g, '').length > 6)
+        .map((x) => ({ texto: x, numero: x.replace(/\D/g, ''), celular: /^\+?54 ?9/.test(x) })),
+    }));
+// Las habitaciones como están numeradas en las puertas. La 3 es parte de la 2.
+export const PUERTAS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((n) => {
+  const h = n === '2' || n === '3' ? '2/3' : n;
+  return { n, clave: 'hab' + h.replace('/', ''), archivo: h.replace('/', '-') + '.html' };
+});
 export const personas = (n) => `${n} ${String(n) === '1' ? 'persona' : 'personas'}`;
 // 5493424449203 se muestra como +54 9 342 444-9203; otros países, tal cual.
 export const mostrarTelefono = (n) => {

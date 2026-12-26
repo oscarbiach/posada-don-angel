@@ -153,29 +153,81 @@ main > .dia {
   display: grid;
   gap: var(--e5);
 }
-.somos > div {
+.elegir-cuarto > p {
+  font-weight: 650;
+}
+.somos {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e2) var(--e4);
+  margin-top: var(--e5);
+}
+.somos label {
+  font-weight: 650;
+}
+.somos select {
+  min-height: 3rem;
+  padding: 0 var(--e4);
+  border: 1px solid #ffffff66;
+  border-radius: var(--radio);
+  background: var(--noche);
+  color: #fff;
+}
+.somos p {
+  flex: 1 1 18rem;
+  min-height: 1.6em;
+  color: #e6dfd2;
+}
+/* Los números de las puertas, del 1 al 9 */
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 3.25rem));
   gap: var(--e2);
   margin-top: var(--e2);
 }
-.somos button {
-  min-width: 3rem;
+.numeros a {
+  display: grid;
+  place-content: center;
   min-height: 3rem;
-  border: 1px solid #ffffff66;
-  border-radius: 99px;
-  background: none;
+  border: 1px solid currentColor;
+  border-radius: var(--radio);
+  color: inherit;
+  font: 700 1.25rem var(--fuente-titulo);
+  text-decoration: none;
+}
+.numeros a[hidden] {
+  display: none;
+}
+.numeros a[aria-current] {
+  border-color: var(--vino);
+  background: var(--vino);
   color: #fff;
-  font-weight: 650;
 }
-.somos button[aria-pressed='true'] {
-  background: #fff;
-  color: var(--noche);
+@media (hover: hover) {
+  .numeros a:not([aria-current]):hover {
+    background: #fff;
+    color: var(--noche);
+  }
 }
-.somos p {
-  min-height: 1.6em;
-  margin-top: var(--e2);
-  color: #e6dfd2;
+.hab .numeros {
+  margin-block: var(--e3) var(--e4);
+}
+.acceso {
+  justify-self: start;
+  width: fit-content;
+  padding: var(--e1) var(--e3);
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.hab .acceso {
+  margin-top: var(--e3);
+}
+.acceso:empty,
+.hab-resumen:empty {
+  display: none;
 }
 .cuartos {
   position: relative;
@@ -643,7 +695,7 @@ th {
     background: var(--piedra-2);
   }
 }
-@media (max-width: 759px) {
+@media (max-width: 1099px) {
   .menu {
     display: block;
   }
@@ -663,9 +715,12 @@ th {
     opacity: 1;
     transform: none;
   }
-  .cabecera nav a {
+  .cabecera nav a,
+  .nav-cuartos summary {
     font-size: 1.2rem;
   }
+}
+@media (max-width: 759px) {
   main > section {
     padding-block: var(--e7);
   }
@@ -1389,7 +1444,15 @@ div.articulo {
   max-height: 32rem;
 }
 .planos {
-  grid-template-columns: minmax(0, 30rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.planos li:only-child {
+  max-width: 30rem;
+}
+.planos span {
+  display: block;
+  padding-top: var(--e2);
+  font-weight: 650;
 }
 .planos img {
   aspect-ratio: auto;
@@ -1924,4 +1987,322 @@ html:not(.con-js) .mapa {
     left: auto;
     right: 1.4rem;
   }
+}
+
+/* Menú de habitaciones de la cabecera */
+.nav-cuartos {
+  position: relative;
+  border: 0;
+}
+.nav-cuartos summary {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+  min-height: 2.75rem;
+  padding: 0 var(--e3);
+  color: #f0ece3;
+  font-weight: 400;
+  list-style: none;
+}
+.nav-cuartos summary::-webkit-details-marker {
+  display: none;
+}
+.nav-cuartos summary::after {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: translateY(-2px) rotate(45deg);
+}
+.cabecera .numeros a {
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0;
+  border: 1px solid #ffffff66;
+}
+@media (min-width: 1100px) {
+  .nav-cuartos[open]::details-content {
+    overflow: visible;
+  }
+  .nav-cuartos .numeros {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 3;
+    grid-template-columns: repeat(3, 3.5rem);
+    width: max-content;
+    margin: var(--e2) 0 0;
+    padding: var(--e4);
+    border-radius: var(--radio);
+    background: var(--noche);
+    box-shadow: var(--sombra);
+  }
+  .nav-cuartos .ver-todas {
+    display: none;
+  }
+}
+@media (max-width: 1099px) {
+  .nav-cuartos .numeros {
+    padding: 0 var(--e3);
+  }
+}
+
+/* Horarios: lo que nos diferencia, bien a la vista */
+main > .horarios {
+  padding-block: var(--e6);
+  background: #fdf1da;
+}
+.horarios > div {
+  display: grid;
+  gap: var(--e5);
+}
+.horarios-horas {
+  display: flex;
+  gap: var(--e6);
+}
+.horarios-horas p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.horarios-horas b {
+  display: block;
+  color: var(--vino);
+  font: 700 clamp(2.4rem, 1.8rem + 2.4vw, 3.6rem) / 1 var(--fuente-titulo);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.horarios h2 {
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem);
+  margin-bottom: var(--e2);
+}
+.horarios p {
+  max-width: 78ch;
+}
+.recuadro {
+  margin-top: var(--e5);
+  padding: var(--e4) var(--e5);
+  border-radius: var(--radio-grande);
+  background: #fdf1da;
+}
+.recuadro h3 {
+  margin-bottom: var(--e2);
+  font-size: 1.25rem;
+}
+.horario-corto {
+  margin-bottom: var(--e4);
+}
+@media (min-width: 900px) {
+  .horarios > div {
+    grid-template-columns: auto 1fr;
+    gap: var(--e7);
+    align-items: center;
+  }
+}
+main > .el-lugar {
+  padding-top: 0;
+}
+
+/* Fotos que abren una galería */
+.abrir-album {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio);
+  background: none;
+  overflow: hidden;
+}
+.ver-fotos {
+  position: absolute;
+  right: var(--e3);
+  bottom: var(--e3);
+  padding: var(--e2) var(--e3);
+  border-radius: var(--radio);
+  background: #17130fd9;
+  color: #fff;
+  font-weight: 650;
+}
+
+/* Medio ambiente */
+.ambiente {
+  background: var(--pino);
+  color: #fff;
+}
+.ambiente svg {
+  width: 3.5rem;
+  margin-bottom: var(--e3);
+  fill: none;
+  stroke: #cfe5c2;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ambiente p {
+  font-size: 1.15rem;
+}
+.ambiente .boton {
+  width: fit-content;
+  margin-top: var(--e5);
+}
+
+/* Opiniones, sugerencias y consulta completa */
+.sugerencias {
+  margin-block: var(--e7);
+}
+.opinar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--e3);
+  max-width: 44rem;
+}
+.borde {
+  border: 1px solid var(--piedra-4);
+  background: #fff;
+  color: var(--noche);
+}
+.sugerencias form {
+  max-width: 44rem;
+  padding-block: var(--e3) var(--e5);
+}
+.dato {
+  display: grid;
+  gap: var(--e1);
+  align-content: start;
+  min-width: 0;
+}
+.dato label {
+  display: block;
+}
+.dato small {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+.dato p,
+.formulario p {
+  margin: 0;
+}
+.dato-error,
+.formulario .error {
+  color: var(--vino);
+  font-weight: 650;
+}
+.dato-error:empty,
+.aviso-menores:empty,
+.formulario .error:empty {
+  display: none;
+}
+.dato.mal input,
+.dato.mal textarea {
+  border: 2px solid var(--vino);
+  background: #fdeeee;
+}
+.formulario fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--e3) var(--e4);
+  min-width: 0;
+  margin: 0;
+  padding: var(--e4);
+  border: 1px solid var(--piedra-3);
+  border-radius: var(--radio);
+}
+.formulario legend {
+  padding: 0 var(--e2);
+  font-weight: 650;
+}
+.opciones label {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+  min-height: 2.75rem;
+  font-weight: 400;
+}
+.opciones label:last-child:nth-child(even) {
+  grid-column: 1 / -1;
+}
+.formulario input[type='checkbox'] {
+  flex: none;
+  width: 1.4rem;
+  min-height: 1.4rem;
+  accent-color: var(--vino);
+}
+.total-huespedes {
+  font-weight: 650;
+}
+.aviso-menores {
+  color: #8a4b00;
+  font-weight: 650;
+}
+.trampa {
+  position: absolute;
+  left: -9999px;
+}
+.privacidad {
+  color: var(--texto-suave);
+}
+.enviado {
+  align-self: start;
+  padding: var(--e5);
+  border-radius: var(--radio-grande);
+  background: #e6f1e4;
+}
+.enviado .boton {
+  margin-top: var(--e4);
+}
+@media (max-width: 480px) {
+  .opciones {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Lugares para comer */
+.comidas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--e3);
+  margin-block: var(--e4);
+}
+.comidas li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e1);
+  padding: var(--e4);
+  border: 1px solid var(--piedra-2);
+  border-radius: var(--radio);
+  background: var(--piedra-1);
+}
+.comidas b {
+  font: 700 1.2rem/1.25 var(--fuente-titulo);
+}
+.comidas p {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--e2);
+  margin: auto 0 0;
+  padding-top: var(--e2);
+}
+.comidas .numero {
+  grid-column: 1 / -1;
+  font-variant-numeric: tabular-nums;
+}
+.comidas .boton {
+  min-height: 2.75rem;
+  padding: 0 var(--e3);
+}
+.comidas .boton:last-child:nth-child(2) {
+  grid-column: 1 / -1;
+}
+.comidas svg {
+  width: 1.2rem;
+  margin-right: var(--e2);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+[data-fotos-nuevas][hidden] {
+  display: none;
 }

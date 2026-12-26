@@ -10,6 +10,7 @@ import { vistaVincular } from './numeros/vincular.js';
 import { vistaNumeros, vistaPlanilla } from './numeros/vistas.js';
 import { vistaDespensa } from './despensa/vistas.js';
 import { vistaWeb } from './web/vistas.js';
+import { contarNuevas, vistaConsultas } from './consultas/vistas.js';
 import { vistaDatos } from './datos/vistas.js';
 import { vistaFechas } from './fechas/vistas.js';
 import { vistaRepetidas } from './huespedes/repetidas.js';
@@ -39,6 +40,7 @@ const SECCIONES = [
   ['#/', 'Inicio', 'inicio', vistaTablero],
   ['#/huespedes', 'Huéspedes', 'huespedes', vistaHuespedes],
   ['#/ocupacion', 'Ocupación', 'ocupacion', vistaCalendario],
+  ['#/consultas', 'Consultas', 'mensaje', vistaConsultas],
   ['#/alertas', 'Alertas', 'alertas', vistaAlertas],
   ['#/despensa', 'Despensa', 'despensa', vistaDespensa],
   ['#/numeros', 'Números', 'numeros', vistaNumeros],
@@ -90,18 +92,26 @@ function pantallaIngreso() {
   );
 }
 
-async function contarAlertas() {
+async function contar(selector, que, pedir) {
   try {
-    const n = (await leerAlertas('?tipo=neq.completar&select=clave')).length,
-      m = document.querySelector('.cuenta-alertas');
+    const n = await pedir(),
+      m = document.querySelector(selector);
     if (m) {
       m.hidden = !n;
       m.textContent = n > 99 ? '99+' : String(n);
-      m.setAttribute('aria-label', `${n} alertas`);
+      m.setAttribute('aria-label', `${n} ${que}`);
     }
   } catch {
     /* la cuenta es solo una ayuda */
   }
+}
+function contarAlertas() {
+  contar(
+    '.cuenta-alertas:not(.cuenta-consultas)',
+    'alertas',
+    async () => (await leerAlertas('?tipo=neq.completar&select=clave')).length,
+  );
+  contar('.cuenta-consultas', 'consultas sin responder', contarNuevas);
 }
 
 // Barra lateral: se achica a una franja de iconos y recuerda la elección en esta computadora. También con Ctrl + B.
@@ -181,7 +191,15 @@ function marco(seccion) {
     el(
       'nav',
       { 'aria-label': 'Secciones' },
-      SECCIONES.map(([h, t, i]) => enlace(h, t, i, i === 'alertas' && el('b', { clase: 'cuenta-alertas', hidden: true }))),
+      SECCIONES.map(([h, t, i]) =>
+        enlace(
+          h,
+          t,
+          i,
+          (i === 'alertas' || i === 'mensaje') &&
+            el('b', { clase: `cuenta-alertas ${i === 'mensaje' ? 'cuenta-consultas' : ''}`, hidden: true }),
+        ),
+      ),
     ),
     el(
       'div',
