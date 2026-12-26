@@ -1,22 +1,22 @@
 // Ficha del huésped: arriba lo que hay que saber al atenderlo; abajo, toda la historia.
-import { ejecutar, leer, modificar } from '../nucleo/api.js';
-import { enlaceWhatsApp, fecha, hoy, noches, nombreCompleto, soloDigitos } from '../nucleo/formato.js';
-import { icono } from '../nucleo/iconos.js';
-import { avisar, el, poner } from '../nucleo/interfaz.js';
-import { MESES, pesos } from '../numeros/calculos.js';
-import { avisoFicha, leerAlertas } from '../alertas/vistas.js';
-import { TIPOS, frecuencia } from '../alertas/textos.js';
-import { debe, otraTemporada, pagado, senal, temporada } from '../estadias/estados.js';
-import { editarEstadia } from '../estadias/formulario.js';
-import { etiqueta } from '../estadias/vistas.js';
-import { editarGustos, editarHuesped } from './editar.js';
-import { leerParientes, panelFamilia } from './familia.js';
-import { gustos, resumenFamilia } from './parentesco.js';
-import { sueleComprar } from '../despensa/movimientos.js';
-import { avatar, insignias, lugar } from './insignias.js';
-import { tarjetaViaje } from '../viaje/vistas.js';
-import { cargarContacto, SIN_NOMBRE } from './contacto.js';
-import { elegirHuesped } from './selector.js';
+import { ejecutar, leer, modificar } from '../nucleo/api.js?v=bc03ecee';
+import { enlaceWhatsApp, fecha, hoy, noches, nombreCompleto, soloDigitos } from '../nucleo/formato.js?v=bc03ecee';
+import { icono } from '../nucleo/iconos.js?v=bc03ecee';
+import { avisar, el, poner } from '../nucleo/interfaz.js?v=bc03ecee';
+import { MESES, pesos } from '../numeros/calculos.js?v=bc03ecee';
+import { avisoFicha, leerAlertas } from '../alertas/vistas.js?v=bc03ecee';
+import { TIPOS, frecuencia } from '../alertas/textos.js?v=bc03ecee';
+import { debe, otraTemporada, pagado, senal, temporada } from '../estadias/estados.js?v=bc03ecee';
+import { editarEstadia } from '../estadias/formulario.js?v=bc03ecee';
+import { etiqueta } from '../estadias/vistas.js?v=bc03ecee';
+import { editarGustos, editarHuesped } from './editar.js?v=bc03ecee';
+import { leerParientes, panelFamilia } from './familia.js?v=bc03ecee';
+import { gustos, resumenFamilia } from './parentesco.js?v=bc03ecee';
+import { sueleComprar } from '../despensa/movimientos.js?v=bc03ecee';
+import { avatar, insignias, lugar } from './insignias.js?v=bc03ecee';
+import { tarjetaViaje } from '../viaje/vistas.js?v=bc03ecee';
+import { cargarContacto, SIN_NOMBRE } from './contacto.js?v=bc03ecee';
+import { elegirHuesped } from './selector.js?v=bc03ecee';
 
 const dato = (t, v) => v && el('div', {}, el('dt', {}, t), el('dd', {}, v));
 const cumple = (h) => {

@@ -1,8 +1,8 @@
 // Lleva todo el CRM a un Excel, con una hoja por tema.
-import { ejecutar, leer, leerTodo } from '../nucleo/api.js';
-import { hoy, nombreCompleto } from '../nucleo/formato.js';
-import { MESES } from '../numeros/calculos.js';
-import { SENALES, senal } from '../estadias/estados.js';
+import { ejecutar, leer, leerTodo } from '../nucleo/api.js?v=bc03ecee';
+import { hoy, nombreCompleto } from '../nucleo/formato.js?v=bc03ecee';
+import { MESES } from '../numeros/calculos.js?v=bc03ecee';
+import { SENALES, senal } from '../estadias/estados.js?v=bc03ecee';
 
 const dia = (iso) => (iso ? new Date(iso.slice(0, 10) + 'T00:00:00Z') : null),
   n = (v) => (v == null ? null : Number(v)),
@@ -240,7 +240,7 @@ export async function exportarExcel(avance) {
     'tarifas',
   ];
   const [X, resumen, anual, ...l] = await Promise.all([
-    import('../../recursos/xlsx.js'),
+    import('../../recursos/xlsx.js?v=bc03ecee'),
     resumenes(),
     ejecutar('resumen_anual', {}),
     ...tablas.map(leerTodo),

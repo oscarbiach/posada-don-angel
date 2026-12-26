@@ -1,5 +1,5 @@
 // «Cómo se usa»: lo que se hace todos los días, en pasos cortos. Cada tema lleva a su sección.
-import { el, poner } from './interfaz.js';
+import { el, poner } from './interfaz.js?v=bc03ecee';
 
 const TEMAS = [
   [

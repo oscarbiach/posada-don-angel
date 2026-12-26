@@ -1,7 +1,7 @@
 // Mapa en relieve de los paseos. Al llegar, las sierras se levantan y se trazan los caminos; al elegir un lugar, un punto hace el viaje.
-import { crearCamara } from './camara.js';
-import { seMueve } from './animaciones.js';
-import { cargarGsap } from './escena.js';
+import { crearCamara } from './camara.js?v=bc03ecee';
+import { seMueve } from './animaciones.js?v=bc03ecee';
+import { cargarGsap } from './escena.js?v=bc03ecee';
 export const MAPA = { sierras: 1.3, escalon: 0.02, camino: 1.4, viaje: 1.8 };
 
 export function mapa(m) {
@@ -124,8 +124,14 @@ export function mapa(m) {
         volar(elegido);
       }
     });
+    // En el celular, esconder la barra del navegador también cuenta como cambio de tamaño: solo importa el ancho.
+    let ancho = innerWidth,
+      espera;
     addEventListener('resize', () => {
-      if (m.dataset.zoom === 'cerca') volar(elegido);
+      if (innerWidth === ancho) return;
+      ancho = innerWidth;
+      clearTimeout(espera);
+      espera = setTimeout(() => m.dataset.zoom === 'cerca' && volar(elegido), 200);
     });
     elegir(puntos[0].dataset.lugar, false);
     if (!gsap) {

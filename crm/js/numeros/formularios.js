@@ -1,7 +1,7 @@
-import { crear, modificar } from '../nucleo/api.js';
-import { hoy } from '../nucleo/formato.js';
-import { ErrorDeCampo, abrirFormulario, avisar, el } from '../nucleo/interfaz.js';
-import { MESES, escribirMonto, leerMonto } from './calculos.js';
+import { crear, modificar } from '../nucleo/api.js?v=bc03ecee';
+import { hoy } from '../nucleo/formato.js?v=bc03ecee';
+import { ErrorDeCampo, abrirFormulario, avisar, el } from '../nucleo/interfaz.js?v=bc03ecee';
+import { MESES, escribirMonto, leerMonto, pesos } from './calculos.js?v=bc03ecee';
 
 const monto = (d, clave) => leerMonto(d[clave]) ?? 0;
 const archivar = (tabla, m) => (cerrar) =>
@@ -30,6 +30,37 @@ const periodo = (d) => {
 };
 const fechaDe = (m) => m.fecha || `${m.anio}-${String(m.mes || 12).padStart(2, '0')}-01`;
 
+// Un toque completa la seña o lo que falta. Se puede corregir a mano.
+const SENA = 25;
+const montosRapidos = ({ total, pagado }, ayudas) =>
+  el(
+    'div',
+    { clase: 'extra' },
+    el(
+      'p',
+      { clase: 'resumen-cobro' },
+      `Total acordado: ${pesos(total)}`,
+      pagado > 0 && ` · cobrado: ${pesos(pagado)}`,
+      total > pagado && el('b', {}, ` · falta ${pesos(total - pagado)}`),
+    ),
+    el(
+      'div',
+      { clase: 'acciones' },
+      [
+        !pagado && [`Seña ${SENA} %`, Math.round((total * SENA) / 100)],
+        total > pagado && [pagado ? 'Lo que falta' : 'Todo', total - pagado],
+      ]
+        .filter(Boolean)
+        .map(([t, v]) =>
+          el(
+            'button',
+            { clase: 'boton chico', type: 'button', onclick: () => ayudas.poner('cobrado', escribirMonto(v)) },
+            `${t}: ${pesos(v)}`,
+          ),
+        ),
+    ),
+  );
+
 export const editarIngreso = (m, inicial = {}) =>
   abrirFormulario({
     titulo: m ? 'Editar ingreso' : 'Cargar ingreso',
@@ -48,7 +79,7 @@ export const editarIngreso = (m, inicial = {}) =>
         ],
       },
     ],
-    extra: archivar('ingresos', m),
+    extra: (cerrar, ayudas) => [inicial.total > 0 && montosRapidos(inicial, ayudas), archivar('ingresos', m)?.(cerrar, ayudas)],
     alGuardar: (d) => {
       const datos = {
         ...d,

@@ -1,6 +1,6 @@
 // Portada: al deslizar cae la tarde. El título baja como el sol y se esconde detrás de las sierras.
 // Usa GSAP (recursos/gsap.min.js), que se descarga solo si la web se anima (ver movimiento.js). Sin GSAP queda la foto de día, quieta.
-import { seMueve } from './animaciones.js';
+import { seMueve } from './animaciones.js?v=bc03ecee';
 export const ESCENA = {
   titulo: [0, 0.5],
   cielo: [0.14, 0.5],
@@ -17,6 +17,7 @@ const guion = (nombre) =>
   new Promise((si, no) => {
     const s = document.createElement('script');
     s.src = new URL(`../recursos/${nombre}`, import.meta.url);
+    s.async = false; // bajan a la vez y corren en orden
     s.onload = si;
     s.onerror = no;
     document.head.append(s);
@@ -24,12 +25,10 @@ const guion = (nombre) =>
 
 let pedido; // GSAP se pide una sola vez, la primera que hace falta
 export const cargarGsap = () =>
-  (pedido ??= guion('gsap.min.js')
-    .then(() => guion('ScrollTrigger.min.js'))
-    .then(() => {
-      window.gsap.registerPlugin(window.ScrollTrigger);
-      return window.gsap;
-    }));
+  (pedido ??= Promise.all([guion('gsap.min.js'), guion('ScrollTrigger.min.js')]).then(() => {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    return window.gsap;
+  }));
 
 export async function escena(p) {
   if (!seMueve()) {

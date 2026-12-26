@@ -1,5 +1,5 @@
 // Aplica en la página los contenidos guardados desde el panel. Si no hay cambios o falla la conexión, queda el contenido original.
-import { CLAVE_PUBLICABLE, URL_BASE } from './configuracion.js';
+import { CLAVE_PUBLICABLE, URL_BASE } from './configuracion.js?v=bc03ecee';
 import {
   completar,
   leerComidas,
@@ -11,7 +11,7 @@ import {
   textoDe,
   urlFoto,
   valorDe,
-} from './contenidos-web.js';
+} from './contenidos-web.js?v=bc03ecee';
 
 // Corta un pedido que tarda demasiado. AbortSignal.timeout no existe en iPhone con iOS 15.
 export const plazo = (ms) => {

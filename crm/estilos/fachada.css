@@ -6,7 +6,8 @@
   gap: clamp(3.5rem, 7vw, 6.5rem);
   padding: var(--e5) var(--e5) var(--e4);
   border-radius: var(--radio-grande);
-  background: linear-gradient(var(--arriba), var(--abajo) 74%);
+  /* Un velo arriba para que el título se lea también con el cielo claro del mediodía */
+  background: linear-gradient(#0b183373, #0b183326 30%, transparent 55%), linear-gradient(var(--arriba), var(--abajo) 74%);
   overflow: hidden;
 }
 .fachada-cabeza {

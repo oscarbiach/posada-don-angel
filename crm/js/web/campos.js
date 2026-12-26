@@ -1,6 +1,6 @@
-import { subirFoto } from '../nucleo/api.js';
-import { el } from '../nucleo/interfaz.js';
-import { renglones, urlFoto } from '../../../compartido/contenidos-web.js';
+import { subirFoto } from '../nucleo/api.js?v=bc03ecee';
+import { el } from '../nucleo/interfaz.js?v=bc03ecee';
+import { renglones, urlFoto } from '../../../compartido/contenidos-web.js?v=bc03ecee';
 
 const LADO = 1800;
 const ver = (v) => (v.startsWith('https:') ? v : '../' + v);
@@ -41,10 +41,10 @@ export function campoFotos(comunes, valor, varias) {
           'li',
           {},
           el('img', { src: ver(f), alt: `Foto ${i + 1}`, loading: 'lazy' }),
-          varias &&
-            el(
-              'div',
-              {},
+          el(
+            'div',
+            {},
+            varias &&
               el(
                 'button',
                 {
@@ -56,19 +56,20 @@ export function campoFotos(comunes, valor, varias) {
                 },
                 '←',
               ),
-              el(
-                'button',
-                {
-                  type: 'button',
-                  clase: 'enlace',
-                  'aria-label': `Quitar la foto ${i + 1}`,
-                  onclick: () => {
-                    fotos.splice(i, 1);
-                    pintar();
-                  },
+            el(
+              'button',
+              {
+                type: 'button',
+                clase: 'enlace',
+                'aria-label': `Quitar la foto ${i + 1}`,
+                onclick: () => {
+                  fotos.splice(i, 1);
+                  pintar();
                 },
-                'Quitar',
-              ),
+              },
+              'Quitar',
+            ),
+            varias &&
               el(
                 'button',
                 {
@@ -80,7 +81,7 @@ export function campoFotos(comunes, valor, varias) {
                 },
                 '→',
               ),
-            ),
+          ),
         ),
       ),
     );

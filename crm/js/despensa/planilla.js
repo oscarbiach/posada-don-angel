@@ -1,8 +1,8 @@
 // Una sola pantalla para anotar cantidades: vender, comprar, contar la heladera o armar un pedido. Se toca + o se escribe el número.
-import { hoy, nombreCompleto } from '../nucleo/formato.js';
-import { avisar, el } from '../nucleo/interfaz.js';
-import { pesos } from '../numeros/calculos.js';
-import { porRubro } from './calculos.js';
+import { hoy, nombreCompleto } from '../nucleo/formato.js?v=bc03ecee';
+import { avisar, el } from '../nucleo/interfaz.js?v=bc03ecee';
+import { pesos } from '../numeros/calculos.js?v=bc03ecee';
+import { porRubro } from './calculos.js?v=bc03ecee';
 
 // importe(p, n): cuánto suma cada renglón. ceros: un 0 escrito también cuenta (para el conteo). pie: botones extra.
 export function planillaCantidades({

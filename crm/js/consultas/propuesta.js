@@ -1,11 +1,11 @@
 // Generador de propuestas: hace las cuentas y escribe el mail tipo. No manda nada: se copia, se revisa y lo mandan los dueños.
-import { crear, leer, modificar } from '../nucleo/api.js';
-import { enlaceWhatsApp, noches } from '../nucleo/formato.js';
-import { abrirFormulario, avisar, el } from '../nucleo/interfaz.js';
-import { leerHabitaciones } from '../estadias/formulario.js';
-import { leerMonto, pesos } from '../numeros/calculos.js';
-import { ESCALERA, TEXTO_FIJO, calcular, redactar, sugerir } from './calculos.js';
-import { leerTarifas } from './tarifas.js';
+import { crear, leer, modificar } from '../nucleo/api.js?v=bc03ecee';
+import { enlaceWhatsApp, noches } from '../nucleo/formato.js?v=bc03ecee';
+import { abrirFormulario, avisar, el } from '../nucleo/interfaz.js?v=bc03ecee';
+import { leerHabitaciones } from '../estadias/formulario.js?v=bc03ecee';
+import { leerMonto, pesos } from '../numeros/calculos.js?v=bc03ecee';
+import { ESCALERA, TEXTO_FIJO, calcular, redactar, sugerir } from './calculos.js?v=bc03ecee';
+import { leerTarifas } from './tarifas.js?v=bc03ecee';
 
 export async function ocupadasEntre(ingreso, egreso) {
   if (!ingreso || !egreso || egreso <= ingreso) return new Set();

@@ -1,5 +1,5 @@
-import { escribirMonto, leerMonto } from '../numeros/calculos.js';
-import { errorNacimiento, escribirNacimiento, leerNacimiento, ponerBarras } from './validaciones.js';
+import { escribirMonto, leerMonto } from '../numeros/calculos.js?v=bc03ecee';
+import { errorNacimiento, escribirNacimiento, leerNacimiento, ponerBarras } from './validaciones.js?v=bc03ecee';
 
 export function el(etiqueta, atributos = {}, ...hijos) {
   const n = document.createElement(etiqueta);
@@ -14,6 +14,11 @@ export function el(etiqueta, atributos = {}, ...hijos) {
   return n;
 }
 
+// Cada vez que una pantalla se vuelve a pedir toma un número: con internet lento, la respuesta vieja no pisa a la nueva.
+export function turno(raiz) {
+  const mio = (raiz.dataset.turno = String(+(raiz.dataset.turno || 0) + 1));
+  return () => raiz.dataset.turno === mio;
+}
 // Reemplaza el contenido ignorando vacíos (null, false), que el navegador escribiría como texto.
 export const poner = (raiz, ...hijos) => raiz.replaceChildren(...hijos.flat(Infinity).filter((h) => h != null && h !== false));
 
@@ -250,7 +255,8 @@ export function abrirFormulario({
           const { c } = i,
             valor = v[c.clave];
           let e = errorBasico(i);
-          if (!e && !valor && c.requerido) e = c.falta || 'Completá este dato.';
+          if (!e && !valor && (typeof c.requerido === 'function' ? c.requerido(v) : c.requerido))
+            e = c.falta || 'Completá este dato.';
           // Un dato viejo que nadie tocó no frena el guardado.
           if (!e && valor && valor !== inicial[c.clave]) e = c.validar?.(valor, v);
           if ((e ||= externos[c.clave])) r[c.clave] = e;

@@ -1,6 +1,6 @@
 // Lista de precios de la página de bebidas. Los precios se cargan una sola vez, en Despensa, dentro del sistema.
-import { plazo } from './ajustes.js';
-import { CLAVE_PUBLICABLE, URL_BASE } from './configuracion.js';
+import { plazo } from './ajustes.js?v=bc03ecee';
+import { CLAVE_PUBLICABLE, URL_BASE } from './configuracion.js?v=bc03ecee';
 
 const pesos = (n) => '$ ' + Math.round(n).toLocaleString('es-AR');
 const nodo = (etiqueta, ...hijos) => {

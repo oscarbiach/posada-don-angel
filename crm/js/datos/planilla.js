@@ -13,6 +13,7 @@ export function leerCalendarios(X, w) {
     sueltos = [],
     bloques = [];
   for (const hoja of w.SheetNames.filter((n) => /^R\d\d$/.test(n))) {
+    if (!w.Sheets[hoja]?.['!ref']) continue; // hoja creada pero vacía
     const s = w.Sheets[hoja],
       rg = X.utils.decode_range(s['!ref']),
       usadas = new Set(),

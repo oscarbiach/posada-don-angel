@@ -1,7 +1,7 @@
-import { crear, leer, modificar } from '../nucleo/api.js';
-import { ErrorDeCampo, abrirFormulario, el, poner } from '../nucleo/interfaz.js';
-import { GRUPOS, leerPreguntas, renglones, urlFoto } from '../../../compartido/contenidos-web.js';
-import { campoFotos } from './campos.js';
+import { crear, leer, modificar } from '../nucleo/api.js?v=bc03ecee';
+import { ErrorDeCampo, abrirFormulario, el, poner } from '../nucleo/interfaz.js?v=bc03ecee';
+import { GRUPOS, leerPreguntas, renglones, urlFoto } from '../../../compartido/contenidos-web.js?v=bc03ecee';
+import { campoFotos } from './campos.js?v=bc03ecee';
 
 const revisar = {
   whatsapp: [/^\d{10,15}$/, 'El WhatsApp va solo con números, con 54 9 adelante.'],

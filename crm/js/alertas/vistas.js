@@ -1,8 +1,8 @@
-import { crear, ejecutar, leer, modificar } from '../nucleo/api.js';
-import { enlaceWhatsApp, hoy, sumarDias } from '../nucleo/formato.js';
-import { icono } from '../nucleo/iconos.js';
-import { avisar, el, poner } from '../nucleo/interfaz.js';
-import { TIPOS, describir, mensaje } from './textos.js';
+import { crear, ejecutar, leer, modificar } from '../nucleo/api.js?v=bc03ecee';
+import { enlaceWhatsApp, hoy, sumarDias } from '../nucleo/formato.js?v=bc03ecee';
+import { icono } from '../nucleo/iconos.js?v=bc03ecee';
+import { avisar, el, poner } from '../nucleo/interfaz.js?v=bc03ecee';
+import { TIPOS, describir, mensaje } from './textos.js?v=bc03ecee';
 
 export const leerAlertas = (filtro = '') => ejecutar('alertas' + filtro, { dia: hoy() });
 
@@ -51,12 +51,14 @@ export function avisoFicha(a, alCambiar) {
       {
         clase: 'boton chico',
         onclick: async (ev) => {
-          ev.currentTarget.disabled = true;
+          const b = ev.currentTarget;
+          b.disabled = true;
           try {
             await marcar(a, 'hecho', 0, 'Listo, no vuelve a aparecer', alCambiar);
             alCambiar();
           } catch (e) {
             avisar(e.message, true);
+            b.disabled = false;
           }
         },
       },

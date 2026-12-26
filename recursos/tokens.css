@@ -99,10 +99,11 @@ a {
   outline: 3px solid var(--rio);
   outline-offset: 2px;
 }
+/* Quien pidió menos movimiento lo tiene, salvo que en la web haya tocado «Ver con animaciones» */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  :root:not(.con-movimiento) *,
+  :root:not(.con-movimiento) *::before,
+  :root:not(.con-movimiento) *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;

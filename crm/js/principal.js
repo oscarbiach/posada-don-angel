@@ -1,25 +1,25 @@
-import { haySesion, ingresar, salir, tomarRecuperacion } from './nucleo/api.js';
-import { abrirCambioDeClave, abrirClaveNueva, botonOlvide } from './nucleo/clave.js';
-import { avisar, el, poner } from './nucleo/interfaz.js';
-import { icono } from './nucleo/iconos.js';
-import { parejo } from '../../compartido/parejo.js';
-import { leerAlertas, vistaAlertas } from './alertas/vistas.js';
-import { vistaFicha } from './huespedes/ficha.js';
-import { vistaHuespedes } from './huespedes/lista.js';
-import { vistaTablero } from './tablero/vistas.js';
-import { vistaVincular } from './numeros/vincular.js';
-import { vistaNumeros, vistaPlanilla } from './numeros/vistas.js';
-import { vistaDespensa } from './despensa/vistas.js';
-import { vistaWeb } from './web/vistas.js';
-import { contarNuevas, vistaConsultas } from './consultas/vistas.js';
-import { vistaDatos } from './datos/vistas.js';
-import { vistaFechas } from './fechas/vistas.js';
-import { vistaRepetidas } from './huespedes/repetidas.js';
-import { nuevaReserva, verFecha, vistaCalendario } from './estadias/vistas.js';
-import { cargarColores } from './estadias/colores.js';
-import { vistaAyuda } from './nucleo/ayuda.js';
-import { abrirBuscador } from './nucleo/buscador.js';
-import { vistaOrigenes } from './viaje/vistas.js';
+import { haySesion, ingresar, salir, tomarRecuperacion } from './nucleo/api.js?v=bc03ecee';
+import { abrirCambioDeClave, abrirClaveNueva, botonOlvide } from './nucleo/clave.js?v=bc03ecee';
+import { avisar, el, poner } from './nucleo/interfaz.js?v=bc03ecee';
+import { icono } from './nucleo/iconos.js?v=bc03ecee';
+import { parejo } from '../../compartido/parejo.js?v=bc03ecee';
+import { leerAlertas, vistaAlertas } from './alertas/vistas.js?v=bc03ecee';
+import { vistaFicha } from './huespedes/ficha.js?v=bc03ecee';
+import { vistaHuespedes } from './huespedes/lista.js?v=bc03ecee';
+import { vistaTablero } from './tablero/vistas.js?v=bc03ecee';
+import { vistaVincular } from './numeros/vincular.js?v=bc03ecee';
+import { vistaNumeros, vistaPlanilla } from './numeros/vistas.js?v=bc03ecee';
+import { vistaDespensa } from './despensa/vistas.js?v=bc03ecee';
+import { vistaWeb } from './web/vistas.js?v=bc03ecee';
+import { contarNuevas, vistaConsultas } from './consultas/vistas.js?v=bc03ecee';
+import { vistaDatos } from './datos/vistas.js?v=bc03ecee';
+import { vistaFechas } from './fechas/vistas.js?v=bc03ecee';
+import { vistaRepetidas } from './huespedes/repetidas.js?v=bc03ecee';
+import { nuevaReserva, verFecha, vistaCalendario } from './estadias/vistas.js?v=bc03ecee';
+import { cargarColores } from './estadias/colores.js?v=bc03ecee';
+import { vistaAyuda } from './nucleo/ayuda.js?v=bc03ecee';
+import { abrirBuscador } from './nucleo/buscador.js?v=bc03ecee';
+import { vistaOrigenes } from './viaje/vistas.js?v=bc03ecee';
 
 const app = document.getElementById('app');
 // Nadie puede mostrar el sistema dentro de otra página para robar toques o claves.
@@ -73,6 +73,7 @@ function pantallaIngreso() {
           onsubmit: async (e) => {
             e.preventDefault();
             boton.disabled = true;
+            boton.textContent = 'Ingresando…';
             error.textContent = '';
             try {
               await ingresar(correo.value.trim(), clave.value);
@@ -80,6 +81,7 @@ function pantallaIngreso() {
             } catch (x) {
               error.textContent = x.message;
               boton.disabled = false;
+              boton.textContent = 'Ingresar';
             }
           },
         },
@@ -255,6 +257,11 @@ addEventListener('keydown', (e) => {
 addEventListener('hashchange', mostrar);
 addEventListener('sesion-cerrada', mostrar);
 addEventListener('alertas-cambiaron', contarAlertas);
+// Una pantalla que se refresca sola y falla lo dice, en vez de quedar como si nada.
+addEventListener('unhandledrejection', (e) => {
+  if (!haySesion() || !(e.reason instanceof Error)) return;
+  avisar(e.reason.message, true);
+});
 const vuelta = tomarRecuperacion();
 mostrar();
 if (vuelta === 'nueva') abrirClaveNueva();

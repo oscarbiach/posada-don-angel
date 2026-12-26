@@ -1,8 +1,8 @@
-import { crear, leer, modificar } from '../nucleo/api.js';
-import { nombreCompleto } from '../nucleo/formato.js';
-import { abrirFormulario } from '../nucleo/interfaz.js';
-import { deIso, escribirNacimiento, isoNacimiento, leerNacimiento } from '../nucleo/validaciones.js';
-import { camposGustos, gruposAcompanante, gruposHuesped } from './campos.js';
+import { crear, leer, modificar } from '../nucleo/api.js?v=bc03ecee';
+import { nombreCompleto } from '../nucleo/formato.js?v=bc03ecee';
+import { abrirFormulario } from '../nucleo/interfaz.js?v=bc03ecee';
+import { deIso, escribirNacimiento, isoNacimiento, leerNacimiento } from '../nucleo/validaciones.js?v=bc03ecee';
+import { camposGustos, gruposAcompanante, gruposHuesped } from './campos.js?v=bc03ecee';
 
 // El cumpleaños se escribe en una sola casilla y se guarda en las tres columnas de siempre.
 const cumpleDe = (h) =>

@@ -1,7 +1,7 @@
 // La posada dibujada como está ahora: el cielo sigue la hora real y cada arco es una habitación, con luz si hay alguien.
-import { el } from '../nucleo/interfaz.js';
-import { SIERRAS } from './sierras.js';
-import { alturaSol, cielo, horaArgentina, horasDeSol } from './sol.js';
+import { el } from '../nucleo/interfaz.js?v=bc03ecee';
+import { SIERRAS } from './sierras.js?v=bc03ecee';
+import { alturaSol, cielo, horaArgentina, horasDeSol } from './sol.js?v=bc03ecee';
 
 const SVG = 'http://www.w3.org/2000/svg';
 function sierras() {

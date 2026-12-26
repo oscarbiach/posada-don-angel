@@ -1,5 +1,5 @@
 // Revisiones de los formularios. Cada una devuelve el texto del error, o null si está bien. Se prueban en pruebas/validaciones.prueba.js
-import { hoy, soloDigitos } from './formato.js';
+import { hoy, soloDigitos } from './formato.js?v=bc03ecee';
 
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const NOMBRES = [

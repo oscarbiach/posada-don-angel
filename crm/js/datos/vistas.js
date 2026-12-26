@@ -1,17 +1,17 @@
 // Excel y copias: traer del Excel lo que falta en todo el CRM, llevarlo todo a Excel y guardar copias.
-import { ejecutar, leer } from '../nucleo/api.js';
-import { fecha, hoy, nombreCompleto } from '../nucleo/formato.js';
-import { abrirCambioDeClave } from '../nucleo/clave.js';
-import { icono } from '../nucleo/iconos.js';
-import { avisar, el, poner } from '../nucleo/interfaz.js';
-import { etiqueta } from '../estadias/vistas.js';
-import { leerHabitaciones } from '../estadias/formulario.js';
-import { MESES, pesos } from '../numeros/calculos.js';
-import { comparar, paraGuardar } from './comparar.js';
-import { compararCobros, compararGastos, copiarHojas, leerCobros, leerGastos } from './cuentas.js';
-import { bajarCopia } from './copia.js';
-import { exportarExcel } from './exportar.js';
-import { leerCalendarios } from './planilla.js';
+import { ejecutar, leer } from '../nucleo/api.js?v=bc03ecee';
+import { fecha, hoy, nombreCompleto } from '../nucleo/formato.js?v=bc03ecee';
+import { abrirCambioDeClave } from '../nucleo/clave.js?v=bc03ecee';
+import { icono } from '../nucleo/iconos.js?v=bc03ecee';
+import { avisar, el, poner } from '../nucleo/interfaz.js?v=bc03ecee';
+import { etiqueta } from '../estadias/vistas.js?v=bc03ecee';
+import { leerHabitaciones } from '../estadias/formulario.js?v=bc03ecee';
+import { MESES, pesos } from '../numeros/calculos.js?v=bc03ecee';
+import { comparar, paraGuardar } from './comparar.js?v=bc03ecee';
+import { compararCobros, compararGastos, copiarHojas, leerCobros, leerGastos } from './cuentas.js?v=bc03ecee';
+import { bajarCopia } from './copia.js?v=bc03ecee';
+import { exportarExcel } from './exportar.js?v=bc03ecee';
+import { leerCalendarios } from './planilla.js?v=bc03ecee';
 
 const pausa = () => new Promise((r) => setTimeout(r, 30)),
   cant = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
@@ -25,7 +25,7 @@ async function todas(ruta) {
 }
 
 async function abrirExcel(archivo) {
-  const X = await import('../../recursos/xlsx.js');
+  const X = await import('../../recursos/xlsx.js?v=bc03ecee');
   let w;
   try {
     w = X.read(new Uint8Array(await archivo.arrayBuffer()), { cellStyles: true });
@@ -312,8 +312,12 @@ export async function vistaDatos(raiz) {
       total = () => Object.values(si).reduce((t, s) => t + s.size, 0);
     const pintar = () => {
       const n = total();
-      boton.disabled = !n;
-      boton.textContent = n ? `Guardar ${cant(n, 'dato', 'datos')}` : 'Nada para guardar';
+      boton.disabled = !n && !copiar.checked;
+      boton.textContent = n
+        ? `Guardar ${cant(n, 'dato', 'datos')}`
+        : copiar.checked
+          ? 'Actualizar las hojas para consultar'
+          : 'Nada para guardar';
     };
     const tilde = (s, e, texto) =>
       el('input', {
@@ -562,15 +566,7 @@ export async function vistaDatos(raiz) {
       ].filter(Boolean),
     );
     pintar();
-    const base = pintar;
-    copiar.addEventListener('change', base);
-    if (!total()) {
-      boton.disabled = false;
-      boton.textContent = 'Actualizar las hojas para consultar';
-      copiar.addEventListener('change', () => {
-        if (!total()) boton.disabled = !copiar.checked;
-      });
-    }
+    copiar.addEventListener('change', pintar);
 
     async function guardar() {
       boton.disabled = true;

@@ -1,15 +1,15 @@
-import { crear, leer, modificar } from '../nucleo/api.js';
-import { fecha, hoy, nombreCompleto, noches, normalizar, sePisan, sumarDias } from '../nucleo/formato.js';
-import { abrirFormulario, avisar, el } from '../nucleo/interfaz.js';
-import { escribirMonto, leerMonto, pesos } from '../numeros/calculos.js';
-import { editarIngreso } from '../numeros/formularios.js';
-import { erroresEstadia } from '../nucleo/validaciones.js';
-import { celular, celularPais, correo, cumple, documento } from '../huespedes/campos.js';
-import { campoHuesped, elegirHuesped } from '../huespedes/selector.js';
-import { documentoLibre, editarHuesped, separarCumple } from '../huespedes/editar.js';
-import { campoColor } from './colores.js';
-import { eliminarEstadia } from './eliminadas.js';
-import { CANALES, SENALES, debe, pagado } from './estados.js';
+import { crear, leer, modificar } from '../nucleo/api.js?v=bc03ecee';
+import { fecha, hoy, nombreCompleto, noches, normalizar, sePisan, sumarDias } from '../nucleo/formato.js?v=bc03ecee';
+import { abrirFormulario, avisar, el } from '../nucleo/interfaz.js?v=bc03ecee';
+import { escribirMonto, leerMonto, pesos } from '../numeros/calculos.js?v=bc03ecee';
+import { editarIngreso } from '../numeros/formularios.js?v=bc03ecee';
+import { erroresEstadia } from '../nucleo/validaciones.js?v=bc03ecee';
+import { celular, celularPais, correo, cumple, documento } from '../huespedes/campos.js?v=bc03ecee';
+import { campoHuesped, elegirHuesped } from '../huespedes/selector.js?v=bc03ecee';
+import { documentoLibre, editarHuesped, separarCumple } from '../huespedes/editar.js?v=bc03ecee';
+import { campoColor } from './colores.js?v=bc03ecee';
+import { eliminarEstadia } from './eliminadas.js?v=bc03ecee';
+import { CANALES, SENALES, debe, pagado } from './estados.js?v=bc03ecee';
 
 export const ESTADOS = Object.fromEntries(
   ['reservada', 'alojada', 'finalizada', 'cancelada', 'consulta'].map((k) => [k, SENALES[k].nombre]),
@@ -127,7 +127,7 @@ export async function editarEstadia(e, huesped, inicial = {}) {
             clave: 'ingreso',
             texto: 'Ingreso',
             tipo: 'date',
-            requerido: !e,
+            requerido: !e && ((d) => d.estado !== 'consulta'),
             falta: 'Falta la fecha de ingreso.',
             aviso: avisoIngreso,
           },
@@ -135,7 +135,7 @@ export async function editarEstadia(e, huesped, inicial = {}) {
             clave: 'egreso',
             texto: 'Salida',
             tipo: 'date',
-            requerido: !e,
+            requerido: !e && ((d) => d.estado !== 'consulta'),
             falta: 'Falta la fecha de salida.',
             ayuda: (d) => {
               const n = noches(d.ingreso, d.egreso);
@@ -256,7 +256,13 @@ export async function editarEstadia(e, huesped, inicial = {}) {
       return guardada;
     },
   });
-  if (r === 'cobrar') return editarIngreso(null, { concepto: nombreCompleto(huesped), estadia_id: e.id });
+  if (r === 'cobrar')
+    return editarIngreso(null, {
+      concepto: nombreCompleto(huesped),
+      estadia_id: e.id,
+      total: Number(e.importe_total) || 0,
+      pagado: pagado(e),
+    });
   if (r === 'eliminar') return eliminarEstadia(e, huesped);
   return r === 'cambiar' ? cambiarHuesped(e, huesped) : r;
 }

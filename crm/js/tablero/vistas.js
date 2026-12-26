@@ -1,22 +1,22 @@
 // Tablero principal: cómo está la posada hoy y cómo viene la temporada.
-import { ejecutar, leer } from '../nucleo/api.js';
-import { fecha, hoy, nombreCompleto, sumarDias } from '../nucleo/formato.js';
-import { barras, columnas } from '../nucleo/graficos.js';
-import { icono } from '../nucleo/iconos.js';
-import { el, poner } from '../nucleo/interfaz.js';
-import { leerAlertas } from '../alertas/vistas.js';
-import { TIPOS, cuando, fechasFuertes } from '../alertas/textos.js';
-import { inicioTemporada, otraTemporada, senal, temporada } from '../estadias/estados.js';
-import { cambiarHuesped, editarEstadia, leerHabitaciones } from '../estadias/formulario.js';
-import { CAMPOS, etiqueta, nuevaReserva } from '../estadias/vistas.js';
-import { filtrarPorTemporada } from '../huespedes/lista.js';
-import { abrirSemana, leerSemanas } from '../fechas/vistas.js';
-import { esFloja, tramo } from '../fechas/calculos.js';
-import { cargarContacto, SIN_NOMBRE } from '../huespedes/contacto.js';
-import { resumenViaje } from '../viaje/vistas.js';
-import { contarNuevas, contarSugerencias } from '../consultas/vistas.js';
-import { fachada } from './fachada.js';
-import { pesos } from '../numeros/calculos.js';
+import { ejecutar, leer } from '../nucleo/api.js?v=bc03ecee';
+import { fecha, hoy, nombreCompleto, sumarDias } from '../nucleo/formato.js?v=bc03ecee';
+import { barras, columnas } from '../nucleo/graficos.js?v=bc03ecee';
+import { icono } from '../nucleo/iconos.js?v=bc03ecee';
+import { el, poner, turno } from '../nucleo/interfaz.js?v=bc03ecee';
+import { leerAlertas } from '../alertas/vistas.js?v=bc03ecee';
+import { TIPOS, cuando, fechasFuertes } from '../alertas/textos.js?v=bc03ecee';
+import { inicioTemporada, otraTemporada, senal, temporada } from '../estadias/estados.js?v=bc03ecee';
+import { cambiarHuesped, editarEstadia, leerHabitaciones } from '../estadias/formulario.js?v=bc03ecee';
+import { CAMPOS, etiqueta, nuevaReserva } from '../estadias/vistas.js?v=bc03ecee';
+import { filtrarPorTemporada } from '../huespedes/lista.js?v=bc03ecee';
+import { abrirSemana, leerSemanas } from '../fechas/vistas.js?v=bc03ecee';
+import { esFloja, tramo } from '../fechas/calculos.js?v=bc03ecee';
+import { cargarContacto, SIN_NOMBRE } from '../huespedes/contacto.js?v=bc03ecee';
+import { resumenViaje } from '../viaje/vistas.js?v=bc03ecee';
+import { contarNuevas, contarSugerencias } from '../consultas/vistas.js?v=bc03ecee';
+import { fachada } from './fachada.js?v=bc03ecee';
+import { pesos } from '../numeros/calculos.js?v=bc03ecee';
 
 const MES = ['jul', 'ago', 'sep', 'oct', 'nov', 'dic', 'ene', 'feb', 'mar', 'abr', 'may', 'jun'];
 // Pasa las filas por mes a 12 valores, de julio a junio.
@@ -32,7 +32,8 @@ let elegida;
 export async function vistaTablero(raiz) {
   const d = hoy(),
     actual = temporada(d);
-  const [hab, est, mensual, alertas, mesActual, semanas, consultas, sugerencias] = await Promise.all([
+  const vigente = turno(raiz);
+  const [hab, est, mensual, todasLasAlertas, mesActual, semanas, consultas, sugerencias] = await Promise.all([
     leerHabitaciones(),
     leer(`estadias?${CAMPOS}&estado=in.(reservada,alojada)&egreso=gte.${d}&order=ingreso&limit=500`),
     ejecutar('ocupacion_mensual', {}),
@@ -69,7 +70,9 @@ export async function vistaTablero(raiz) {
         new Set(est.filter((e) => e.ingreso <= sumarDias(d, i) && e.egreso > sumarDias(d, i)).map((e) => e.habitacion_id)).size,
     ),
   );
-  const urgentes = alertas.filter((a) => TIPOS[a.tipo][2] === 'urgente').length;
+  // Igual que el globo de la barra: los datos por completar se ven en Alertas, pero no se cuentan como pendientes.
+  const alertas = todasLasAlertas.filter((a) => a.tipo !== 'completar'),
+    urgentes = alertas.filter((a) => TIPOS[a.tipo][2] === 'urgente').length;
   const dato = (ico, titulo, valor, detalle, href, urge) =>
     el(
       href ? 'a' : 'div',
@@ -81,6 +84,7 @@ export async function vistaTablero(raiz) {
   const cuarto = (h) => {
     const e = adentro.find((x) => x.habitacion_id === h.id),
       sig = est.find((x) => x.habitacion_id === h.id && x.ingreso > d),
+      sale = !e && salen.find((x) => x.habitacion_id === h.id),
       s = e ? senal(e) : 'libre';
     return el(
       'button',
@@ -93,15 +97,17 @@ export async function vistaTablero(raiz) {
         ),
       },
       el('span', { clase: 'arco' }, el('span', { clase: 'pieza-numero' }, h.nombre)),
-      el('strong', {}, e ? nombreCompleto(e.huespedes) : 'Libre'),
+      el('strong', {}, e ? nombreCompleto(e.huespedes) : sale ? 'Sale hoy' : 'Libre'),
       el(
         'small',
         {},
         e
           ? `hasta el ${fecha(e.egreso).slice(0, 5)}`
-          : sig
-            ? `se ocupa el ${fecha(sig.ingreso).slice(0, 5)}`
-            : `para ${h.capacidad}`,
+          : sale
+            ? nombreCompleto(sale.huespedes)
+            : sig
+              ? `se ocupa el ${fecha(sig.ingreso).slice(0, 5)}`
+              : `para ${h.capacidad}`,
       ),
     );
   };
@@ -172,6 +178,7 @@ export async function vistaTablero(raiz) {
         .filter((f) => f.libres > 0)
     : [];
   const flojas = est.length ? semanas.filter(esFloja).slice(0, 5) : [];
+  if (!vigente()) return;
   poner(
     raiz,
     fachada({

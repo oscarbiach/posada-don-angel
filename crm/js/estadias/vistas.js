@@ -1,14 +1,14 @@
 // Calendario de ocupación por habitación, con el código de colores y la opción de ver los del Excel.
-import { leer } from '../nucleo/api.js';
-import { diasDelMes, fecha, hoy, nombreCompleto, sumarDias } from '../nucleo/formato.js';
-import { icono } from '../nucleo/iconos.js';
-import { avisar, el, poner } from '../nucleo/interfaz.js';
-import { pesos } from '../numeros/calculos.js';
-import { mapaDelAnio } from './anio.js';
-import { cambiarColores } from './colores.js';
-import { verEliminadas } from './eliminadas.js';
-import { SENALES, debe, senal, tinta } from './estados.js';
-import { editarEstadia, leerHabitaciones } from './formulario.js';
+import { leer } from '../nucleo/api.js?v=bc03ecee';
+import { diasDelMes, fecha, hoy, nombreCompleto, sumarDias } from '../nucleo/formato.js?v=bc03ecee';
+import { icono } from '../nucleo/iconos.js?v=bc03ecee';
+import { avisar, el, poner, turno } from '../nucleo/interfaz.js?v=bc03ecee';
+import { pesos } from '../numeros/calculos.js?v=bc03ecee';
+import { mapaDelAnio } from './anio.js?v=bc03ecee';
+import { cambiarColores } from './colores.js?v=bc03ecee';
+import { verEliminadas } from './eliminadas.js?v=bc03ecee';
+import { SENALES, debe, senal, tinta } from './estados.js?v=bc03ecee';
+import { editarEstadia, leerHabitaciones } from './formulario.js?v=bc03ecee';
 
 export const CAMPOS =
   'select=*,huespedes!inner(id,apellido,nombre,celular,celular_pais,ciudad,provincia,pais),habitaciones(nombre),ingresos(cobrado,archivado_en)&archivado_en=is.null';
@@ -61,6 +61,7 @@ export function verFecha(iso) {
   else location.hash = '#/ocupacion';
 }
 export async function vistaCalendario(raiz) {
+  const vigente = turno(raiz);
   const compacto = matchMedia('(max-width: 700px)').matches;
   dias ??= compacto ? 7 : 31;
   const porMes = dias === 31;
@@ -120,6 +121,7 @@ export async function vistaCalendario(raiz) {
       desde = inicio;
       repintar();
     });
+    if (!vigente()) return;
     poner(
       raiz,
       el(
@@ -259,6 +261,7 @@ export async function vistaCalendario(raiz) {
       ['Noches libres', Math.max(0, plazas - nh - nf)],
     ].map(([t, v]) => el('div', {}, el('dt', {}, t), el('dd', {}, String(v)))),
   );
+  if (!vigente()) return;
   poner(
     raiz,
     el(

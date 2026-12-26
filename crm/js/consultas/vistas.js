@@ -1,13 +1,13 @@
 // Consultas y sugerencias que llegan desde la página web, propuestas y tarifas.
-import { leer, modificar } from '../nucleo/api.js';
-import { enlaceWhatsApp, fecha, noches } from '../nucleo/formato.js';
-import { icono } from '../nucleo/iconos.js';
-import { avisar, el, poner } from '../nucleo/interfaz.js';
-import { nuevaReserva } from '../estadias/vistas.js';
-import { leerHabitaciones } from '../estadias/formulario.js';
-import { ESCALERA, sugerir } from './calculos.js';
-import { armarPropuesta, editarTextoFijo, ocupadasEntre } from './propuesta.js';
-import { leerTarifas, panelTarifas } from './tarifas.js';
+import { leer, modificar } from '../nucleo/api.js?v=bc03ecee';
+import { enlaceWhatsApp, fecha, noches } from '../nucleo/formato.js?v=bc03ecee';
+import { icono } from '../nucleo/iconos.js?v=bc03ecee';
+import { avisar, el, poner } from '../nucleo/interfaz.js?v=bc03ecee';
+import { nuevaReserva, verFecha } from '../estadias/vistas.js?v=bc03ecee';
+import { leerHabitaciones } from '../estadias/formulario.js?v=bc03ecee';
+import { ESCALERA, sugerir } from './calculos.js?v=bc03ecee';
+import { armarPropuesta, editarTextoFijo, ocupadasEntre } from './propuesta.js?v=bc03ecee';
+import { leerTarifas, panelTarifas } from './tarifas.js?v=bc03ecee';
 
 const VISTAS = [
   ['nuevas', 'Sin responder'],
@@ -69,6 +69,7 @@ export async function vistaConsultas(raiz) {
       const r = await nuevaReserva({
         ingreso: c.ingreso,
         egreso: c.egreso,
+        habitacion_id: habitaciones.find((h) => h.nombre === c.habitacion)?.id ?? '',
         cantidad_personas: c.total,
         menores: c.total - c.mayores || null,
         canal: 'Página web',
@@ -135,7 +136,7 @@ export async function vistaConsultas(raiz) {
       c.opciones.length > 0 &&
         el(
           'p',
-          { clase: 'etiquetas' },
+          { clase: 'insignias' },
           c.opciones.map((o) => el('span', { clase: 'insignia ' + (o === ESCALERA || /vidente/.test(o) ? 'rojo' : 'azul') }, o)),
         ),
       c.asunto && c.asunto !== 'Disponibilidad y tarifa' && el('p', {}, el('b', {}, c.asunto)),
@@ -154,7 +155,7 @@ export async function vistaConsultas(raiz) {
             c.propuesta ? 'Rehacer la propuesta' : 'Armar propuesta',
           ),
         c.estado !== 'cerrada' && el('button', { clase: 'boton chico', onclick: reservar(c) }, 'Pasar a reserva'),
-        c.estadia_id && el('a', { clase: 'boton chico', href: '#/ocupacion' }, 'Ver en Ocupación'),
+        c.estadia_id && el('button', { clase: 'boton chico', onclick: () => verFecha(c.ingreso) }, 'Ver en Ocupación'),
         c.estado === 'nueva'
           ? el(
               'button',

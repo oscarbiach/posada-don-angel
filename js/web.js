@@ -1,15 +1,15 @@
-import { ajustes, cargarAjustes } from './ajustes.js';
-import { aparecer, cabecera, conTransicion, portada, unDia } from './animaciones.js';
-import { escena } from './escena.js';
-import { abrirHabitacion, mapa } from './mapa.js';
-import { parejo } from './parejo.js';
-import { explorador, habitaciones, pasador } from './recorridos.js';
-import { consultas } from './consulta.js';
-import { renglones, urlFoto } from './contenidos-web.js';
+import { ajustes, cargarAjustes } from './ajustes.js?v=bc03ecee';
+import { aparecer, cabecera, conTransicion, portada, unDia } from './animaciones.js?v=bc03ecee';
+import { escena } from './escena.js?v=bc03ecee';
+import { abrirHabitacion, mapa } from './mapa.js?v=bc03ecee';
+import { parejo } from './parejo.js?v=bc03ecee';
+import { explorador, habitaciones, pasador } from './recorridos.js?v=bc03ecee';
+import { consultas } from './consulta.js?v=bc03ecee';
+import { renglones, urlFoto } from './contenidos-web.js?v=bc03ecee';
 
 cargarAjustes();
 if (document.querySelector('[data-precios]'))
-  import('./precios.js').then((m) => m.precios(document.querySelector('[data-precios]')));
+  import('./precios.js?v=bc03ecee').then((m) => m.precios(document.querySelector('[data-precios]')));
 const $ = (s, r = document) => r.querySelector(s),
   $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -32,6 +32,7 @@ document.addEventListener('click', (e) => {
 });
 addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
+  if (nav.classList.contains('abierto')) menu.focus();
   abrirMenu(false);
   cuartos.open = false;
 });
@@ -114,11 +115,17 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-vt]');
   if (a) $('.cuarto-foto', a).style.setProperty('--foto-cuarto', a.dataset.vt);
 });
+// El botón de WhatsApp se corre mientras está a la vista el formulario de la habitación, para no taparlo.
+const lateral = $('.hab-consulta');
+if (lateral)
+  new IntersectionObserver(([x]) => $('.flotante').classList.toggle('escondido', x.isIntersecting), { threshold: 0.4 }).observe(
+    lateral,
+  );
 $('.tira')?.addEventListener('click', (e) => {
   const b = e.target.closest('[data-ampliar]');
   if (b)
     abrir(
-      $$('.tira img').map((x) => x.src),
+      $$('.tira img').map((x) => x.dataset.grande || x.src),
       'La posada',
       $$('.tira button').indexOf(b),
     );

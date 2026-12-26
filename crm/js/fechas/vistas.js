@@ -1,11 +1,11 @@
 // Fechas flojas: las próximas diez semanas y a quién invitar en cada una. Ningún mensaje sale solo.
-import { crear, ejecutar } from '../nucleo/api.js';
-import { enlaceWhatsApp, fecha, hoy, nombreCompleto } from '../nucleo/formato.js';
-import { icono } from '../nucleo/iconos.js';
-import { avisar, el, poner } from '../nucleo/interfaz.js';
-import { nombreCorto } from '../alertas/textos.js';
-import { cargarContacto } from '../huespedes/contacto.js';
-import { esFloja, invitacion, libres, tramo } from './calculos.js';
+import { crear, ejecutar } from '../nucleo/api.js?v=bc03ecee';
+import { enlaceWhatsApp, fecha, hoy, nombreCompleto } from '../nucleo/formato.js?v=bc03ecee';
+import { icono } from '../nucleo/iconos.js?v=bc03ecee';
+import { avisar, el, poner } from '../nucleo/interfaz.js?v=bc03ecee';
+import { nombreCorto } from '../alertas/textos.js?v=bc03ecee';
+import { cargarContacto } from '../huespedes/contacto.js?v=bc03ecee';
+import { esFloja, invitacion, libres, tramo } from './calculos.js?v=bc03ecee';
 
 export const leerSemanas = () => ejecutar('semanas', { dia: hoy() });
 const n = (x) => Number(x).toLocaleString('es-AR', { maximumFractionDigits: 0 }),

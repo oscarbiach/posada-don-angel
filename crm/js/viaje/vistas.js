@@ -1,13 +1,13 @@
 // El viaje de cada huésped (en su ficha) y el mapa de dónde vienen todos (#/origenes).
-import { leer, leerConTotal, modificar } from '../nucleo/api.js';
-import { nombreCompleto } from '../nucleo/formato.js';
-import { barras } from '../nucleo/graficos.js';
-import { icono } from '../nucleo/iconos.js';
-import { avisar, el, poner } from '../nucleo/interfaz.js';
-import { filtrarPorCiudad } from '../huespedes/lista.js';
-import { agrupar, duracion, origen, salida } from './calculos.js';
-import { LOCALIDADES } from './localidades.js';
-import { mapaOrigenes } from './mapa.js';
+import { leer, leerConTotal, modificar } from '../nucleo/api.js?v=bc03ecee';
+import { nombreCompleto, normalizar } from '../nucleo/formato.js?v=bc03ecee';
+import { barras } from '../nucleo/graficos.js?v=bc03ecee';
+import { icono } from '../nucleo/iconos.js?v=bc03ecee';
+import { avisar, el, poner } from '../nucleo/interfaz.js?v=bc03ecee';
+import { filtrarPorCiudad } from '../huespedes/lista.js?v=bc03ecee';
+import { agrupar, duracion, origen, salida } from './calculos.js?v=bc03ecee';
+import { LOCALIDADES } from './localidades.js?v=bc03ecee';
+import { mapaOrigenes } from './mapa.js?v=bc03ecee';
 
 const EXTRANJERAS = ['Uruguay', 'Chile'];
 const numero = (n) => n.toLocaleString('es-AR');
@@ -16,7 +16,11 @@ const cantidad = (n, uno, varios) => `${numero(n)} ${n === 1 ? uno : varios}`;
 async function guardarOrigen(id, { ciudad, provincia }) {
   const [h] = await leer(`huespedes?id=eq.${id}&select=*`);
   const afuera = EXTRANJERAS.includes(provincia);
-  await modificar('huespedes', h, afuera ? { ciudad, provincia: null, pais: provincia } : { ciudad, provincia });
+  const cambios = afuera ? { ciudad, provincia: null, pais: provincia } : { ciudad, provincia };
+  // Si había otra ciudad escrita, queda anotada: esta es solo la más cercana para calcular el viaje.
+  if (h.ciudad && normalizar(h.ciudad) !== normalizar(ciudad))
+    cambios.observaciones = [h.observaciones, `Ciudad anotada antes: ${h.ciudad}`].filter(Boolean).join('\n');
+  await modificar('huespedes', h, cambios);
 }
 
 const conAviso = (accion) => async (ev) => {
@@ -70,10 +74,10 @@ export function tarjetaViaje(h, alCambiar) {
           'p',
           {},
           h.ciudad
-            ? `${h.ciudad} no está entre las ciudades con distancia calculada. Podés elegir la más cercana.`
+            ? `${h.ciudad} no está entre las ciudades con distancia calculada. Podés elegir la más cercana: la que escribiste queda en observaciones.`
             : 'Con la ciudad, acá aparecen el camino, los kilómetros y a qué hora tiene que salir.',
         ),
-        !h.ciudad && elegirCiudad(h, alCambiar),
+        elegirCiudad(h, alCambiar),
       ),
     );
   }

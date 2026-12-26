@@ -1,12 +1,12 @@
 // Panel «Familia y con quién viaja»: pareja primero, después hijos y el resto. Cada uno puede tener también su propia ficha.
-import { leer, modificar } from '../nucleo/api.js';
-import { fecha, hoy, nombreCompleto } from '../nucleo/formato.js';
-import { icono } from '../nucleo/iconos.js';
-import { avisar, el } from '../nucleo/interfaz.js';
-import { editarAcompanante } from './editar.js';
-import { edadActual } from './insignias.js';
-import { pistas, porVinculo } from './parentesco.js';
-import { elegirHuesped } from './selector.js';
+import { leer, modificar } from '../nucleo/api.js?v=bc03ecee';
+import { fecha, hoy, nombreCompleto } from '../nucleo/formato.js?v=bc03ecee';
+import { icono } from '../nucleo/iconos.js?v=bc03ecee';
+import { avisar, el } from '../nucleo/interfaz.js?v=bc03ecee';
+import { editarAcompanante } from './editar.js?v=bc03ecee';
+import { edadActual } from './insignias.js?v=bc03ecee';
+import { pistas, porVinculo } from './parentesco.js?v=bc03ecee';
+import { elegirHuesped } from './selector.js?v=bc03ecee';
 
 // Fichas donde este huésped figura como familiar de otro.
 export async function leerParientes(id) {
@@ -32,7 +32,14 @@ export function panelFamilia(h, acompanantes, estadias, parientes, recargar) {
     );
   };
   const archivar = async (a) => {
-    if (!confirm(`¿Archivar a ${nombreCompleto(a)}? Los datos quedan guardados.`)) return;
+    if (
+      !confirm(
+        a.ficha_id
+          ? `¿Quitar a ${nombreCompleto(a)} de esta familia? Su ficha propia no se toca.`
+          : `¿Archivar a ${nombreCompleto(a)}? Los datos quedan guardados.`,
+      )
+    )
+      return;
     try {
       await modificar('acompanantes', a, { archivado_en: new Date().toISOString() });
       avisar('Archivado');
@@ -81,9 +88,12 @@ export function panelFamilia(h, acompanantes, estadias, parientes, recargar) {
                 el('span', { clase: 'suave detalle' }, detalle(a)),
                 a.observaciones && el('span', { clase: 'suave detalle' }, a.observaciones),
               ),
-              a.ficha_id
-                ? el('a', { clase: 'enlace', href: `#/huesped/${a.ficha_id}` }, 'Su ficha')
-                : el('button', { clase: 'enlace', onclick: () => archivar(a) }, 'Archivar'),
+              el(
+                'div',
+                { clase: 'acciones' },
+                a.ficha_id && el('a', { clase: 'enlace', href: `#/huesped/${a.ficha_id}` }, 'Su ficha'),
+                el('button', { clase: 'enlace', onclick: () => archivar(a) }, a.ficha_id ? 'Quitar de acá' : 'Archivar'),
+              ),
             ),
           ),
           parientes.map((x) =>

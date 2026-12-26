@@ -1,5 +1,5 @@
 // Habitaciones (carrusel, «¿Cuántos son?» y fotos) y lugares (filtros y ficha). El movimiento está en animaciones.js y animaciones.css
-import { alCentro } from './animaciones.js';
+import { alCentro, seMueve } from './animaciones.js?v=bc03ecee';
 const $ = (s, r = document) => r.querySelector(s),
   $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const visibles = (l) => l.filter((x) => !x.hidden);
@@ -15,7 +15,7 @@ export function habitaciones(raiz) {
     const l = todas();
     if (!l.length) return;
     const x = l[Math.max(0, Math.min(l.length - 1, i))];
-    pista.scrollTo({ left: x.offsetLeft - (pista.clientWidth - x.offsetWidth) / 2, behavior: 'smooth' });
+    pista.scrollTo({ left: x.offsetLeft - (pista.clientWidth - x.offsetWidth) / 2, behavior: seMueve() ? 'smooth' : 'auto' });
   };
   alCentro(pista, todas, (i, l) => {
     actual = i;
@@ -46,7 +46,10 @@ export function pasador(p, ampliar) {
   const ir = (i) => {
     const f = fotos();
     n = (i + f.length) % f.length;
-    pista.scrollTo({ left: f[n].offsetLeft - (pista.clientWidth - f[n].offsetWidth) / 2, behavior: 'smooth' });
+    pista.scrollTo({
+      left: f[n].offsetLeft - (pista.clientWidth - f[n].offsetWidth) / 2,
+      behavior: seMueve() ? 'smooth' : 'auto',
+    });
   };
   alCentro(pista, fotos, (i, l) => {
     n = i;

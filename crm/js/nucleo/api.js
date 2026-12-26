@@ -1,7 +1,14 @@
-import { URL_BASE, CLAVE_PUBLICABLE } from './configuracion.js';
+import { URL_BASE, CLAVE_PUBLICABLE } from './configuracion.js?v=bc03ecee';
 
 const LLAVE = 'posada.sesion';
-let sesion = JSON.parse(localStorage.getItem(LLAVE) || 'null');
+const guardada = () => {
+  try {
+    return JSON.parse(localStorage.getItem(LLAVE) || 'null');
+  } catch {
+    return null;
+  }
+};
+let sesion = guardada();
 let renovando = null;
 
 // Corta un pedido que tarda demasiado. AbortSignal.timeout no existe en iPhone con iOS 15.
@@ -107,8 +114,17 @@ export function cerrarSesion() {
   dispatchEvent(new Event('sesion-cerrada'));
 }
 
+// Si en otra pestaña se salió, entró o se renovó la sesión, esta se entera.
+globalThis.addEventListener?.('storage', (e) => {
+  if (e.key !== LLAVE) return;
+  const habia = Boolean(sesion);
+  sesion = guardada();
+  if (habia !== Boolean(sesion)) dispatchEvent(new Event('sesion-cerrada'));
+});
+
 async function acceso() {
   if (!sesion) throw new Error('Volvé a ingresar para continuar.');
+  if (sesion.vence - Date.now() < 60000) sesion = guardada() || sesion; // quizás otra pestaña ya la renovó
   if (sesion.vence - Date.now() < 60000) {
     renovando ??= autenticar('refresh_token', { refresh_token: sesion.renovacion }).finally(() => {
       renovando = null;
@@ -150,13 +166,17 @@ export const crear = async (tabla, datos) => (await pedir(tabla, { metodo: 'POST
 export const ejecutar = async (funcion, datos) => (await pedir(`rpc/${funcion}`, { metodo: 'POST', cuerpo: datos })).filas;
 
 export async function subirFoto(foto) {
-  const nombre = `${crypto.randomUUID()}.webp`;
+  const nombre = `${crypto.randomUUID()}.${{ 'image/png': 'png', 'image/jpeg': 'jpg' }[foto.type] || 'webp'}`;
   const r = await llamar('/storage/v1/object/web/' + nombre, {
     method: 'POST',
-    headers: { apikey: CLAVE_PUBLICABLE, Authorization: 'Bearer ' + (await acceso()), 'Content-Type': 'image/webp' },
+    headers: { apikey: CLAVE_PUBLICABLE, Authorization: 'Bearer ' + (await acceso()), 'Content-Type': foto.type || 'image/webp' },
     body: foto,
     signal: plazo(60000),
   });
+  if (r.status === 401) {
+    cerrarSesion();
+    throw new Error('La sesión venció. Volvé a ingresar.');
+  }
   if (!r.ok) throw new Error('No se pudo subir la foto. Probá de nuevo.');
   return `${URL_BASE}/storage/v1/object/public/web/${nombre}`;
 }

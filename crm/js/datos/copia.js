@@ -1,8 +1,8 @@
 // Copia de seguridad: todas las tablas y las fotos subidas, en un archivo. Se vuelve a cargar con herramientas/restaurar-copia.mjs.
-import { leerTodo } from '../nucleo/api.js';
-import { hoy } from '../nucleo/formato.js';
-import { el } from '../nucleo/interfaz.js';
-import { TABLAS } from './tablas.js';
+import { leerTodo } from '../nucleo/api.js?v=bc03ecee';
+import { hoy } from '../nucleo/formato.js?v=bc03ecee';
+import { el } from '../nucleo/interfaz.js?v=bc03ecee';
+import { TABLAS } from './tablas.js?v=bc03ecee';
 
 const enTexto = (b) =>
   new Promise((listo, mal) => {

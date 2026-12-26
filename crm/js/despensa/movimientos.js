@@ -1,5 +1,5 @@
 // Compras, ventas, consumo de la casa y conteos de la despensa.
-import { crear, leer } from '../nucleo/api.js';
+import { crear, leer } from '../nucleo/api.js?v=bc03ecee';
 
 // Los tres productos que más compró un huésped, para ofrecérselos o tenerlos fríos.
 export async function sueleComprar(id) {

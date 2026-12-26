@@ -59,8 +59,10 @@
   bottom: 5rem;
   display: flex;
   justify-content: flex-end;
+  pointer-events: none; /* solo el botón recibe toques: la franja no tapa lo que pasa por debajo */
 }
 .barra-guardar .boton {
+  pointer-events: auto;
   box-shadow: var(--sombra);
 }
 @media (min-width: 1000px) {

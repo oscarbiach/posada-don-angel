@@ -1,7 +1,7 @@
 // Consultas y sugerencias. Lo que se envía llega a «Consultas», en el sistema. El navegador solo puede mandar: nunca lee consultas.
-import { ajustes, plazo } from './ajustes.js';
-import { CLAVE_PUBLICABLE, URL_BASE } from './configuracion.js';
-import { valorDe } from './contenidos-web.js';
+import { ajustes, plazo } from './ajustes.js?v=bc03ecee';
+import { CLAVE_PUBLICABLE, URL_BASE } from './configuracion.js?v=bc03ecee';
+import { valorDe } from './contenidos-web.js?v=bc03ecee';
 
 const LLAVE = 'posada.consulta',
   $ = (s, r = document) => r.querySelector(s),
@@ -33,10 +33,26 @@ async function enviar(datos) {
   if (!r.ok) throw new Error('no se guardó');
 }
 
+// La salida empieza a ofrecerse desde el día siguiente a la llegada.
+function salidaDespues(llegada, salida) {
+  if (!llegada.value) return;
+  const d = new Date(llegada.value + 'T12:00:00Z');
+  if (Number.isNaN(+d)) return;
+  d.setUTCDate(d.getUTCDate() + 1);
+  salida.min = d.toISOString().slice(0, 10);
+}
+// La habitación por la que pregunta queda a la vista y se puede sacar.
+function mostrarElegida(f) {
+  const caja = $('.elegida', f),
+    n = f.elements.habitacion.value;
+  caja.hidden = !n;
+  $('b', caja).textContent = `Habitación ${n}`;
+}
 // Formularios cortos (portada y cada habitación): llevan lo elegido al formulario completo.
 function corto(f) {
   const c = f.elements;
   c.llegada.min = c.salida.min = HOY;
+  c.llegada.addEventListener('change', () => salidaDespues(c.llegada, c.salida));
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     const er = $('.error', f),
@@ -64,6 +80,8 @@ let esperados = 0;
 function completar(f, d) {
   for (const k of ['ingreso', 'egreso', 'mayores', 'habitacion']) f.elements[k].value = d[k] ?? '';
   esperados = d.menores || 0;
+  mostrarElegida(f);
+  salidaDespues(f.elements.ingreso, f.elements.egreso);
   f.dispatchEvent(new Event('input'));
   $('#consulta').scrollIntoView();
   f.elements.nombre.focus({ preventScroll: true });
@@ -79,7 +97,10 @@ function marcar(f, n, texto) {
   if (texto) {
     i.setAttribute('aria-invalid', 'true');
     i.setAttribute('aria-describedby', p.id);
-  } else i.removeAttribute('aria-invalid');
+  } else {
+    i.removeAttribute('aria-invalid');
+    i.removeAttribute('aria-describedby');
+  }
 }
 const leer = (f) => {
   const v = Object.fromEntries([...new FormData(f)].filter(([k]) => k !== 'opciones').map(([k, x]) => [k, x.trim()]));
@@ -131,7 +152,14 @@ function completo(f) {
     boton = $('button.lleno', f),
     general = $('.error', f);
   let intentado = false;
-  if (consulta) c.ingreso.min = c.egreso.min = HOY;
+  if (consulta) {
+    c.ingreso.min = c.egreso.min = HOY;
+    $('.elegida-sacar', f).addEventListener('click', () => {
+      c.habitacion.value = '';
+      mostrarElegida(f);
+      c.ingreso.focus();
+    });
+  }
   const revisar = () => {
     const e = errores(f, leer(f));
     for (const i of $$('.dato [name]', f)) marcar(f, i.name, e[i.name]);
@@ -144,7 +172,7 @@ function completo(f) {
       $('output', f).textContent = cuantos(n, 'huésped', 'huéspedes');
       $('.aviso-menores', f).textContent =
         esperados > menores ? `Pusiste ${cuantos(esperados, 'menor', 'menores')}: indicá en qué edades están.` : '';
-      if (c.ingreso.value) c.egreso.min = c.ingreso.value;
+      salidaDespues(c.ingreso, c.egreso);
     }
     if (intentado) revisar();
   });

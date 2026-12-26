@@ -53,9 +53,14 @@
 ::selection {
   background: #bfdcf6;
 }
+/* El recuadro de dónde está parado el teclado: azul fuerte sobre claro, blanco sobre el cielo de Inicio */
 :focus-visible {
-  outline: 3px solid #5aa9e6;
+  outline: 3px solid var(--primario-fuerte);
   outline-offset: 2px;
+}
+.fachada-cabeza :focus-visible,
+.aviso :focus-visible {
+  outline-color: #fff;
 }
 a {
   color: var(--primario);

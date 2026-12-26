@@ -1,13 +1,13 @@
 // Lista de huéspedes: buscador, filtros por temporada, orden, páginas, tarjetas o tabla, y ranking.
-import { leer, leerConTotal } from '../nucleo/api.js';
-import { familiaCorta } from './parentesco.js';
-import { enlaceWhatsApp, fecha, filtroBusqueda, hoy, nombreCompleto } from '../nucleo/formato.js';
-import { icono } from '../nucleo/iconos.js';
-import { el, poner } from '../nucleo/interfaz.js';
-import { MESES, pesos } from '../numeros/calculos.js';
-import { otraTemporada, temporada } from '../estadias/estados.js';
-import { editarHuesped } from './editar.js';
-import { avatar, insignias, lugar } from './insignias.js';
+import { leer, leerConTotal } from '../nucleo/api.js?v=bc03ecee';
+import { familiaCorta } from './parentesco.js?v=bc03ecee';
+import { enlaceWhatsApp, fecha, filtroBusqueda, hoy, nombreCompleto } from '../nucleo/formato.js?v=bc03ecee';
+import { icono } from '../nucleo/iconos.js?v=bc03ecee';
+import { el, poner } from '../nucleo/interfaz.js?v=bc03ecee';
+import { MESES, pesos } from '../numeros/calculos.js?v=bc03ecee';
+import { otraTemporada, temporada } from '../estadias/estados.js?v=bc03ecee';
+import { editarHuesped } from './editar.js?v=bc03ecee';
+import { avatar, insignias, lugar } from './insignias.js?v=bc03ecee';
 
 const ORDENES = {
   ultima: ['Última visita', 'ultima.desc.nullslast'],
@@ -155,7 +155,8 @@ function enTabla(l, ordenar) {
       ),
       el('td', { clase: 'monto fuerte' }, String(h.estadias)),
       el('td', { clase: 'monto' }, String(h.noches)),
-      plata && el('td', { clase: 'monto fuerte en-celular' }, Number(h.cobrado) ? pesos(h.cobrado) : ''),
+      (plata || F.orden === 'cobrado') &&
+        el('td', { clase: 'monto fuerte en-celular' }, Number(h.cobrado) ? pesos(h.cobrado) : ''),
       contacto &&
         el(
           'td',
@@ -354,6 +355,11 @@ export async function vistaHuespedes(raiz) {
       [otraTemporada(actual, -2), otraTemporada(actual, -2)],
     ];
     const activos = ['estadias', 'habitacion', 'ciudad', 'etiqueta', 'celular'].filter((k) => F[k]).length + (F.chicos ? 1 : 0);
+    // Al rehacer los filtros se conserva lo que estaba abierto y dónde estaba parado quien usa el teclado.
+    const abierto = barraFiltros.querySelector('details')?.open,
+      controles = () => [...barraFiltros.querySelectorAll('button,select,summary')],
+      nombre = (x) => x.getAttribute('aria-label') || x.id || x.textContent,
+      foco = controles().find((x) => x === document.activeElement);
     barraFiltros.replaceChildren(
       ...[
         el(
@@ -375,7 +381,7 @@ export async function vistaHuespedes(raiz) {
         ),
         el(
           'details',
-          { open: activos > 0 },
+          { open: abierto ?? activos > 0 },
           el('summary', {}, activos ? `Más filtros (${activos})` : 'Más filtros'),
           el(
             'div',
@@ -460,6 +466,10 @@ export async function vistaHuespedes(raiz) {
           ),
       ].filter(Boolean),
     );
+    if (foco)
+      controles()
+        .find((x) => nombre(x) === nombre(foco))
+        ?.focus();
   }
   const buscador = el('input', {
     type: 'search',

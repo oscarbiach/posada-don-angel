@@ -1,10 +1,10 @@
 // Despensa: precios, compras y ventas de bebidas, cafetería y todo lo que se vende en la posada.
-import { leer, leerTodo, modificar } from '../nucleo/api.js';
-import { enlaceWhatsApp, fecha, hoy, normalizar } from '../nucleo/formato.js';
-import { icono } from '../nucleo/iconos.js';
-import { avisar, el, poner } from '../nucleo/interfaz.js';
-import { pesos } from '../numeros/calculos.js';
-import { inicioTemporada, otraTemporada, temporada } from '../estadias/estados.js';
+import { leer, leerTodo, modificar } from '../nucleo/api.js?v=bc03ecee';
+import { enlaceWhatsApp, fecha, hoy, normalizar } from '../nucleo/formato.js?v=bc03ecee';
+import { icono } from '../nucleo/iconos.js?v=bc03ecee';
+import { avisar, el, poner } from '../nucleo/interfaz.js?v=bc03ecee';
+import { pesos } from '../numeros/calculos.js?v=bc03ecee';
+import { inicioTemporada, otraTemporada, temporada } from '../estadias/estados.js?v=bc03ecee';
 import {
   costoUnidad,
   estadoPrecio,
@@ -17,10 +17,10 @@ import {
   resultado,
   sugerido,
   textoPedido,
-} from './calculos.js';
-import { actualizarCostos, editarProducto, editarProveedor } from './formularios.js';
-import { alojados, guardarMovimientos } from './movimientos.js';
-import { planillaCantidades } from './planilla.js';
+} from './calculos.js?v=bc03ecee';
+import { actualizarCostos, editarProducto, editarProveedor } from './formularios.js?v=bc03ecee';
+import { alojados, guardarMovimientos } from './movimientos.js?v=bc03ecee';
+import { planillaCantidades } from './planilla.js?v=bc03ecee';
 
 const SOLAPAS = [
   ['precios', 'Precios'],
@@ -203,7 +203,7 @@ export async function vistaDespensa(raiz) {
                           'span',
                           { clase: 'producto-costo suave' },
                           c == null ? 'Sin costo' : `Cuesta ${pesos(c)}`,
-                          g != null && el('span', { clase: e }, ` · deja ${Math.round(g)} %`),
+                          g != null && el('span', { clase: e }, ` · deja ${Math.round(g)}\u00a0%`),
                         ),
                         el(
                           'span',
@@ -518,7 +518,11 @@ export async function vistaDespensa(raiz) {
             ),
           ),
         ),
-        el('footer', {}, `Precios del ${fecha(ultima)}. Pueden cambiar sin aviso: dependen de nuestros proveedores.`),
+        el(
+          'footer',
+          {},
+          `${ultima ? `Precios del ${fecha(ultima)}. ` : ''}Pueden cambiar sin aviso: dependen de nuestros proveedores.`,
+        ),
       ),
     ];
   };

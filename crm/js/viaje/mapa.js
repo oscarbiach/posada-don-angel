@@ -1,6 +1,6 @@
 // Mapa en relieve del centro del país con los caminos hacia la posada. Todo sale de datos propios: no consulta ningún servicio.
-import { POSADA } from './localidades.js';
-import { RELIEVE } from './relieve.js';
+import { POSADA } from './localidades.js?v=bc03ecee';
+import { RELIEVE } from './relieve.js?v=bc03ecee';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const forma = (etiqueta, atributos, texto) => {

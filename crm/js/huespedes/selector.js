@@ -1,6 +1,6 @@
-import { leer } from '../nucleo/api.js';
-import { filtroBusqueda, nombreCompleto } from '../nucleo/formato.js';
-import { el } from '../nucleo/interfaz.js';
+import { leer } from '../nucleo/api.js?v=bc03ecee';
+import { filtroBusqueda, nombreCompleto } from '../nucleo/formato.js?v=bc03ecee';
+import { el } from '../nucleo/interfaz.js?v=bc03ecee';
 
 const alcanza = (texto) => texto.trim().length >= 2 && Boolean(filtroBusqueda(texto));
 const buscarFichas = (texto, cuantas, excluir = 0) =>

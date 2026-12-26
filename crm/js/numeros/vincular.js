@@ -1,8 +1,8 @@
 // Cobros del Excel que no se pudieron asociar solos a una estadía: se confirman a mano.
-import { ejecutar, leerConTotal, modificar } from '../nucleo/api.js';
-import { fecha } from '../nucleo/formato.js';
-import { avisar, el, poner } from '../nucleo/interfaz.js';
-import { MESES, pesos } from './calculos.js';
+import { ejecutar, leerConTotal, modificar } from '../nucleo/api.js?v=bc03ecee';
+import { fecha } from '../nucleo/formato.js?v=bc03ecee';
+import { avisar, el, poner } from '../nucleo/interfaz.js?v=bc03ecee';
+import { MESES, pesos } from './calculos.js?v=bc03ecee';
 
 const POR_PAGINA = 15;
 let pagina = 0,
@@ -27,7 +27,8 @@ export async function vistaVincular(raiz) {
       cuando = i.fecha ? fecha(i.fecha) : `${MESES[i.mes - 1]} ${i.anio}`;
     const e = i.estadias;
     const buscar = async (ev) => {
-      ev.currentTarget.disabled = true;
+      const b = ev.currentTarget;
+      b.disabled = true;
       try {
         const c = await ejecutar('candidatos_cobro', { ingreso: i.id });
         caja.replaceChildren(
@@ -52,6 +53,7 @@ export async function vistaVincular(raiz) {
         );
       } catch (x) {
         avisar(x.message, true);
+        b.disabled = false;
       }
     };
     return el(

@@ -1,9 +1,9 @@
-import { ejecutar, leer } from '../nucleo/api.js';
-import { fecha, hoy } from '../nucleo/formato.js';
-import { el, poner } from '../nucleo/interfaz.js';
-import { columnas } from '../nucleo/graficos.js';
-import { indicadores, pesos, porciento, porConcepto, porMes, resumenCanales } from './calculos.js';
-import { editarGasto, editarIngreso } from './formularios.js';
+import { ejecutar, leer } from '../nucleo/api.js?v=bc03ecee';
+import { fecha, hoy } from '../nucleo/formato.js?v=bc03ecee';
+import { el, poner, turno } from '../nucleo/interfaz.js?v=bc03ecee';
+import { columnas } from '../nucleo/graficos.js?v=bc03ecee';
+import { indicadores, pesos, porciento, porConcepto, porMes, resumenCanales } from './calculos.js?v=bc03ecee';
+import { editarGasto, editarIngreso } from './formularios.js?v=bc03ecee';
 
 let elegido,
   mesAbierto = null;
@@ -30,6 +30,7 @@ const tabla = (cabeza, filas, pie) =>
   );
 
 export async function vistaNumeros(raiz) {
+  const vigente = turno(raiz);
   const anios = await ejecutar('resumen_anual', {});
   const actual = new Date().getFullYear();
   if (!anios.some((a) => a.anio === actual))
@@ -137,6 +138,7 @@ export async function vistaNumeros(raiz) {
   }
   pintar();
   const maximo = conceptos[0]?.importe || 1;
+  if (!vigente()) return;
   poner(
     raiz,
     el(

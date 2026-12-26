@@ -32,6 +32,17 @@ p + p {
   position: absolute;
   left: -999px;
 }
+/* Sobre fondos oscuros, el recuadro del teclado va en amarillo; en las tarjetas claras de adentro, no */
+:is(.cabecera, .pie, .portada, .llegar, .paseos, .ambiente, .aviso-web, .visor) :focus-visible {
+  outline-color: #ffc65c;
+}
+:is(.portada-consulta, .ficha-lugar) :focus-visible {
+  outline-color: var(--rio);
+}
+/* Al saltar a una sección, la cabecera fija no la tapa */
+[id] {
+  scroll-margin-top: 5.5rem;
+}
 .saltar:focus {
   left: 1rem;
   top: 1rem;
@@ -940,6 +951,17 @@ main > .portada {
   font-size: clamp(2.7rem, min(5.6vw, 10.4svh), 6.6rem);
   line-height: 1;
   text-wrap: balance;
+}
+.escena::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 45%;
+  z-index: 1;
+  background: linear-gradient(#0b171980, #0b171940 45%, transparent);
+  pointer-events: none;
+}
+.escena > .escena-titulo {
+  z-index: 2;
 }
 .escena::after {
   content: '';
@@ -2314,4 +2336,32 @@ main > .el-lugar {
 }
 [data-fotos-nuevas][hidden] {
   display: none;
+}
+
+/* La habitación elegida, a la vista en el formulario */
+.elegida {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e2);
+  grid-column: 1 / -1;
+  max-width: none;
+  padding: var(--e2) var(--e4);
+  border-radius: var(--radio);
+  background: var(--piedra-1);
+}
+.elegida[hidden] {
+  display: none;
+}
+.elegida-sacar {
+  min-height: 2.75rem;
+  padding: 0 var(--e2);
+  border: 0;
+  background: none;
+  color: var(--vino);
+  text-decoration: underline;
+}
+.flotante.escondido {
+  opacity: 0;
+  visibility: hidden;
 }
