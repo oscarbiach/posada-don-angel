@@ -1,9 +1,9 @@
 // Fichas que podrían ser la misma persona. El sistema propone; los dueños deciden, y una unión se puede deshacer.
-import { crear, ejecutar, leer } from '../nucleo/api.js?v=bc03ecee';
-import { fecha, nombreCompleto } from '../nucleo/formato.js?v=bc03ecee';
-import { icono } from '../nucleo/iconos.js?v=bc03ecee';
-import { avisar, el, poner } from '../nucleo/interfaz.js?v=bc03ecee';
-import { queda } from './comparar-fichas.js?v=bc03ecee';
+import { crear, ejecutar, leer } from '../nucleo/api.js?v=edcc94a6';
+import { fecha, nombreCompleto } from '../nucleo/formato.js?v=edcc94a6';
+import { icono } from '../nucleo/iconos.js?v=edcc94a6';
+import { avisar, el, poner } from '../nucleo/interfaz.js?v=edcc94a6';
+import { queda } from './comparar-fichas.js?v=edcc94a6';
 
 const DE_A = 10;
 let cuantas = DE_A;

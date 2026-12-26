@@ -260,7 +260,7 @@ export const GRUPOS = [
       t(
         'servicios_nota',
         'También hay',
-        'También hay heladeras compartidas, lavandería y agua caliente. Dentro del edificio no se aceptan mascotas.',
+        'También hay heladeras compartidas, lavandería y agua caliente. Las mascotas pueden estar en el parque, pero no dentro del edificio.',
         largo,
       ),
     ],
@@ -359,6 +359,12 @@ Los Duttos (Pizzería p/llevar) | P. Lugones 150 m San Martín | +54 3544 471010
         ayuda: 'La pregunta en un renglón y la respuesta en el siguiente. Dejá un renglón vacío entre una y otra.',
         original: `¿A qué hora se entra y se sale?
 La habitación está lista desde las {hora_ingreso} y se entrega hasta las {hora_salida}. Si llegás antes o te vas más tarde, podés quedarte en el parque ({parque} m²) sin costo.
+
+¿En qué época abren?
+De octubre a abril, y también en algunos fines de semana largos y fechas especiales. Si querés venir en otro momento, consultanos.
+
+¿Puedo llevar a mi mascota?
+Puede estar en el parque, pero no dentro del edificio. Avisanos al consultar.
 
 ¿Puedo desayunar más temprano?
 Sí. Avisanos el día anterior y lo preparamos desde las {desayuno_temprano}.

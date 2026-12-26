@@ -1,5 +1,5 @@
-import { escribirMonto, leerMonto } from '../numeros/calculos.js?v=bc03ecee';
-import { errorNacimiento, escribirNacimiento, leerNacimiento, ponerBarras } from './validaciones.js?v=bc03ecee';
+import { escribirMonto, leerMonto } from '../numeros/calculos.js?v=edcc94a6';
+import { errorNacimiento, escribirNacimiento, leerNacimiento, ponerBarras } from './validaciones.js?v=edcc94a6';
 
 export function el(etiqueta, atributos = {}, ...hijos) {
   const n = document.createElement(etiqueta);

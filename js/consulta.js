@@ -1,7 +1,7 @@
 // Consultas y sugerencias. Lo que se envía llega a «Consultas», en el sistema. El navegador solo puede mandar: nunca lee consultas.
-import { ajustes, plazo } from './ajustes.js?v=bc03ecee';
-import { CLAVE_PUBLICABLE, URL_BASE } from './configuracion.js?v=bc03ecee';
-import { valorDe } from './contenidos-web.js?v=bc03ecee';
+import { ajustes, plazo } from './ajustes.js?v=edcc94a6';
+import { CLAVE_PUBLICABLE, URL_BASE } from './configuracion.js?v=edcc94a6';
+import { valorDe } from './contenidos-web.js?v=edcc94a6';
 
 const LLAVE = 'posada.consulta',
   $ = (s, r = document) => r.querySelector(s),

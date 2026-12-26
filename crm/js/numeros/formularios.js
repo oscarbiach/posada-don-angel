@@ -1,7 +1,7 @@
-import { crear, modificar } from '../nucleo/api.js?v=bc03ecee';
-import { hoy } from '../nucleo/formato.js?v=bc03ecee';
-import { ErrorDeCampo, abrirFormulario, avisar, el } from '../nucleo/interfaz.js?v=bc03ecee';
-import { MESES, escribirMonto, leerMonto, pesos } from './calculos.js?v=bc03ecee';
+import { crear, modificar } from '../nucleo/api.js?v=edcc94a6';
+import { hoy } from '../nucleo/formato.js?v=edcc94a6';
+import { ErrorDeCampo, abrirFormulario, avisar, el } from '../nucleo/interfaz.js?v=edcc94a6';
+import { MESES, escribirMonto, leerMonto, pesos } from './calculos.js?v=edcc94a6';
 
 const monto = (d, clave) => leerMonto(d[clave]) ?? 0;
 const archivar = (tabla, m) => (cerrar) =>

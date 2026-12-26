@@ -1,5 +1,5 @@
-import { icono } from '../nucleo/iconos.js?v=bc03ecee';
-import { el } from '../nucleo/interfaz.js?v=bc03ecee';
+import { icono } from '../nucleo/iconos.js?v=edcc94a6';
+import { el } from '../nucleo/interfaz.js?v=edcc94a6';
 
 export const lugar = (h) =>
   [h.ciudad, h.provincia, h.pais && h.pais !== 'Argentina' && h.pais].filter(Boolean).join(', ') || 'Ciudad sin cargar';

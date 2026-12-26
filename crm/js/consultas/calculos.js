@@ -1,6 +1,6 @@
 // Cuentas y textos de una propuesta. Funciones puras: se prueban en pruebas/propuesta.prueba.js
-import { fecha, noches, sumarDias } from '../nucleo/formato.js?v=bc03ecee';
-import { pesos } from '../numeros/calculos.js?v=bc03ecee';
+import { fecha, noches, sumarDias } from '../nucleo/formato.js?v=edcc94a6';
+import { pesos } from '../numeros/calculos.js?v=edcc94a6';
 
 export const ESCALERA = 'No puedo utilizar escalera';
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;

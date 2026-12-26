@@ -1,15 +1,15 @@
-import { ajustes, cargarAjustes } from './ajustes.js?v=bc03ecee';
-import { aparecer, cabecera, conTransicion, portada, unDia } from './animaciones.js?v=bc03ecee';
-import { escena } from './escena.js?v=bc03ecee';
-import { abrirHabitacion, mapa } from './mapa.js?v=bc03ecee';
-import { parejo } from './parejo.js?v=bc03ecee';
-import { explorador, habitaciones, pasador } from './recorridos.js?v=bc03ecee';
-import { consultas } from './consulta.js?v=bc03ecee';
-import { renglones, urlFoto } from './contenidos-web.js?v=bc03ecee';
+import { ajustes, cargarAjustes } from './ajustes.js?v=edcc94a6';
+import { aparecer, cabecera, conTransicion, portada, unDia } from './animaciones.js?v=edcc94a6';
+import { escena } from './escena.js?v=edcc94a6';
+import { abrirHabitacion, mapa } from './mapa.js?v=edcc94a6';
+import { parejo } from './parejo.js?v=edcc94a6';
+import { explorador, habitaciones, pasador } from './recorridos.js?v=edcc94a6';
+import { consultas } from './consulta.js?v=edcc94a6';
+import { renglones, urlFoto } from './contenidos-web.js?v=edcc94a6';
 
 cargarAjustes();
 if (document.querySelector('[data-precios]'))
-  import('./precios.js?v=bc03ecee').then((m) => m.precios(document.querySelector('[data-precios]')));
+  import('./precios.js?v=edcc94a6').then((m) => m.precios(document.querySelector('[data-precios]')));
 const $ = (s, r = document) => r.querySelector(s),
   $$ = (s, r = document) => [...r.querySelectorAll(s)];
 

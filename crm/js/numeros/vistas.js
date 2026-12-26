@@ -1,9 +1,9 @@
-import { ejecutar, leer } from '../nucleo/api.js?v=bc03ecee';
-import { fecha, hoy } from '../nucleo/formato.js?v=bc03ecee';
-import { el, poner, turno } from '../nucleo/interfaz.js?v=bc03ecee';
-import { columnas } from '../nucleo/graficos.js?v=bc03ecee';
-import { indicadores, pesos, porciento, porConcepto, porMes, resumenCanales } from './calculos.js?v=bc03ecee';
-import { editarGasto, editarIngreso } from './formularios.js?v=bc03ecee';
+import { ejecutar, leer } from '../nucleo/api.js?v=edcc94a6';
+import { fecha, hoy } from '../nucleo/formato.js?v=edcc94a6';
+import { el, poner, turno } from '../nucleo/interfaz.js?v=edcc94a6';
+import { columnas } from '../nucleo/graficos.js?v=edcc94a6';
+import { indicadores, pesos, porciento, porConcepto, porMes, resumenCanales } from './calculos.js?v=edcc94a6';
+import { editarGasto, editarIngreso } from './formularios.js?v=edcc94a6';
 
 let elegido,
   mesAbierto = null;

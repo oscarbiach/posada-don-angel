@@ -1,9 +1,9 @@
 // Buscar o ir a cualquier parte desde el teclado: Ctrl + K. Encuentra huéspedes, secciones y fechas («15/1»).
-import { leer } from './api.js?v=bc03ecee';
-import { filtroBusqueda, hoy, normalizar, nombreCompleto } from './formato.js?v=bc03ecee';
-import { icono } from './iconos.js?v=bc03ecee';
-import { familiaCorta } from '../huespedes/parentesco.js?v=bc03ecee';
-import { el } from './interfaz.js?v=bc03ecee';
+import { leer } from './api.js?v=edcc94a6';
+import { filtroBusqueda, hoy, normalizar, nombreCompleto } from './formato.js?v=edcc94a6';
+import { icono } from './iconos.js?v=edcc94a6';
+import { familiaCorta } from '../huespedes/parentesco.js?v=edcc94a6';
+import { el } from './interfaz.js?v=edcc94a6';
 
 // «15/1» o «15/1/2027». Sin año, la próxima vez que llegue ese día. Se prueba en pruebas/buscador.prueba.js
 export function leerFecha(texto, dia = hoy()) {

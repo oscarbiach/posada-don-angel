@@ -1,8 +1,8 @@
 // Cobros del Excel que no se pudieron asociar solos a una estadía: se confirman a mano.
-import { ejecutar, leerConTotal, modificar } from '../nucleo/api.js?v=bc03ecee';
-import { fecha } from '../nucleo/formato.js?v=bc03ecee';
-import { avisar, el, poner } from '../nucleo/interfaz.js?v=bc03ecee';
-import { MESES, pesos } from './calculos.js?v=bc03ecee';
+import { ejecutar, leerConTotal, modificar } from '../nucleo/api.js?v=edcc94a6';
+import { fecha } from '../nucleo/formato.js?v=edcc94a6';
+import { avisar, el, poner } from '../nucleo/interfaz.js?v=edcc94a6';
+import { MESES, pesos } from './calculos.js?v=edcc94a6';
 
 const POR_PAGINA = 15;
 let pagina = 0,

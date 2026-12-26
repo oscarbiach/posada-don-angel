@@ -1,4 +1,4 @@
-import { URL_BASE, CLAVE_PUBLICABLE } from './configuracion.js?v=bc03ecee';
+import { URL_BASE, CLAVE_PUBLICABLE } from './configuracion.js?v=edcc94a6';
 
 const LLAVE = 'posada.sesion';
 const guardada = () => {

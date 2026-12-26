@@ -1,8 +1,8 @@
-import { crear, ejecutar, leer, modificar } from '../nucleo/api.js?v=bc03ecee';
-import { enlaceWhatsApp, hoy, sumarDias } from '../nucleo/formato.js?v=bc03ecee';
-import { icono } from '../nucleo/iconos.js?v=bc03ecee';
-import { avisar, el, poner } from '../nucleo/interfaz.js?v=bc03ecee';
-import { TIPOS, describir, mensaje } from './textos.js?v=bc03ecee';
+import { crear, ejecutar, leer, modificar } from '../nucleo/api.js?v=edcc94a6';
+import { enlaceWhatsApp, hoy, sumarDias } from '../nucleo/formato.js?v=edcc94a6';
+import { icono } from '../nucleo/iconos.js?v=edcc94a6';
+import { avisar, el, poner } from '../nucleo/interfaz.js?v=edcc94a6';
+import { TIPOS, describir, mensaje } from './textos.js?v=edcc94a6';
 
 export const leerAlertas = (filtro = '') => ejecutar('alertas' + filtro, { dia: hoy() });
 

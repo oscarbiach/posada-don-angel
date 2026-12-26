@@ -1,14 +1,14 @@
 // Calendario de ocupación por habitación, con el código de colores y la opción de ver los del Excel.
-import { leer } from '../nucleo/api.js?v=bc03ecee';
-import { diasDelMes, fecha, hoy, nombreCompleto, sumarDias } from '../nucleo/formato.js?v=bc03ecee';
-import { icono } from '../nucleo/iconos.js?v=bc03ecee';
-import { avisar, el, poner, turno } from '../nucleo/interfaz.js?v=bc03ecee';
-import { pesos } from '../numeros/calculos.js?v=bc03ecee';
-import { mapaDelAnio } from './anio.js?v=bc03ecee';
-import { cambiarColores } from './colores.js?v=bc03ecee';
-import { verEliminadas } from './eliminadas.js?v=bc03ecee';
-import { SENALES, debe, senal, tinta } from './estados.js?v=bc03ecee';
-import { editarEstadia, leerHabitaciones } from './formulario.js?v=bc03ecee';
+import { leer } from '../nucleo/api.js?v=edcc94a6';
+import { diasDelMes, fecha, hoy, nombreCompleto, sumarDias } from '../nucleo/formato.js?v=edcc94a6';
+import { icono } from '../nucleo/iconos.js?v=edcc94a6';
+import { avisar, el, poner, turno } from '../nucleo/interfaz.js?v=edcc94a6';
+import { pesos } from '../numeros/calculos.js?v=edcc94a6';
+import { mapaDelAnio } from './anio.js?v=edcc94a6';
+import { cambiarColores } from './colores.js?v=edcc94a6';
+import { verEliminadas } from './eliminadas.js?v=edcc94a6';
+import { SENALES, debe, senal, tinta } from './estados.js?v=edcc94a6';
+import { editarEstadia, leerHabitaciones } from './formulario.js?v=edcc94a6';
 
 export const CAMPOS =
   'select=*,huespedes!inner(id,apellido,nombre,celular,celular_pais,ciudad,provincia,pais),habitaciones(nombre),ingresos(cobrado,archivado_en)&archivado_en=is.null';

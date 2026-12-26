@@ -1,10 +1,10 @@
 // Despensa: precios, compras y ventas de bebidas, cafetería y todo lo que se vende en la posada.
-import { leer, leerTodo, modificar } from '../nucleo/api.js?v=bc03ecee';
-import { enlaceWhatsApp, fecha, hoy, normalizar } from '../nucleo/formato.js?v=bc03ecee';
-import { icono } from '../nucleo/iconos.js?v=bc03ecee';
-import { avisar, el, poner } from '../nucleo/interfaz.js?v=bc03ecee';
-import { pesos } from '../numeros/calculos.js?v=bc03ecee';
-import { inicioTemporada, otraTemporada, temporada } from '../estadias/estados.js?v=bc03ecee';
+import { leer, leerTodo, modificar } from '../nucleo/api.js?v=edcc94a6';
+import { enlaceWhatsApp, fecha, hoy, normalizar } from '../nucleo/formato.js?v=edcc94a6';
+import { icono } from '../nucleo/iconos.js?v=edcc94a6';
+import { avisar, el, poner } from '../nucleo/interfaz.js?v=edcc94a6';
+import { pesos } from '../numeros/calculos.js?v=edcc94a6';
+import { inicioTemporada, otraTemporada, temporada } from '../estadias/estados.js?v=edcc94a6';
 import {
   costoUnidad,
   estadoPrecio,
@@ -17,10 +17,10 @@ import {
   resultado,
   sugerido,
   textoPedido,
-} from './calculos.js?v=bc03ecee';
-import { actualizarCostos, editarProducto, editarProveedor } from './formularios.js?v=bc03ecee';
-import { alojados, guardarMovimientos } from './movimientos.js?v=bc03ecee';
-import { planillaCantidades } from './planilla.js?v=bc03ecee';
+} from './calculos.js?v=edcc94a6';
+import { actualizarCostos, editarProducto, editarProveedor } from './formularios.js?v=edcc94a6';
+import { alojados, guardarMovimientos } from './movimientos.js?v=edcc94a6';
+import { planillaCantidades } from './planilla.js?v=edcc94a6';
 
 const SOLAPAS = [
   ['precios', 'Precios'],

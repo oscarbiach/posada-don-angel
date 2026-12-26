@@ -1,6 +1,6 @@
 // Quién es quién en la familia de un huésped. Funciones puras: se prueban en pruebas/parentesco.prueba.js
-import { normalizar } from '../nucleo/formato.js?v=bc03ecee';
-import { edadActual } from './insignias.js?v=bc03ecee';
+import { normalizar } from '../nucleo/formato.js?v=edcc94a6';
+import { edadActual } from './insignias.js?v=edcc94a6';
 
 export const VINCULOS = [
   'Esposo/a',

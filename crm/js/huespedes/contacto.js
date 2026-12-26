@@ -1,10 +1,10 @@
 // Carga rápida al llegar: solo lo necesario para volver a encontrar al huésped.
-import { leer, modificar } from '../nucleo/api.js?v=bc03ecee';
-import { abrirFormulario } from '../nucleo/interfaz.js?v=bc03ecee';
-import { nombreCompleto } from '../nucleo/formato.js?v=bc03ecee';
-import { contactos } from '../datos/comparar.js?v=bc03ecee';
-import { CANALES } from '../estadias/estados.js?v=bc03ecee';
-import { celular, celularPais, correo } from './campos.js?v=bc03ecee';
+import { leer, modificar } from '../nucleo/api.js?v=edcc94a6';
+import { abrirFormulario } from '../nucleo/interfaz.js?v=edcc94a6';
+import { nombreCompleto } from '../nucleo/formato.js?v=edcc94a6';
+import { contactos } from '../datos/comparar.js?v=edcc94a6';
+import { CANALES } from '../estadias/estados.js?v=edcc94a6';
+import { celular, celularPais, correo } from './campos.js?v=edcc94a6';
 
 export const SIN_NOMBRE = 'Sin nombre en la planilla';
 

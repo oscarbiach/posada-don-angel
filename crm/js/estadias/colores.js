@@ -1,7 +1,7 @@
 // Colores del calendario: los generales (uno por estado, iguales para los dos dueños) y la paleta para una reserva puntual.
-import { crear, leer, modificar } from '../nucleo/api.js?v=bc03ecee';
-import { abrirFormulario, el } from '../nucleo/interfaz.js?v=bc03ecee';
-import { SENALES, seParecen, tinta } from './estados.js?v=bc03ecee';
+import { crear, leer, modificar } from '../nucleo/api.js?v=edcc94a6';
+import { abrirFormulario, el } from '../nucleo/interfaz.js?v=edcc94a6';
+import { SENALES, seParecen, tinta } from './estados.js?v=edcc94a6';
 
 const LLAVE = 'posada.colores',
   raiz = document.documentElement;

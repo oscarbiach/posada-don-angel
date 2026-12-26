@@ -1,22 +1,22 @@
 // Tablero principal: cómo está la posada hoy y cómo viene la temporada.
-import { ejecutar, leer } from '../nucleo/api.js?v=bc03ecee';
-import { fecha, hoy, nombreCompleto, sumarDias } from '../nucleo/formato.js?v=bc03ecee';
-import { barras, columnas } from '../nucleo/graficos.js?v=bc03ecee';
-import { icono } from '../nucleo/iconos.js?v=bc03ecee';
-import { el, poner, turno } from '../nucleo/interfaz.js?v=bc03ecee';
-import { leerAlertas } from '../alertas/vistas.js?v=bc03ecee';
-import { TIPOS, cuando, fechasFuertes } from '../alertas/textos.js?v=bc03ecee';
-import { inicioTemporada, otraTemporada, senal, temporada } from '../estadias/estados.js?v=bc03ecee';
-import { cambiarHuesped, editarEstadia, leerHabitaciones } from '../estadias/formulario.js?v=bc03ecee';
-import { CAMPOS, etiqueta, nuevaReserva } from '../estadias/vistas.js?v=bc03ecee';
-import { filtrarPorTemporada } from '../huespedes/lista.js?v=bc03ecee';
-import { abrirSemana, leerSemanas } from '../fechas/vistas.js?v=bc03ecee';
-import { esFloja, tramo } from '../fechas/calculos.js?v=bc03ecee';
-import { cargarContacto, SIN_NOMBRE } from '../huespedes/contacto.js?v=bc03ecee';
-import { resumenViaje } from '../viaje/vistas.js?v=bc03ecee';
-import { contarNuevas, contarSugerencias } from '../consultas/vistas.js?v=bc03ecee';
-import { fachada } from './fachada.js?v=bc03ecee';
-import { pesos } from '../numeros/calculos.js?v=bc03ecee';
+import { ejecutar, leer } from '../nucleo/api.js?v=edcc94a6';
+import { fecha, hoy, nombreCompleto, sumarDias } from '../nucleo/formato.js?v=edcc94a6';
+import { barras, columnas } from '../nucleo/graficos.js?v=edcc94a6';
+import { icono } from '../nucleo/iconos.js?v=edcc94a6';
+import { el, poner, turno } from '../nucleo/interfaz.js?v=edcc94a6';
+import { leerAlertas } from '../alertas/vistas.js?v=edcc94a6';
+import { TIPOS, cuando, fechasFuertes } from '../alertas/textos.js?v=edcc94a6';
+import { inicioTemporada, otraTemporada, senal, temporada } from '../estadias/estados.js?v=edcc94a6';
+import { cambiarHuesped, editarEstadia, leerHabitaciones } from '../estadias/formulario.js?v=edcc94a6';
+import { CAMPOS, etiqueta, nuevaReserva } from '../estadias/vistas.js?v=edcc94a6';
+import { filtrarPorTemporada } from '../huespedes/lista.js?v=edcc94a6';
+import { abrirSemana, leerSemanas } from '../fechas/vistas.js?v=edcc94a6';
+import { esFloja, tramo } from '../fechas/calculos.js?v=edcc94a6';
+import { cargarContacto, SIN_NOMBRE } from '../huespedes/contacto.js?v=edcc94a6';
+import { resumenViaje } from '../viaje/vistas.js?v=edcc94a6';
+import { contarNuevas, contarSugerencias } from '../consultas/vistas.js?v=edcc94a6';
+import { fachada } from './fachada.js?v=edcc94a6';
+import { pesos } from '../numeros/calculos.js?v=edcc94a6';
 
 const MES = ['jul', 'ago', 'sep', 'oct', 'nov', 'dic', 'ene', 'feb', 'mar', 'abr', 'may', 'jun'];
 // Pasa las filas por mes a 12 valores, de julio a junio.

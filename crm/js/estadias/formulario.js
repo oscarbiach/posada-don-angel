@@ -1,15 +1,15 @@
-import { crear, leer, modificar } from '../nucleo/api.js?v=bc03ecee';
-import { fecha, hoy, nombreCompleto, noches, normalizar, sePisan, sumarDias } from '../nucleo/formato.js?v=bc03ecee';
-import { abrirFormulario, avisar, el } from '../nucleo/interfaz.js?v=bc03ecee';
-import { escribirMonto, leerMonto, pesos } from '../numeros/calculos.js?v=bc03ecee';
-import { editarIngreso } from '../numeros/formularios.js?v=bc03ecee';
-import { erroresEstadia } from '../nucleo/validaciones.js?v=bc03ecee';
-import { celular, celularPais, correo, cumple, documento } from '../huespedes/campos.js?v=bc03ecee';
-import { campoHuesped, elegirHuesped } from '../huespedes/selector.js?v=bc03ecee';
-import { documentoLibre, editarHuesped, separarCumple } from '../huespedes/editar.js?v=bc03ecee';
-import { campoColor } from './colores.js?v=bc03ecee';
-import { eliminarEstadia } from './eliminadas.js?v=bc03ecee';
-import { CANALES, SENALES, debe, pagado } from './estados.js?v=bc03ecee';
+import { crear, leer, modificar } from '../nucleo/api.js?v=edcc94a6';
+import { fecha, hoy, nombreCompleto, noches, normalizar, sePisan, sumarDias } from '../nucleo/formato.js?v=edcc94a6';
+import { abrirFormulario, avisar, el } from '../nucleo/interfaz.js?v=edcc94a6';
+import { escribirMonto, leerMonto, pesos } from '../numeros/calculos.js?v=edcc94a6';
+import { editarIngreso } from '../numeros/formularios.js?v=edcc94a6';
+import { erroresEstadia } from '../nucleo/validaciones.js?v=edcc94a6';
+import { celular, celularPais, correo, cumple, documento } from '../huespedes/campos.js?v=edcc94a6';
+import { campoHuesped, elegirHuesped } from '../huespedes/selector.js?v=edcc94a6';
+import { documentoLibre, editarHuesped, separarCumple } from '../huespedes/editar.js?v=edcc94a6';
+import { campoColor } from './colores.js?v=edcc94a6';
+import { eliminarEstadia } from './eliminadas.js?v=edcc94a6';
+import { CANALES, SENALES, debe, pagado } from './estados.js?v=edcc94a6';
 
 export const ESTADOS = Object.fromEntries(
   ['reservada', 'alojada', 'finalizada', 'cancelada', 'consulta'].map((k) => [k, SENALES[k].nombre]),
