@@ -1,25 +1,25 @@
-import { haySesion, ingresar, salir, tomarRecuperacion } from './nucleo/api.js?v=edcc94a6';
-import { abrirCambioDeClave, abrirClaveNueva, botonOlvide } from './nucleo/clave.js?v=edcc94a6';
-import { avisar, el, poner } from './nucleo/interfaz.js?v=edcc94a6';
-import { icono } from './nucleo/iconos.js?v=edcc94a6';
-import { parejo } from '../../compartido/parejo.js?v=edcc94a6';
-import { leerAlertas, vistaAlertas } from './alertas/vistas.js?v=edcc94a6';
-import { vistaFicha } from './huespedes/ficha.js?v=edcc94a6';
-import { vistaHuespedes } from './huespedes/lista.js?v=edcc94a6';
-import { vistaTablero } from './tablero/vistas.js?v=edcc94a6';
-import { vistaVincular } from './numeros/vincular.js?v=edcc94a6';
-import { vistaNumeros, vistaPlanilla } from './numeros/vistas.js?v=edcc94a6';
-import { vistaDespensa } from './despensa/vistas.js?v=edcc94a6';
-import { vistaWeb } from './web/vistas.js?v=edcc94a6';
-import { contarNuevas, vistaConsultas } from './consultas/vistas.js?v=edcc94a6';
-import { vistaDatos } from './datos/vistas.js?v=edcc94a6';
-import { vistaFechas } from './fechas/vistas.js?v=edcc94a6';
-import { vistaRepetidas } from './huespedes/repetidas.js?v=edcc94a6';
-import { nuevaReserva, verFecha, vistaCalendario } from './estadias/vistas.js?v=edcc94a6';
-import { cargarColores } from './estadias/colores.js?v=edcc94a6';
-import { vistaAyuda } from './nucleo/ayuda.js?v=edcc94a6';
-import { abrirBuscador } from './nucleo/buscador.js?v=edcc94a6';
-import { vistaOrigenes } from './viaje/vistas.js?v=edcc94a6';
+import { haySesion, ingresar, salir, tomarRecuperacion } from './nucleo/api.js?v=a2f2d372';
+import { abrirCambioDeClave, abrirClaveNueva, botonOlvide } from './nucleo/clave.js?v=a2f2d372';
+import { avisar, el, poner } from './nucleo/interfaz.js?v=a2f2d372';
+import { icono } from './nucleo/iconos.js?v=a2f2d372';
+import { parejo } from '../../compartido/parejo.js?v=a2f2d372';
+import { leerAlertas, vistaAlertas } from './alertas/vistas.js?v=a2f2d372';
+import { vistaFicha } from './huespedes/ficha.js?v=a2f2d372';
+import { vistaHuespedes } from './huespedes/lista.js?v=a2f2d372';
+import { vistaTablero } from './tablero/vistas.js?v=a2f2d372';
+import { vistaVincular } from './numeros/vincular.js?v=a2f2d372';
+import { vistaNumeros, vistaPlanilla } from './numeros/vistas.js?v=a2f2d372';
+import { vistaDespensa } from './despensa/vistas.js?v=a2f2d372';
+import { vistaWeb } from './web/vistas.js?v=a2f2d372';
+import { contarNuevas, vistaConsultas } from './consultas/vistas.js?v=a2f2d372';
+import { vistaDatos } from './datos/vistas.js?v=a2f2d372';
+import { vistaFechas } from './fechas/vistas.js?v=a2f2d372';
+import { vistaRepetidas } from './huespedes/repetidas.js?v=a2f2d372';
+import { nuevaReserva, verFecha, vistaCalendario } from './estadias/vistas.js?v=a2f2d372';
+import { cargarColores } from './estadias/colores.js?v=a2f2d372';
+import { vistaAyuda } from './nucleo/ayuda.js?v=a2f2d372';
+import { abrirBuscador } from './nucleo/buscador.js?v=a2f2d372';
+import { vistaOrigenes } from './viaje/vistas.js?v=a2f2d372';
 
 const app = document.getElementById('app');
 // Nadie puede mostrar el sistema dentro de otra página para robar toques o claves.
@@ -170,9 +170,28 @@ const DESTINOS = [
 ];
 const buscar = () => abrirBuscador(DESTINOS, verFecha);
 
+// En el celular entran cuatro secciones cómodas; las demás se abren con «Más». En la computadora se ven todas.
+const A_LA_VISTA = 4;
+function abrirMas(si) {
+  const boton = document.querySelector('.boton-mas');
+  if (!boton || (boton.getAttribute('aria-expanded') === 'true') === si) return;
+  boton.setAttribute('aria-expanded', String(si));
+  document.getElementById('mas-secciones').classList.toggle('abierto', si);
+}
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.boton-mas')) abrirMas(false);
+});
 function marco(seccion) {
   const enlace = (h, texto, dibujo, extra) =>
     el('a', { href: h, title: texto, 'aria-current': seccion === h && 'page' }, icono(dibujo), el('span', {}, texto), extra);
+  const deSeccion = ([h, t, i]) =>
+    enlace(
+      h,
+      t,
+      i,
+      (i === 'alertas' || i === 'mensaje') &&
+        el('b', { clase: `cuenta-alertas ${i === 'mensaje' ? 'cuenta-consultas' : ''}`, hidden: true }),
+    );
   return el(
     'header',
     { clase: 'barra-superior' },
@@ -196,15 +215,21 @@ function marco(seccion) {
     el(
       'nav',
       { 'aria-label': 'Secciones' },
-      SECCIONES.map(([h, t, i]) =>
-        enlace(
-          h,
-          t,
-          i,
-          (i === 'alertas' || i === 'mensaje') &&
-            el('b', { clase: `cuenta-alertas ${i === 'mensaje' ? 'cuenta-consultas' : ''}`, hidden: true }),
-        ),
+      SECCIONES.slice(0, A_LA_VISTA).map(deSeccion),
+      el(
+        'button',
+        {
+          clase: 'boton-mas',
+          type: 'button',
+          'aria-expanded': 'false',
+          'aria-controls': 'mas-secciones',
+          'data-actual': SECCIONES.findIndex(([h]) => h === seccion) >= A_LA_VISTA && 'si',
+          onclick: (e) => abrirMas(e.currentTarget.getAttribute('aria-expanded') !== 'true'),
+        },
+        icono('menu'),
+        el('span', {}, 'Más'),
       ),
+      el('div', { id: 'mas-secciones', clase: 'mas-secciones' }, SECCIONES.slice(A_LA_VISTA).map(deSeccion)),
     ),
     el(
       'div',
@@ -247,6 +272,10 @@ async function mostrar() {
 }
 
 addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.querySelector('.mas-secciones.abierto')) {
+    abrirMas(false);
+    document.querySelector('.boton-mas').focus();
+  }
   if (!haySesion() || !(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
   const accion = { k: buscar, b: cambiarBarra }[e.key.toLowerCase()];
   if (accion && !(e.key.toLowerCase() === 'b' && document.querySelector('dialog[open]'))) {

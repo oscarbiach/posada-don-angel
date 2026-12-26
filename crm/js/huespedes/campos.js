@@ -1,7 +1,7 @@
 // Qué se pide de cada persona. Lo de todos los días a la vista; el resto, plegado.
-import { PAISES } from '../nucleo/interfaz.js?v=edcc94a6';
-import { errorCelular, errorCorreo, errorDocumento, errorNacimientoCompleto } from '../nucleo/validaciones.js?v=edcc94a6';
-import { VINCULOS } from './parentesco.js?v=edcc94a6';
+import { PAISES } from '../nucleo/interfaz.js?v=a2f2d372';
+import { errorCelular, errorCorreo, errorDocumento, errorNacimientoCompleto } from '../nucleo/validaciones.js?v=a2f2d372';
+import { VINCULOS } from './parentesco.js?v=a2f2d372';
 const documentos = ['DNI', 'Pasaporte', 'Cédula', 'LE', 'LC', 'CUIT/CUIL', 'Otro'];
 const paises = PAISES.map(([c, n]) => [c, `${n} (${c})`]);
 

@@ -1,8 +1,8 @@
-import { crear, modificar } from '../nucleo/api.js?v=edcc94a6';
-import { ErrorDeCampo, avisar, abrirFormulario, el, PAISES } from '../nucleo/interfaz.js?v=edcc94a6';
-import { escribirMonto, leerMonto, pesos } from '../numeros/calculos.js?v=edcc94a6';
-import { errorCelular } from '../nucleo/validaciones.js?v=edcc94a6';
-import { costoUnidad, sugerido } from './calculos.js?v=edcc94a6';
+import { crear, modificar } from '../nucleo/api.js?v=a2f2d372';
+import { ErrorDeCampo, avisar, abrirFormulario, el, PAISES } from '../nucleo/interfaz.js?v=a2f2d372';
+import { escribirMonto, leerMonto, pesos } from '../numeros/calculos.js?v=a2f2d372';
+import { errorCelular } from '../nucleo/validaciones.js?v=a2f2d372';
+import { costoUnidad, sugerido } from './calculos.js?v=a2f2d372';
 
 const monto = (d, k, nombre) => {
   const n = leerMonto(d[k]);

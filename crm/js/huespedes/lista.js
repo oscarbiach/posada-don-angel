@@ -1,13 +1,13 @@
 // Lista de huéspedes: buscador, filtros por temporada, orden, páginas, tarjetas o tabla, y ranking.
-import { leer, leerConTotal } from '../nucleo/api.js?v=edcc94a6';
-import { familiaCorta } from './parentesco.js?v=edcc94a6';
-import { enlaceWhatsApp, fecha, filtroBusqueda, hoy, nombreCompleto } from '../nucleo/formato.js?v=edcc94a6';
-import { icono } from '../nucleo/iconos.js?v=edcc94a6';
-import { el, poner } from '../nucleo/interfaz.js?v=edcc94a6';
-import { MESES, pesos } from '../numeros/calculos.js?v=edcc94a6';
-import { otraTemporada, temporada } from '../estadias/estados.js?v=edcc94a6';
-import { editarHuesped } from './editar.js?v=edcc94a6';
-import { avatar, insignias, lugar } from './insignias.js?v=edcc94a6';
+import { leer, leerConTotal } from '../nucleo/api.js?v=a2f2d372';
+import { familiaCorta } from './parentesco.js?v=a2f2d372';
+import { enlaceWhatsApp, fecha, filtroBusqueda, hoy, nombreCompleto } from '../nucleo/formato.js?v=a2f2d372';
+import { icono } from '../nucleo/iconos.js?v=a2f2d372';
+import { el, poner } from '../nucleo/interfaz.js?v=a2f2d372';
+import { MESES, pesos } from '../numeros/calculos.js?v=a2f2d372';
+import { otraTemporada, temporada } from '../estadias/estados.js?v=a2f2d372';
+import { editarHuesped } from './editar.js?v=a2f2d372';
+import { avatar, insignias, lugar } from './insignias.js?v=a2f2d372';
 
 const ORDENES = {
   ultima: ['Última visita', 'ultima.desc.nullslast'],

@@ -1,11 +1,11 @@
 // Fechas flojas: las próximas diez semanas y a quién invitar en cada una. Ningún mensaje sale solo.
-import { crear, ejecutar } from '../nucleo/api.js?v=edcc94a6';
-import { enlaceWhatsApp, fecha, hoy, nombreCompleto } from '../nucleo/formato.js?v=edcc94a6';
-import { icono } from '../nucleo/iconos.js?v=edcc94a6';
-import { avisar, el, poner } from '../nucleo/interfaz.js?v=edcc94a6';
-import { nombreCorto } from '../alertas/textos.js?v=edcc94a6';
-import { cargarContacto } from '../huespedes/contacto.js?v=edcc94a6';
-import { esFloja, invitacion, libres, tramo } from './calculos.js?v=edcc94a6';
+import { crear, ejecutar } from '../nucleo/api.js?v=a2f2d372';
+import { enlaceWhatsApp, fecha, hoy, nombreCompleto } from '../nucleo/formato.js?v=a2f2d372';
+import { icono } from '../nucleo/iconos.js?v=a2f2d372';
+import { avisar, el, poner } from '../nucleo/interfaz.js?v=a2f2d372';
+import { nombreCorto } from '../alertas/textos.js?v=a2f2d372';
+import { cargarContacto } from '../huespedes/contacto.js?v=a2f2d372';
+import { esFloja, invitacion, libres, tramo } from './calculos.js?v=a2f2d372';
 
 export const leerSemanas = () => ejecutar('semanas', { dia: hoy() });
 const n = (x) => Number(x).toLocaleString('es-AR', { maximumFractionDigits: 0 }),

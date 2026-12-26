@@ -1,6 +1,6 @@
 // Contraseña: cambiarla desde adentro, pedir el correo de recuperación y elegir una nueva al volver de ese correo.
-import { cambiarClave, haySesion, pedirRecuperacion, ponerClave } from './api.js?v=edcc94a6';
-import { abrirFormulario, avisar, el, ErrorDeCampo } from './interfaz.js?v=edcc94a6';
+import { cambiarClave, haySesion, pedirRecuperacion, ponerClave } from './api.js?v=a2f2d372';
+import { abrirFormulario, avisar, el, ErrorDeCampo } from './interfaz.js?v=a2f2d372';
 
 const LARGO = 8;
 // Se mira lo escrito tal cual: un espacio de más en una contraseña no se ve y después no deja entrar.

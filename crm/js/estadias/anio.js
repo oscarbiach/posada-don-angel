@@ -1,8 +1,8 @@
 // El año de un vistazo: un cuadro por día, más oscuro cuantas más habitaciones ocupadas. Se prueba en pruebas/anio.prueba.js
-import { leer } from '../nucleo/api.js?v=edcc94a6';
-import { hoy, sumarDias } from '../nucleo/formato.js?v=edcc94a6';
-import { el } from '../nucleo/interfaz.js?v=edcc94a6';
-import { MESES } from '../numeros/calculos.js?v=edcc94a6';
+import { leer } from '../nucleo/api.js?v=a2f2d372';
+import { hoy, sumarDias } from '../nucleo/formato.js?v=a2f2d372';
+import { el } from '../nucleo/interfaz.js?v=a2f2d372';
+import { MESES } from '../numeros/calculos.js?v=a2f2d372';
 
 // Habitaciones distintas ocupadas cada noche, como { '2027-01-05': 3 }.
 export function ocupadasPorDia(estadias, desde, hasta) {

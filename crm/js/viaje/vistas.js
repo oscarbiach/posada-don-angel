@@ -1,13 +1,13 @@
 // El viaje de cada huésped (en su ficha) y el mapa de dónde vienen todos (#/origenes).
-import { leer, leerConTotal, modificar } from '../nucleo/api.js?v=edcc94a6';
-import { nombreCompleto, normalizar } from '../nucleo/formato.js?v=edcc94a6';
-import { barras } from '../nucleo/graficos.js?v=edcc94a6';
-import { icono } from '../nucleo/iconos.js?v=edcc94a6';
-import { avisar, el, poner } from '../nucleo/interfaz.js?v=edcc94a6';
-import { filtrarPorCiudad } from '../huespedes/lista.js?v=edcc94a6';
-import { agrupar, duracion, origen, salida } from './calculos.js?v=edcc94a6';
-import { LOCALIDADES } from './localidades.js?v=edcc94a6';
-import { mapaOrigenes } from './mapa.js?v=edcc94a6';
+import { leer, leerConTotal, modificar } from '../nucleo/api.js?v=a2f2d372';
+import { nombreCompleto, normalizar } from '../nucleo/formato.js?v=a2f2d372';
+import { barras } from '../nucleo/graficos.js?v=a2f2d372';
+import { icono } from '../nucleo/iconos.js?v=a2f2d372';
+import { avisar, el, poner } from '../nucleo/interfaz.js?v=a2f2d372';
+import { filtrarPorCiudad } from '../huespedes/lista.js?v=a2f2d372';
+import { agrupar, duracion, origen, salida } from './calculos.js?v=a2f2d372';
+import { LOCALIDADES } from './localidades.js?v=a2f2d372';
+import { mapaOrigenes } from './mapa.js?v=a2f2d372';
 
 const EXTRANJERAS = ['Uruguay', 'Chile'];
 const numero = (n) => n.toLocaleString('es-AR');

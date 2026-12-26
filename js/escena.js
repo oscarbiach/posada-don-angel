@@ -1,6 +1,6 @@
 // Portada: al deslizar cae la tarde. El título baja como el sol y se esconde detrás de las sierras.
 // Usa GSAP (recursos/gsap.min.js), que se descarga solo si la web se anima (ver movimiento.js). Sin GSAP queda la foto de día, quieta.
-import { seMueve } from './animaciones.js?v=edcc94a6';
+import { seMueve } from './animaciones.js?v=a2f2d372';
 export const ESCENA = {
   titulo: [0, 0.5],
   cielo: [0.14, 0.5],

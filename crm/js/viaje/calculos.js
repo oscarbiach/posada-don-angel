@@ -1,6 +1,6 @@
 // De dónde viene cada huésped y cuánto tarda en llegar. Funciones puras: se prueban en pruebas/viaje.prueba.js
-import { enlaceWhatsApp, normalizar } from '../nucleo/formato.js?v=edcc94a6';
-import { LOCALIDADES } from './localidades.js?v=edcc94a6';
+import { enlaceWhatsApp, normalizar } from '../nucleo/formato.js?v=a2f2d372';
+import { LOCALIDADES } from './localidades.js?v=a2f2d372';
 
 const limpio = (t) =>
   normalizar(String(t ?? ''))

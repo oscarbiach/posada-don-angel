@@ -1,5 +1,5 @@
 // Gráficos en HTML: cada barra lleva su valor en texto para lectores de pantalla.
-import { el } from './interfaz.js?v=edcc94a6';
+import { el } from './interfaz.js?v=a2f2d372';
 
 // series: [{ nombre, clase, valores }]. Columnas agrupadas por etiqueta.
 export function columnas({ etiquetas, series, formato = String, alTocar, titulo }) {

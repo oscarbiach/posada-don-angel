@@ -15,8 +15,12 @@
 .barra-cabeza img {
   width: 8rem;
 }
-.boton-barra {
+.boton-barra,
+.boton-mas {
   display: none;
+}
+.mas-secciones {
+  display: contents;
 }
 .barra-superior nav a,
 .utilidades a,
@@ -86,20 +90,80 @@
     z-index: 10;
     inset: auto 0 0;
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 2px;
     padding: var(--e1) var(--e1) calc(var(--e1) + env(safe-area-inset-bottom));
     background: var(--superficie);
     border-top: 1px solid var(--borde);
     box-shadow: 0 -4px 16px rgb(22 35 59 / 0.08);
   }
-  .barra-superior nav a {
+  .barra-superior nav a,
+  .boton-mas {
+    position: relative;
+    display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
     gap: 2px;
+    min-width: 0;
     min-height: 3.6rem;
-    font-size: clamp(0.56rem, 2.45vw, 0.78rem);
-    letter-spacing: -0.025em;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radio);
+    background: none;
+    color: var(--texto-suave);
+    font-size: clamp(0.76rem, 3.3vw, 0.875rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .barra-superior nav a[aria-current],
+  .boton-mas[data-actual] {
+    background: var(--primario);
+    color: #fff;
+  }
+  .boton-mas[aria-expanded='true']:not([data-actual]) {
+    background: var(--piedra-2);
+    color: var(--texto);
+  }
+  /* Punto rojo: hay alertas adentro de «Más» */
+  .barra-superior nav:has(.mas-secciones .cuenta-alertas:not([hidden])) .boton-mas::after {
+    content: '';
+    position: absolute;
+    top: 0.4rem;
+    left: 58%;
+    width: 0.7rem;
+    height: 0.7rem;
+    border: 2px solid var(--superficie);
+    border-radius: 50%;
+    background: var(--peligro);
+  }
+  .mas-secciones {
+    position: absolute;
+    right: var(--e2);
+    bottom: calc(100% + var(--e2));
+    display: none;
+    width: min(16rem, 80vw);
+    padding: var(--e2);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-grande);
+    background: var(--superficie);
+    box-shadow: var(--sombra);
+  }
+  .mas-secciones.abierto {
+    display: grid;
+    gap: var(--e1);
+  }
+  .barra-superior .mas-secciones a {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--e3);
+    min-height: 3rem;
+    padding: 0 var(--e3);
+    font-size: 1.05rem;
+  }
+  .barra-superior .mas-secciones .cuenta-alertas {
+    position: static;
+    margin-left: auto;
   }
   .cuenta-alertas {
     position: absolute;

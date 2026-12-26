@@ -1,11 +1,11 @@
 // Generador de propuestas: hace las cuentas y escribe el mail tipo. No manda nada: se copia, se revisa y lo mandan los dueños.
-import { crear, leer, modificar } from '../nucleo/api.js?v=edcc94a6';
-import { enlaceWhatsApp, noches } from '../nucleo/formato.js?v=edcc94a6';
-import { abrirFormulario, avisar, el } from '../nucleo/interfaz.js?v=edcc94a6';
-import { leerHabitaciones } from '../estadias/formulario.js?v=edcc94a6';
-import { leerMonto, pesos } from '../numeros/calculos.js?v=edcc94a6';
-import { ESCALERA, TEXTO_FIJO, calcular, redactar, sugerir } from './calculos.js?v=edcc94a6';
-import { leerTarifas } from './tarifas.js?v=edcc94a6';
+import { crear, leer, modificar } from '../nucleo/api.js?v=a2f2d372';
+import { enlaceWhatsApp, noches } from '../nucleo/formato.js?v=a2f2d372';
+import { abrirFormulario, avisar, el } from '../nucleo/interfaz.js?v=a2f2d372';
+import { leerHabitaciones } from '../estadias/formulario.js?v=a2f2d372';
+import { leerMonto, pesos } from '../numeros/calculos.js?v=a2f2d372';
+import { ESCALERA, TEXTO_FIJO, calcular, redactar, sugerir } from './calculos.js?v=a2f2d372';
+import { leerTarifas } from './tarifas.js?v=a2f2d372';
 
 export async function ocupadasEntre(ingreso, egreso) {
   if (!ingreso || !egreso || egreso <= ingreso) return new Set();

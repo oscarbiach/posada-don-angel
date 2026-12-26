@@ -1,9 +1,9 @@
 // Eliminar una reserva la saca de todos lados, pero queda guardada en «Reservas eliminadas» y se puede recuperar.
-import { leer, modificar } from '../nucleo/api.js?v=edcc94a6';
-import { fecha, nombreCompleto } from '../nucleo/formato.js?v=edcc94a6';
-import { avisar, el } from '../nucleo/interfaz.js?v=edcc94a6';
-import { pesos } from '../numeros/calculos.js?v=edcc94a6';
-import { pagado } from './estados.js?v=edcc94a6';
+import { leer, modificar } from '../nucleo/api.js?v=a2f2d372';
+import { fecha, nombreCompleto } from '../nucleo/formato.js?v=a2f2d372';
+import { avisar, el } from '../nucleo/interfaz.js?v=a2f2d372';
+import { pesos } from '../numeros/calculos.js?v=a2f2d372';
+import { pagado } from './estados.js?v=a2f2d372';
 
 const repintar = () => dispatchEvent(new Event('hashchange'));
 const fechas = (e) => (e.ingreso ? `del ${fecha(e.ingreso)} al ${fecha(e.egreso)}` : 'sin fechas');

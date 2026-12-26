@@ -1,8 +1,8 @@
 // Tarifas por huésped y por noche. Se usan solo en las propuestas: nunca se publican en la web.
-import { crear, leer, modificar } from '../nucleo/api.js?v=edcc94a6';
-import { fecha } from '../nucleo/formato.js?v=edcc94a6';
-import { abrirFormulario, avisar, el } from '../nucleo/interfaz.js?v=edcc94a6';
-import { escribirMonto, leerMonto, pesos } from '../numeros/calculos.js?v=edcc94a6';
+import { crear, leer, modificar } from '../nucleo/api.js?v=a2f2d372';
+import { fecha } from '../nucleo/formato.js?v=a2f2d372';
+import { abrirFormulario, avisar, el } from '../nucleo/interfaz.js?v=a2f2d372';
+import { escribirMonto, leerMonto, pesos } from '../numeros/calculos.js?v=a2f2d372';
 
 export const leerTarifas = () => leer('tarifas?select=*&archivado_en=is.null&order=desde.asc.nullslast,id&limit=500');
 

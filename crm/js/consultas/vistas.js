@@ -1,13 +1,13 @@
 // Consultas y sugerencias que llegan desde la página web, propuestas y tarifas.
-import { leer, modificar } from '../nucleo/api.js?v=edcc94a6';
-import { enlaceWhatsApp, fecha, noches } from '../nucleo/formato.js?v=edcc94a6';
-import { icono } from '../nucleo/iconos.js?v=edcc94a6';
-import { avisar, el, poner } from '../nucleo/interfaz.js?v=edcc94a6';
-import { nuevaReserva, verFecha } from '../estadias/vistas.js?v=edcc94a6';
-import { leerHabitaciones } from '../estadias/formulario.js?v=edcc94a6';
-import { ESCALERA, sugerir } from './calculos.js?v=edcc94a6';
-import { armarPropuesta, editarTextoFijo, ocupadasEntre } from './propuesta.js?v=edcc94a6';
-import { leerTarifas, panelTarifas } from './tarifas.js?v=edcc94a6';
+import { leer, modificar } from '../nucleo/api.js?v=a2f2d372';
+import { enlaceWhatsApp, fecha, noches } from '../nucleo/formato.js?v=a2f2d372';
+import { icono } from '../nucleo/iconos.js?v=a2f2d372';
+import { avisar, el, poner } from '../nucleo/interfaz.js?v=a2f2d372';
+import { nuevaReserva, verFecha } from '../estadias/vistas.js?v=a2f2d372';
+import { leerHabitaciones } from '../estadias/formulario.js?v=a2f2d372';
+import { ESCALERA, sugerir } from './calculos.js?v=a2f2d372';
+import { armarPropuesta, editarTextoFijo, ocupadasEntre } from './propuesta.js?v=a2f2d372';
+import { leerTarifas, panelTarifas } from './tarifas.js?v=a2f2d372';
 
 const VISTAS = [
   ['nuevas', 'Sin responder'],

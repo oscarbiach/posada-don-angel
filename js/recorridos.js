@@ -1,5 +1,5 @@
 // Habitaciones (carrusel, «¿Cuántos son?» y fotos) y lugares (filtros y ficha). El movimiento está en animaciones.js y animaciones.css
-import { alCentro, seMueve } from './animaciones.js?v=edcc94a6';
+import { alCentro, seMueve } from './animaciones.js?v=a2f2d372';
 const $ = (s, r = document) => r.querySelector(s),
   $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const visibles = (l) => l.filter((x) => !x.hidden);

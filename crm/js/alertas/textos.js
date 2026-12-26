@@ -1,6 +1,6 @@
 // Qué dice cada alerta y qué se puede hacer. Nada se envía solo: WhatsApp se abre con el mensaje escrito para revisarlo.
-import { fecha } from '../nucleo/formato.js?v=edcc94a6';
-import { pesos } from '../numeros/calculos.js?v=edcc94a6';
+import { fecha } from '../nucleo/formato.js?v=a2f2d372';
+import { pesos } from '../numeros/calculos.js?v=a2f2d372';
 
 // tipo: [título, icono, tono]
 export const TIPOS = {

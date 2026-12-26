@@ -1,17 +1,17 @@
 // Excel y copias: traer del Excel lo que falta en todo el CRM, llevarlo todo a Excel y guardar copias.
-import { ejecutar, leer } from '../nucleo/api.js?v=edcc94a6';
-import { fecha, hoy, nombreCompleto } from '../nucleo/formato.js?v=edcc94a6';
-import { abrirCambioDeClave } from '../nucleo/clave.js?v=edcc94a6';
-import { icono } from '../nucleo/iconos.js?v=edcc94a6';
-import { avisar, el, poner } from '../nucleo/interfaz.js?v=edcc94a6';
-import { etiqueta } from '../estadias/vistas.js?v=edcc94a6';
-import { leerHabitaciones } from '../estadias/formulario.js?v=edcc94a6';
-import { MESES, pesos } from '../numeros/calculos.js?v=edcc94a6';
-import { comparar, paraGuardar } from './comparar.js?v=edcc94a6';
-import { compararCobros, compararGastos, copiarHojas, leerCobros, leerGastos } from './cuentas.js?v=edcc94a6';
-import { bajarCopia } from './copia.js?v=edcc94a6';
-import { exportarExcel } from './exportar.js?v=edcc94a6';
-import { leerCalendarios } from './planilla.js?v=edcc94a6';
+import { ejecutar, leer } from '../nucleo/api.js?v=a2f2d372';
+import { fecha, hoy, nombreCompleto } from '../nucleo/formato.js?v=a2f2d372';
+import { abrirCambioDeClave } from '../nucleo/clave.js?v=a2f2d372';
+import { icono } from '../nucleo/iconos.js?v=a2f2d372';
+import { avisar, el, poner } from '../nucleo/interfaz.js?v=a2f2d372';
+import { etiqueta } from '../estadias/vistas.js?v=a2f2d372';
+import { leerHabitaciones } from '../estadias/formulario.js?v=a2f2d372';
+import { MESES, pesos } from '../numeros/calculos.js?v=a2f2d372';
+import { comparar, paraGuardar } from './comparar.js?v=a2f2d372';
+import { compararCobros, compararGastos, copiarHojas, leerCobros, leerGastos } from './cuentas.js?v=a2f2d372';
+import { bajarCopia } from './copia.js?v=a2f2d372';
+import { exportarExcel } from './exportar.js?v=a2f2d372';
+import { leerCalendarios } from './planilla.js?v=a2f2d372';
 
 const pausa = () => new Promise((r) => setTimeout(r, 30)),
   cant = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
@@ -25,7 +25,7 @@ async function todas(ruta) {
 }
 
 async function abrirExcel(archivo) {
-  const X = await import('../../recursos/xlsx.js?v=edcc94a6');
+  const X = await import('../../recursos/xlsx.js?v=a2f2d372');
   let w;
   try {
     w = X.read(new Uint8Array(await archivo.arrayBuffer()), { cellStyles: true });

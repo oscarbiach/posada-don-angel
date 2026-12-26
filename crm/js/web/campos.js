@@ -1,6 +1,6 @@
-import { subirFoto } from '../nucleo/api.js?v=edcc94a6';
-import { el } from '../nucleo/interfaz.js?v=edcc94a6';
-import { renglones, urlFoto } from '../../../compartido/contenidos-web.js?v=edcc94a6';
+import { subirFoto } from '../nucleo/api.js?v=a2f2d372';
+import { el } from '../nucleo/interfaz.js?v=a2f2d372';
+import { renglones, urlFoto } from '../../../compartido/contenidos-web.js?v=a2f2d372';
 
 const LADO = 1800;
 const ver = (v) => (v.startsWith('https:') ? v : '../' + v);

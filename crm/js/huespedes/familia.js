@@ -1,12 +1,12 @@
 // Panel «Familia y con quién viaja»: pareja primero, después hijos y el resto. Cada uno puede tener también su propia ficha.
-import { leer, modificar } from '../nucleo/api.js?v=edcc94a6';
-import { fecha, hoy, nombreCompleto } from '../nucleo/formato.js?v=edcc94a6';
-import { icono } from '../nucleo/iconos.js?v=edcc94a6';
-import { avisar, el } from '../nucleo/interfaz.js?v=edcc94a6';
-import { editarAcompanante } from './editar.js?v=edcc94a6';
-import { edadActual } from './insignias.js?v=edcc94a6';
-import { pistas, porVinculo } from './parentesco.js?v=edcc94a6';
-import { elegirHuesped } from './selector.js?v=edcc94a6';
+import { leer, modificar } from '../nucleo/api.js?v=a2f2d372';
+import { fecha, hoy, nombreCompleto } from '../nucleo/formato.js?v=a2f2d372';
+import { icono } from '../nucleo/iconos.js?v=a2f2d372';
+import { avisar, el } from '../nucleo/interfaz.js?v=a2f2d372';
+import { editarAcompanante } from './editar.js?v=a2f2d372';
+import { edadActual } from './insignias.js?v=a2f2d372';
+import { pistas, porVinculo } from './parentesco.js?v=a2f2d372';
+import { elegirHuesped } from './selector.js?v=a2f2d372';
 
 // Fichas donde este huésped figura como familiar de otro.
 export async function leerParientes(id) {
