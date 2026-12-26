@@ -116,22 +116,20 @@
   }
 }
 /* Quien pidió menos movimiento en su dispositivo ve todo quieto */
+.sin-movimiento .portada-fotos > .activa img,
+.sin-movimiento [data-profundidad] img,
+.sin-movimiento .escena-titulo h1,
+.sin-movimiento .portada-texto > *,
+.sin-movimiento .portada-consulta {
+  animation: none !important;
+}
+.sin-movimiento.con-js [data-aparece],
+.sin-movimiento.con-js [data-aparece='grupo'] > * {
+  opacity: 1 !important;
+  transform: none !important;
+}
 .sin-movimiento {
-  .portada-fotos > .activa img,
-  [data-profundidad] img,
-  .escena-titulo h1,
-  .portada-texto > *,
-  .portada-consulta {
-    animation: none !important;
-  }
-  &.con-js [data-aparece],
-  &.con-js [data-aparece='grupo'] > * {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  & {
-    scroll-behavior: auto;
-  }
+  scroll-behavior: auto;
 }
 /* 7. Logo de la cabecera y botón flotante: cambian junto con la cabecera */
 .cabecera img,

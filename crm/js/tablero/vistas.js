@@ -14,7 +14,7 @@ import { abrirSemana, leerSemanas } from '../fechas/vistas.js';
 import { esFloja, tramo } from '../fechas/calculos.js';
 import { cargarContacto, SIN_NOMBRE } from '../huespedes/contacto.js';
 import { resumenViaje } from '../viaje/vistas.js';
-import { contarNuevas } from '../consultas/vistas.js';
+import { contarNuevas, contarSugerencias } from '../consultas/vistas.js';
 import { fachada } from './fachada.js';
 import { pesos } from '../numeros/calculos.js';
 
@@ -32,7 +32,7 @@ let elegida;
 export async function vistaTablero(raiz) {
   const d = hoy(),
     actual = temporada(d);
-  const [hab, est, mensual, alertas, mesActual, semanas, consultas] = await Promise.all([
+  const [hab, est, mensual, alertas, mesActual, semanas, consultas, sugerencias] = await Promise.all([
     leerHabitaciones(),
     leer(`estadias?${CAMPOS}&estado=in.(reservada,alojada)&egreso=gte.${d}&order=ingreso&limit=500`),
     ejecutar('ocupacion_mensual', {}),
@@ -40,6 +40,7 @@ export async function vistaTablero(raiz) {
     leer(`ingresos?select=cobrado&archivado_en=is.null&anio=eq.${+d.slice(0, 4)}&mes=eq.${+d.slice(5, 7)}&limit=1000`),
     leerSemanas(),
     contarNuevas().catch(() => 0),
+    contarSugerencias().catch(() => 0),
   ]);
   const temporadas = [...new Set([actual, ...mensual.map((f) => temporada(`${f.anio}-${String(f.mes).padStart(2, '0')}-01`))])]
     .sort()
@@ -118,7 +119,7 @@ export async function vistaTablero(raiz) {
           },
           'Cargar contacto',
         ));
-  const movimiento = (titulo, l, vacio, texto) =>
+  const movimiento = (titulo, l, vacio, texto, tope = 8) =>
     el(
       'section',
       { clase: 'panel-blanco' },
@@ -128,7 +129,7 @@ export async function vistaTablero(raiz) {
             'ul',
             { clase: 'movimientos' },
             l
-              .slice(0, 8)
+              .slice(0, tope)
               .map((e) =>
                 el(
                   'li',
@@ -208,6 +209,14 @@ export async function vistaTablero(raiz) {
         ),
         el('span', {}, 'Ver'),
       ),
+    sugerencias > 0 &&
+      el(
+        'a',
+        { clase: 'aviso-consultas', href: '#/consultas' },
+        icono('mensaje'),
+        el('strong', {}, sugerencias === 1 ? 'Hay una sugerencia nueva' : `Hay ${sugerencias} sugerencias nuevas`),
+        el('span', {}, 'Ver'),
+      ),
     !est.length &&
       el(
         'p',
@@ -252,7 +261,13 @@ export async function vistaTablero(raiz) {
       movimiento('Próximas llegadas', proximas, 'No hay reservas próximas.', (e) =>
         [cuando(e.ingreso, d), resumenViaje(e.huespedes)].filter(Boolean).join(' · '),
       ),
-      movimiento('Alojados', adentro, 'No hay nadie alojado.', (e) => `hasta el ${fecha(e.egreso).slice(0, 5)}`),
+      movimiento(
+        'Alojados',
+        [...salen, ...adentro],
+        'No hay nadie alojado.',
+        (e) => (e.egreso === d ? 'se va hoy' : `hasta el ${fecha(e.egreso).slice(0, 5)}`),
+        30,
+      ),
     ),
     (flojas.length > 0 || fuertes.length > 0) &&
       el(

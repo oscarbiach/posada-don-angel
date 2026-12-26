@@ -6,7 +6,7 @@
   padding: 0;
   list-style: none;
 }
-.consulta {
+.tarjeta-consulta {
   display: grid;
   gap: var(--e2);
   padding: var(--e4);
@@ -15,7 +15,7 @@
   background: var(--superficie);
   box-shadow: var(--sombra-panel);
 }
-.consulta p {
+.tarjeta-consulta p {
   margin: 0;
 }
 .consulta-cabeza {
@@ -56,7 +56,7 @@
 .consulta-lugar.sin-lugar {
   background: var(--peligro-suave);
 }
-.consulta pre {
+.tarjeta-consulta pre {
   max-height: 22rem;
   margin: var(--e2) 0 0;
   padding: var(--e4);

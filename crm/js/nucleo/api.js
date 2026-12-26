@@ -4,6 +4,13 @@ const LLAVE = 'posada.sesion';
 let sesion = JSON.parse(localStorage.getItem(LLAVE) || 'null');
 let renovando = null;
 
+// Corta un pedido que tarda demasiado. AbortSignal.timeout no existe en iPhone con iOS 15.
+const plazo = (ms) => {
+  const c = new AbortController();
+  setTimeout(() => c.abort(), ms);
+  return c.signal;
+};
+
 export const haySesion = () => Boolean(sesion);
 
 function guardarSesion(datos) {
@@ -14,7 +21,7 @@ function guardarSesion(datos) {
 
 async function llamar(ruta, opciones) {
   try {
-    return await fetch(URL_BASE + ruta, { signal: AbortSignal.timeout(20000), ...opciones });
+    return await fetch(URL_BASE + ruta, { signal: plazo(20000), ...opciones });
   } catch {
     throw new Error('No hay conexión. Lo que escribiste sigue en pantalla: probá de nuevo.');
   }
@@ -99,7 +106,7 @@ export async function subirFoto(foto) {
     method: 'POST',
     headers: { apikey: CLAVE_PUBLICABLE, Authorization: 'Bearer ' + (await acceso()), 'Content-Type': 'image/webp' },
     body: foto,
-    signal: AbortSignal.timeout(60000),
+    signal: plazo(60000),
   });
   if (!r.ok) throw new Error('No se pudo subir la foto. Probá de nuevo.');
   return `${URL_BASE}/storage/v1/object/public/web/${nombre}`;

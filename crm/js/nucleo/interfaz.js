@@ -17,6 +17,7 @@ export function el(etiqueta, atributos = {}, ...hijos) {
 // Reemplaza el contenido ignorando vacíos (null, false), que el navegador escribiría como texto.
 export const poner = (raiz, ...hijos) => raiz.replaceChildren(...hijos.flat(Infinity).filter((h) => h != null && h !== false));
 
+let cajaAvisos;
 // accion: { texto, hacer } agrega un botón al aviso, por ejemplo para deshacer.
 export function avisar(texto, esError = false, accion = null) {
   const a = el(
@@ -35,7 +36,14 @@ export function avisar(texto, esError = false, accion = null) {
         accion.texto,
       ),
   );
-  document.getElementById('avisos').replaceChildren(a);
+  // Con una ventana abierta el aviso va adentro, porque si no queda tapado. Al cerrarla vuelve a su lugar.
+  cajaAvisos ??= document.getElementById('avisos');
+  const ventana = [...document.querySelectorAll('dialog[open]')].at(-1);
+  if (cajaAvisos.parentNode !== (ventana || document.body)) {
+    (ventana || document.body).append(cajaAvisos);
+    ventana?.addEventListener('close', () => document.body.append(cajaAvisos), { once: true });
+  }
+  cajaAvisos.replaceChildren(a);
   setTimeout(() => a.remove(), esError || accion ? 7000 : 3200);
 }
 

@@ -32,7 +32,7 @@ export function habitaciones(raiz) {
     estado.textContent = n
       ? `Para ${n === 1 ? 'una persona' : `${n} personas`} ${nombres.length === 1 ? 'sirve la habitación' : 'sirven las habitaciones'} ${new Intl.ListFormat('es').format(nombres)}. También se pueden combinar.`
       : '';
-    const justa = n && sirven.toSorted((x, y) => x.dataset.capacidad - y.dataset.capacidad)[0];
+    const justa = n && [...sirven].sort((x, y) => x.dataset.capacidad - y.dataset.capacidad)[0];
     if (justa) ir(l.indexOf(justa));
   });
 }

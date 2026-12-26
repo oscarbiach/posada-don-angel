@@ -31,7 +31,7 @@ const conAviso = (accion) => async (ev) => {
 };
 
 function elegirCiudad(h, alCambiar, texto = 'Elegí la ciudad') {
-  const ordenadas = LOCALIDADES.toSorted((a, b) => a.ciudad.localeCompare(b.ciudad, 'es'));
+  const ordenadas = [...LOCALIDADES].sort((a, b) => a.ciudad.localeCompare(b.ciudad, 'es'));
   const guardar = async (ev) => {
     const l = ordenadas[ev.target.value];
     if (!l) return;
@@ -142,7 +142,7 @@ export async function vistaOrigenes(raiz) {
   const pistas = conDatos.map((h) => ({ h, o: origen(h) })).filter(({ o }) => o && !o.seguro);
   const max = grupos[0]?.huespedes.length || 1,
     km = grupos.reduce((t, g) => t + g.localidad.km * g.huespedes.length, 0) / (ubicados || 1);
-  const lejos = grupos.toSorted((a, b) => b.localidad.km - a.localidad.km)[0]?.localidad;
+  const lejos = [...grupos].sort((a, b) => b.localidad.km - a.localidad.km)[0]?.localidad;
   const cifras = [
     ['Con ciudad o pista', `${numero(ubicados)} de ${numero(total)}`],
     ['Viajan en promedio', `${numero(Math.round(km))} km`],

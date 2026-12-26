@@ -1,4 +1,5 @@
 // Lista de precios de la página de bebidas. Los precios se cargan una sola vez, en Despensa, dentro del sistema.
+import { plazo } from './ajustes.js';
 import { CLAVE_PUBLICABLE, URL_BASE } from './configuracion.js';
 
 const pesos = (n) => '$ ' + Math.round(n).toLocaleString('es-AR');
@@ -12,7 +13,7 @@ export async function precios(caja) {
   try {
     const r = await fetch(
       `${URL_BASE}/rest/v1/productos?select=rubro,nombre,detalle,precio,oferta_cantidad,oferta_precio,precio_fecha&order=orden`,
-      { headers: { apikey: CLAVE_PUBLICABLE }, signal: AbortSignal.timeout(8000) },
+      { headers: { apikey: CLAVE_PUBLICABLE }, signal: plazo(8000) },
     );
     if (!r.ok) return;
     l = await r.json();

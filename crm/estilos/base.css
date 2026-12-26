@@ -15,6 +15,10 @@ main {
   align-content: start;
   outline: none;
 }
+/* Lo oculto no se ve aunque su caja tenga otra forma de mostrarse. */
+[hidden] {
+  display: none !important;
+}
 main > *,
 section > *,
 .columnas > * {

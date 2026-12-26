@@ -16,7 +16,10 @@ const VISTAS = [
   ['tarifas', 'Tarifas'],
 ];
 let vista = 'nuevas';
-export const contarNuevas = async () => (await leer('consultas?select=id&estado=eq.nueva&archivado_en=is.null&limit=200')).length;
+const contar = (tipo) => async () =>
+  (await leer(`consultas?select=id&tipo=eq.${tipo}&estado=eq.nueva&archivado_en=is.null&limit=200`)).length;
+export const contarNuevas = contar('consulta');
+export const contarSugerencias = contar('sugerencia');
 
 const cuando = (iso) => {
   const d = new Date(iso);
@@ -115,7 +118,7 @@ export async function vistaConsultas(raiz) {
     const n = noches(c.ingreso, c.egreso);
     return el(
       'li',
-      { clase: 'consulta' },
+      { clase: 'tarjeta-consulta' },
       el(
         'div',
         { clase: 'consulta-cabeza' },
@@ -182,7 +185,7 @@ export async function vistaConsultas(raiz) {
   const sugerencia = (c) =>
     el(
       'li',
-      { clase: 'consulta' },
+      { clase: 'tarjeta-consulta' },
       el(
         'div',
         { clase: 'consulta-cabeza' },

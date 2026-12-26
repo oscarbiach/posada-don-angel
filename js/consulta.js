@@ -1,5 +1,5 @@
 // Consultas y sugerencias. Lo que se envía llega a «Consultas», en el sistema. El navegador solo puede mandar: nunca lee consultas.
-import { ajustes } from './ajustes.js';
+import { ajustes, plazo } from './ajustes.js';
 import { CLAVE_PUBLICABLE, URL_BASE } from './configuracion.js';
 import { valorDe } from './contenidos-web.js';
 
@@ -28,7 +28,7 @@ async function enviar(datos) {
     method: 'POST',
     headers: { apikey: CLAVE_PUBLICABLE, 'Content-Type': 'application/json' },
     body: JSON.stringify({ datos }),
-    signal: AbortSignal.timeout(15000),
+    signal: plazo(15000),
   });
   if (!r.ok) throw new Error('no se guardó');
 }

@@ -860,6 +860,11 @@ body.inicio .cabecera {
   position: fixed;
   inset: 0 0 auto;
 }
+/* Con un aviso arriba, la cabecera va debajo de él y sigue flotando sobre la foto. */
+body.inicio .aviso-web:not([hidden]) ~ .cabecera {
+  position: sticky;
+  margin-bottom: -4.15rem;
+}
 .inicio .cabecera:not(.solida) {
   background: transparent;
 }
@@ -1592,8 +1597,12 @@ main > .hab {
 }
 .equipo {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(17rem, 40%)), 1fr));
   column-gap: var(--e5);
+}
+/* Con cantidad impar, el último ocupa todo el renglón y no queda un hueco. */
+.equipo li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 .equipo li {
   padding: var(--e3) 0;

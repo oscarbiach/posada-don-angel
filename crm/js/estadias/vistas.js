@@ -1,6 +1,6 @@
 // Calendario de ocupación por habitación, con el código de colores y la opción de ver los del Excel.
 import { leer } from '../nucleo/api.js';
-import { fecha, hoy, nombreCompleto, sumarDias } from '../nucleo/formato.js';
+import { diasDelMes, fecha, hoy, nombreCompleto, sumarDias } from '../nucleo/formato.js';
 import { icono } from '../nucleo/iconos.js';
 import { avisar, el, poner } from '../nucleo/interfaz.js';
 import { pesos } from '../numeros/calculos.js';
@@ -63,9 +63,10 @@ export function verFecha(iso) {
 export async function vistaCalendario(raiz) {
   const compacto = matchMedia('(max-width: 700px)').matches;
   dias ??= compacto ? 7 : 31;
-  const n = dias;
-  desde ??= n === 31 ? hoy().slice(0, 8) + '01' : hoy();
-  const hasta = sumarDias(desde, n),
+  const porMes = dias === 31;
+  desde ??= porMes ? hoy().slice(0, 8) + '01' : hoy();
+  const n = porMes ? diasDelMes(desde) : dias,
+    hasta = sumarDias(desde, n),
     repintar = () => vistaCalendario(raiz);
   const vistas = () =>
     el(
@@ -80,7 +81,7 @@ export async function vistaCalendario(raiz) {
         el(
           'button',
           {
-            'aria-pressed': String(porAnio ? k === 365 : n === k),
+            'aria-pressed': String(porAnio ? k === 365 : dias === k),
             onclick: () => {
               porAnio = k === 365;
               if (!porAnio) {
@@ -164,7 +165,7 @@ export async function vistaCalendario(raiz) {
     d.setUTCMonth(d.getUTCMonth() + k);
     return d.toISOString().slice(0, 10);
   };
-  const paso = (k) => (n === 31 ? mes(k) : sumarDias(desde, k * n));
+  const paso = (k) => (porMes ? mes(k) : sumarDias(desde, k * n));
   const col = (f) => Math.min(n, Math.max(0, Math.round((Date.parse(f) - Date.parse(desde)) / 864e5)));
   const lista = Array.from({ length: n }, (_, i) => sumarDias(desde, i));
   const abrir = (e) => async (ev) => {
@@ -245,10 +246,9 @@ export async function vistaCalendario(raiz) {
     nf = noches(activas.filter((e) => e.uso_interno)),
     plazas = n * hab.filter((h) => h.activa).length;
   const sin = est.filter((e) => !e.habitacion_id),
-    titulo =
-      n === 31
-        ? new Date(desde + 'T12:00').toLocaleDateString('es-AR', { month: 'long', year: 'numeric' })
-        : `${fecha(desde).slice(0, 5)} al ${fecha(sumarDias(hasta, -1)).slice(0, 5)}`;
+    titulo = porMes
+      ? new Date(desde + 'T12:00').toLocaleDateString('es-AR', { month: 'long', year: 'numeric' })
+      : `${fecha(desde).slice(0, 5)} al ${fecha(sumarDias(hasta, -1)).slice(0, 5)}`;
   const cifras = el(
     'dl',
     { clase: 'cifras' },
@@ -271,7 +271,7 @@ export async function vistaCalendario(raiz) {
         el('button', { clase: 'boton', onclick: ir(paso(-1)), 'aria-label': 'Fechas anteriores' }, '←'),
         el('strong', {}, titulo),
         el('button', { clase: 'boton', onclick: ir(paso(1)), 'aria-label': 'Fechas siguientes' }, '→'),
-        el('button', { clase: 'boton', onclick: ir(n === 31 ? hoy().slice(0, 8) + '01' : hoy()) }, 'Hoy'),
+        el('button', { clase: 'boton', onclick: ir(porMes ? hoy().slice(0, 8) + '01' : hoy()) }, 'Hoy'),
       ),
       vistas(),
       reservar(),
@@ -331,7 +331,7 @@ export async function vistaCalendario(raiz) {
           'aria-label': 'Ir a una fecha',
           value: desde,
           onchange: (ev) => {
-            if (ev.target.value) ir(n === 31 ? ev.target.value.slice(0, 8) + '01' : ev.target.value)();
+            if (ev.target.value) ir(porMes ? ev.target.value.slice(0, 8) + '01' : ev.target.value)();
           },
         }),
         el('a', { clase: 'boton', href: '#/fechas' }, 'Fechas flojas'),

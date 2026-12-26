@@ -1,6 +1,8 @@
 // Funciones puras: fechas, teléfonos y búsqueda. Se prueban en pruebas/formato.prueba.js
 export const hoy = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+// Cuántos días tiene el mes de esa fecha.
+export const diasDelMes = (iso) => new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7), 0)).getUTCDate();
 export const sumarDias = (iso, n) => {
   const d = new Date(iso + 'T12:00:00Z');
   d.setUTCDate(d.getUTCDate() + n);

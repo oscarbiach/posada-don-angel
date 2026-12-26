@@ -13,6 +13,12 @@ import {
   valorDe,
 } from './contenidos-web.js';
 
+// Corta un pedido que tarda demasiado. AbortSignal.timeout no existe en iPhone con iOS 15.
+export const plazo = (ms) => {
+  const c = new AbortController();
+  setTimeout(() => c.abort(), ms);
+  return c.signal;
+};
 const LLAVE = 'posada.web',
   RAIZ = new URL('../', import.meta.url);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -305,7 +311,7 @@ export async function cargarAjustes() {
   try {
     const r = await fetch(`${URL_BASE}/rest/v1/web_ajustes?select=clave,valor`, {
       headers: { apikey: CLAVE_PUBLICABLE },
-      signal: AbortSignal.timeout(8000),
+      signal: plazo(8000),
     });
     if (!r.ok) return;
     const nuevo = Object.fromEntries(
