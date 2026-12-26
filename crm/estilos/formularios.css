@@ -8,6 +8,16 @@
 .campo label {
   font-weight: 600;
 }
+/* Dos fechas a la par entran también en un celular chico */
+.campo input[type='date'] {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 380px) {
+  .campo input[type='date'] {
+    padding-inline: var(--e2);
+  }
+}
 .campo small {
   color: var(--texto-suave);
   font-size: 0.95rem;

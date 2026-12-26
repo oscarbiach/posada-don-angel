@@ -42,6 +42,55 @@ async function autenticar(tipo, cuerpo) {
 
 export const ingresar = (email, password) => autenticar('password', { email, password });
 
+async function miUsuario(cuerpo) {
+  const r = await llamar('/auth/v1/user', {
+    method: cuerpo ? 'PUT' : 'GET',
+    headers: { apikey: CLAVE_PUBLICABLE, Authorization: 'Bearer ' + (await acceso()), 'Content-Type': 'application/json' },
+    body: cuerpo && JSON.stringify(cuerpo),
+  });
+  if (r.ok) return r.json();
+  const e = await r.json().catch(() => ({}));
+  if (e.error_code === 'same_password') throw new Error('Es la misma de antes: elegí otra.');
+  if (e.error_code === 'weak_password') throw new Error('Es muy fácil de adivinar: probá con una más larga.');
+  throw new Error('No se pudo cambiar la contraseña. Salí, volvé a ingresar y probá de nuevo.');
+}
+export const ponerClave = (password) => miUsuario({ password });
+// Pide la actual: si alguien encuentra la compu abierta, no puede cambiarla.
+export async function cambiarClave(actual, nueva) {
+  const { email } = await miUsuario();
+  const r = await llamar('/auth/v1/token?grant_type=password', {
+    method: 'POST',
+    headers: { apikey: CLAVE_PUBLICABLE, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password: actual }),
+  });
+  if (r.status === 400) throw Object.assign(new Error('No es la contraseña actual.'), { claveMal: true });
+  if (!r.ok) throw new Error('No se pudo comprobar la contraseña. Esperá un minuto y probá de nuevo.');
+  guardarSesion(await r.json());
+  await ponerClave(nueva);
+}
+export async function pedirRecuperacion(email) {
+  const r = await llamar('/auth/v1/recover?redirect_to=' + encodeURIComponent(location.origin + location.pathname), {
+    method: 'POST',
+    headers: { apikey: CLAVE_PUBLICABLE, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email }),
+  });
+  if (r.status === 429) throw new Error('Ya se pidió hace poco. Esperá unos minutos y revisá también el correo no deseado.');
+  if (!r.ok) throw new Error('No se pudo mandar el correo. Probá más tarde.');
+}
+// El enlace del correo vuelve con la llave en la dirección: se guarda y se borra de la barra. Devuelve 'nueva', 'vencido' o null.
+export function tomarRecuperacion() {
+  const d = new URLSearchParams(location.hash.slice(1));
+  if (!d.has('error_code') && d.get('type') !== 'recovery') return null;
+  history.replaceState(null, '', location.pathname + '#/');
+  if (!d.get('access_token') || !d.get('refresh_token')) return 'vencido';
+  guardarSesion({
+    access_token: d.get('access_token'),
+    refresh_token: d.get('refresh_token'),
+    expires_in: Number(d.get('expires_in')) || 3600,
+  });
+  return 'nueva';
+}
+
 export async function salir() {
   const acceso = sesion?.acceso;
   cerrarSesion();

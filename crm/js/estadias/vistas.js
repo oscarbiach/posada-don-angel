@@ -294,7 +294,7 @@ export async function vistaCalendario(raiz) {
                 'span',
                 { clase: f === hoy() ? 'es-hoy' : '' },
                 new Date(f + 'T12:00').toLocaleDateString('es-AR', { weekday: n > 14 ? 'narrow' : 'short' }),
-                el('b', {}, n > 14 ? String(+f.slice(8)) : `${+f.slice(8)}/${+f.slice(5, 7)}`),
+                el('b', {}, String(+f.slice(8)), n <= 14 && el('small', {}, `/${+f.slice(5, 7)}`)),
               ),
             ),
           ),

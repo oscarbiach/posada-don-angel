@@ -1,6 +1,7 @@
 // Excel y copias: traer del Excel lo que falta en todo el CRM, llevarlo todo a Excel y guardar copias.
-import { ejecutar, leer, leerTodo } from '../nucleo/api.js';
+import { ejecutar, leer } from '../nucleo/api.js';
 import { fecha, hoy, nombreCompleto } from '../nucleo/formato.js';
+import { abrirCambioDeClave } from '../nucleo/clave.js';
 import { icono } from '../nucleo/iconos.js';
 import { avisar, el, poner } from '../nucleo/interfaz.js';
 import { etiqueta } from '../estadias/vistas.js';
@@ -8,6 +9,7 @@ import { leerHabitaciones } from '../estadias/formulario.js';
 import { MESES, pesos } from '../numeros/calculos.js';
 import { comparar, paraGuardar } from './comparar.js';
 import { compararCobros, compararGastos, copiarHojas, leerCobros, leerGastos } from './cuentas.js';
+import { bajarCopia } from './copia.js';
 import { exportarExcel } from './exportar.js';
 import { leerCalendarios } from './planilla.js';
 
@@ -112,31 +114,12 @@ export async function vistaDatos(raiz) {
     avanceCopia.textContent = `Descargado: ${r.Huéspedes} huéspedes, ${r.Reservas} reservas, ${r.Cobros} cobros y ${r.Gastos} gastos.`;
   });
   const copia = con(async () => {
-    avanceCopia.textContent = 'Reuniendo los datos…';
-    const c = {};
-    for (const t of [
-      'habitaciones',
-      'huespedes',
-      'acompanantes',
-      'estadias',
-      'ingresos',
-      'gastos',
-      'seguimientos',
-      'cargas',
-      'web_ajustes',
-      'ajustes_crm',
-      'consultas',
-      'tarifas',
-      'proveedores',
-      'productos',
-      'movimientos_productos',
-      'planilla_original',
-    ])
-      c[t] = await leerTodo(t);
-    const url = URL.createObjectURL(new Blob([JSON.stringify(c, null, 1)], { type: 'application/json' }));
-    el('a', { href: url, download: `posada-copia-${hoy()}.json` }).click();
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
-    avanceCopia.textContent = 'Copia descargada.';
+    const r = await bajarCopia((x) => {
+      avanceCopia.textContent = x;
+    });
+    avanceCopia.textContent = r.sinFoto
+      ? `Copia descargada, pero faltó bajar ${cant(r.sinFoto, 'foto', 'fotos')}: probá otra vez.`
+      : 'Copia descargada.';
   });
   poner(
     raiz,
@@ -179,10 +162,21 @@ export async function vistaDatos(raiz) {
       el(
         'p',
         { clase: 'suave' },
-        'La copia de seguridad guarda absolutamente todo, en un formato para restaurar el sistema. El Excel es para mirar y trabajar.',
+        'La copia de seguridad guarda todos los datos, el historial de cambios y las fotos que subieron, y sirve para volver a armar el sistema. Bajala una vez por mes y guardala en otro lado: tiene datos personales. No incluye las contraseñas. El Excel es para mirar y trabajar.',
       ),
     ),
     historial,
+    el(
+      'section',
+      { clase: 'panel-blanco' },
+      el('h2', {}, 'Tu contraseña'),
+      el('p', { clase: 'suave' }, 'Cada uno cambia la suya. La del otro usuario no se toca.'),
+      el(
+        'div',
+        { clase: 'acciones' },
+        el('button', { clase: 'boton', onclick: () => abrirCambioDeClave() }, 'Cambiar mi contraseña'),
+      ),
+    ),
   );
   pintarHistorial();
 

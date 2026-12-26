@@ -106,6 +106,15 @@ const TEMAS = [
     ],
     ['#/datos', 'Ir a Excel y copias'],
   ],
+  [
+    'Guardar una copia y cambiar la contraseña',
+    [
+      'En «Excel y copias», «Descargar copia de seguridad» baja un archivo con todo. Hacelo una vez por mes y guardalo fuera de esta computadora.',
+      'Ahí mismo, abajo, está «Cambiar mi contraseña». Cada uno cambia la suya.',
+      'Si la olvidaste, tocá «Olvidé mi contraseña» en la pantalla de ingreso.',
+    ],
+    ['#/datos', 'Ir a Excel y copias'],
+  ],
 ];
 
 export function vistaAyuda(raiz) {

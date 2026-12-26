@@ -204,6 +204,8 @@ export function abrirFormulario({
   extra,
   validar,
   alCambiar,
+  // Dice si hay algo escrito fuera de las casillas que se perdería al cerrar.
+  sinGuardar,
   textoGuardar = 'Guardar',
   listo: textoListo = 'Guardado',
 }) {
@@ -321,7 +323,8 @@ export function abrirFormulario({
       listo(r);
     };
     const cerrar = (r = null) => {
-      if (JSON.stringify(escrito()) === primero || confirm('Hay cambios sin guardar. ¿Querés descartarlos?')) fin(r);
+      if ((JSON.stringify(escrito()) === primero && !sinGuardar?.()) || confirm('Hay cambios sin guardar. ¿Querés descartarlos?'))
+        fin(r);
     };
     d.addEventListener('cancel', (e) => {
       e.preventDefault();

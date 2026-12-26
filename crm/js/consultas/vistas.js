@@ -82,9 +82,9 @@ export async function vistaConsultas(raiz) {
     return el(
       'p',
       { clase: 'consulta-contacto' },
-      c.correo && el('a', { href: `mailto:${c.correo}` }, c.correo),
+      c.correo && el('a', { href: `mailto:${encodeURIComponent(c.correo).replace('%40', '@')}` }, c.correo),
       wa && el('a', { href: wa, target: '_blank', rel: 'noopener' }, `WhatsApp ${c.celular}`),
-      c.telefono && el('a', { href: `tel:${c.telefono}` }, `Otro teléfono: ${c.telefono}`),
+      c.telefono && el('a', { href: `tel:${c.telefono.replace(/[^\d+]/g, '')}` }, `Otro teléfono: ${c.telefono}`),
     );
   };
   const tarjeta = (c) => {

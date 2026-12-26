@@ -123,19 +123,6 @@ $('.tira')?.addEventListener('click', (e) => {
       $$('.tira button').indexOf(b),
     );
 });
-$$('[data-galeria]').forEach((g) => {
-  const enlaces = $$('a', g);
-  enlaces.forEach((a, i) =>
-    a.addEventListener('click', (e) => {
-      e.preventDefault();
-      abrir(
-        enlaces.map((x) => x.href),
-        $('h1').textContent,
-        i,
-      );
-    }),
-  );
-});
 $('.ant', visor).addEventListener('click', () => mostrar(n - 1));
 $('.sig', visor).addEventListener('click', () => mostrar(n + 1));
 $('.cerrar', visor).addEventListener('click', () => visor.close());

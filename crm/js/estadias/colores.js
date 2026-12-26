@@ -94,7 +94,8 @@ export async function cambiarColores() {
 // Casilla para darle un color propio a una reserva. Vacío: el del estado.
 export function campoColor(comunes, inicial) {
   const valor = el('input', { type: 'hidden', name: comunes.name, value: inicial || '' });
-  const grupo = el('div', { clase: 'muestras', role: 'group', 'aria-label': 'Color de esta reserva' });
+  // El id va en el grupo: si fuera del primer botón, tocar el título de la casilla borraría el color elegido.
+  const grupo = el('div', { id: comunes.id, clase: 'muestras', role: 'group', 'aria-label': 'Color de esta reserva' });
   const otro = el('input', {
     type: 'color',
     id: comunes.id + '-otro',
@@ -115,7 +116,6 @@ export function campoColor(comunes, inicial) {
         'button',
         {
           type: 'button',
-          id: comunes.id,
           clase: 'boton chico',
           'aria-pressed': String(!valor.value),
           onclick: () => elegir(''),

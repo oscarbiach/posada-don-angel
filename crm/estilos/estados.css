@@ -50,8 +50,18 @@
   background: color-mix(in srgb, var(--fondo-est), #fff 80%);
   color: color-mix(in srgb, var(--fondo-est), var(--noche) 68%);
 }
+/* El nombre va sobre blanco: se lee con cualquier color que elijan. */
 .barra.cancelada {
   background: repeating-linear-gradient(135deg, var(--est-cancelada) 0 7px, #fff 7px 12px);
+  color: #8d1526;
+}
+.barra.cancelada span,
+.barra.cancelada .icono {
+  border-radius: 0.3rem;
+  background: #fff;
+}
+.barra.cancelada span {
+  padding: 0 var(--e1);
 }
 .muestra-grupo {
   padding: 0.1rem 0.6rem;

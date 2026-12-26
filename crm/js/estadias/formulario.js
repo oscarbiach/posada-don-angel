@@ -1,5 +1,5 @@
 import { crear, leer, modificar } from '../nucleo/api.js';
-import { fecha, hoy, nombreCompleto, noches, sePisan, sumarDias } from '../nucleo/formato.js';
+import { fecha, hoy, nombreCompleto, noches, normalizar, sePisan, sumarDias } from '../nucleo/formato.js';
 import { abrirFormulario, avisar, el } from '../nucleo/interfaz.js';
 import { escribirMonto, leerMonto, pesos } from '../numeros/calculos.js';
 import { editarIngreso } from '../numeros/formularios.js';
@@ -20,6 +20,15 @@ export const leerHabitaciones = async () => (habitaciones ??= await leer('habita
 const MAS_HUESPED = [...documento, cumple, { clave: 'ciudad', texto: 'Ciudad' }, correo];
 const DEL_HUESPED = ['apellido', 'nombre', 'celular', 'celular_pais', ...MAS_HUESPED.map((c) => c.clave)];
 const vieneNuevo = (d) => d.huesped_id === 'nuevo';
+// Lo escrito en el buscador es la misma persona de la consulta: parte de su nombre, un número o nada.
+const esParteDe = (escrito, nombre) => {
+  const palabras = (t) =>
+      normalizar(t)
+        .split(/[\s,]+/)
+        .filter(Boolean),
+    de = palabras(nombre);
+  return !/\p{L}/u.test(escrito) || palabras(escrito).every((x) => de.some((y) => y.startsWith(x)));
+};
 const cuantas = (n, una, varias) => `${n} ${n === 1 ? una : varias}`;
 
 // Una sola ventana para cargar o cambiar una reserva. huesped: ya elegido, o null para buscarlo ahí mismo.
@@ -61,12 +70,16 @@ export async function editarEstadia(e, huesped, inicial = {}) {
     if (h) return ayudasForm.poner('canal', h.estadias?.[0]?.count ? 'Ya vino antes' : (inicial.canal ?? ''));
     ayudasForm.poner('canal', inicial.canal ?? '');
     // Lo que la persona escribió en la web: el último nombre es el apellido; se puede corregir.
-    if (inicial.persona && escrito === inicial.persona.nombre) {
-      const p = escrito.trim().split(/\s+/);
-      ayudasForm.poner('apellido', p.length > 1 ? p.pop() : p[0]);
-      ayudasForm.poner('nombre', p.length > 1 || escrito.trim().includes(' ') ? p.join(' ') : '');
-      for (const k of ['celular', 'correo', 'ciudad']) ayudasForm.poner(k, inicial.persona[k]);
-      return;
+    if (inicial.persona) {
+      const { nombre, ...contacto } = inicial.persona;
+      for (const [k, v] of Object.entries(contacto)) ayudasForm.poner(k, v);
+      if (esParteDe(escrito, nombre)) {
+        const p = nombre.trim().split(/\s+/),
+          apellido = p.pop();
+        ayudasForm.poner('apellido', apellido);
+        ayudasForm.poner('nombre', p.join(' '));
+        return;
+      }
     }
     if (/^[\d\s+().-]{6,}$/.test(escrito)) ayudasForm.poner('celular', escrito);
     else {

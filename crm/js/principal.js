@@ -1,5 +1,6 @@
-import { haySesion, ingresar, salir } from './nucleo/api.js';
-import { el, poner } from './nucleo/interfaz.js';
+import { haySesion, ingresar, salir, tomarRecuperacion } from './nucleo/api.js';
+import { abrirCambioDeClave, abrirClaveNueva, botonOlvide } from './nucleo/clave.js';
+import { avisar, el, poner } from './nucleo/interfaz.js';
 import { icono } from './nucleo/iconos.js';
 import { parejo } from '../../compartido/parejo.js';
 import { leerAlertas, vistaAlertas } from './alertas/vistas.js';
@@ -87,6 +88,7 @@ function pantallaIngreso() {
         el('div', { clase: 'campo' }, el('label', { for: 'clave' }, 'Contraseña'), clave),
         error,
         boton,
+        botonOlvide(correo, error),
       ),
     ),
   );
@@ -139,6 +141,7 @@ const DESTINOS = [
       if (await nuevaReserva({ estado: 'reservada' })) mostrar();
     },
   },
+  { texto: 'Cambiar mi contraseña', detalle: 'Solo cambia la tuya', icono: 'huespedes', ir: abrirCambioDeClave },
   ...SECCIONES.map(([h, texto, icono]) => ({
     texto,
     detalle: 'Ir a la sección',
@@ -252,4 +255,7 @@ addEventListener('keydown', (e) => {
 addEventListener('hashchange', mostrar);
 addEventListener('sesion-cerrada', mostrar);
 addEventListener('alertas-cambiaron', contarAlertas);
+const vuelta = tomarRecuperacion();
 mostrar();
+if (vuelta === 'nueva') abrirClaveNueva();
+if (vuelta === 'vencido') avisar('Ese enlace ya se usó o venció. Tocá «Olvidé mi contraseña» para pedir otro.', true);

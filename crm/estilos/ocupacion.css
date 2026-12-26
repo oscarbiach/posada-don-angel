@@ -64,7 +64,8 @@
   text-align: center;
   font-size: 0.85rem;
 }
-.cal-cabeza b {
+.cal-cabeza b,
+.cal-cabeza small {
   font-size: 1rem;
 }
 .es-hoy {
@@ -153,6 +154,16 @@
     width: 100%;
   }
 }
+/* Celular chico: el mes ya está en el título, alcanza con el día */
+@media (max-width: 420px) {
+  .cal-cabeza small {
+    display: none;
+  }
+  .cal-cabecera .segmentos button {
+    min-width: 0;
+    padding-inline: var(--e1);
+  }
+}
 
 /* Qué significa cada color: cerrado al entrar y todo en una misma fila */
 .leyenda {
@@ -209,6 +220,11 @@
 }
 .leyenda .cancelada {
   background: repeating-linear-gradient(135deg, var(--est-cancelada) 0 7px, #fff 7px 12px);
+  color: #8d1526;
+  text-shadow:
+    0 0 3px #fff,
+    0 0 3px #fff,
+    0 0 3px #fff;
 }
 
 /* El año de un vistazo */

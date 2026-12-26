@@ -151,7 +151,7 @@ export async function armarPropuesta(consulta) {
     boton('Copiar y abrir el correo', async () => {
       await copiar();
       open(
-        `mailto:${encodeURIComponent(q.correo || '')}?subject=${encodeURIComponent('Propuesta de Hostería Posada Don Angel')}`,
+        `mailto:${encodeURIComponent(q.correo || '').replace('%40', '@')}?subject=${encodeURIComponent('Propuesta de Hostería Posada Don Angel')}`,
         '_self',
       );
     }),
@@ -168,6 +168,7 @@ export async function armarPropuesta(consulta) {
   return abrirFormulario({
     titulo: q.nombre ? `Propuesta para ${q.nombre}` : 'Nueva propuesta',
     textoGuardar: consulta ? 'Guardar y marcar respondida' : 'Listo',
+    sinGuardar: () => tocado,
     listo: consulta ? 'Propuesta guardada en la consulta' : '',
     valores: {
       saludo: 'Hola',
