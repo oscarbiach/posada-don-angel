@@ -236,7 +236,7 @@ export const GRUPOS = [
   habitacion('5', 'Triple', '3', 'Matrimonial y simple, o tres simples.', ESCALERA),
   habitacion('6', 'Individual', '1', 'Para quien viaja por su cuenta.', PLANTA_BAJA),
   habitacion('7', 'Dos ambientes', '3', '', PLANTA_BAJA),
-  habitacion('8', 'Dos ambientes', '4', '', PLANTA_BAJA),
+  habitacion('8', 'Dos ambientes', '3', '', PLANTA_BAJA),
   habitacion('9', 'Familiar grande', '7', 'Matrimonial con sillón cama y otro ambiente con tres simples.', PLANTA_BAJA),
   {
     id: 'servicios',
